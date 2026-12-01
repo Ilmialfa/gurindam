@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="kertas">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kamus Melayu Siak — Gurindam (.grd)</title>
+  <meta name="description" content="Bahasa pemrograman Gurindam (.grd) berlogat Melayu Siak (Riau, Indonesia) — diciptakan oleh M. Ilmi Alfaridzi, Putera Asli Siak." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="30" height="30" />
+        <span class="brand-name">GURINDAM</span>
+        <span class="brand-meta">v1.0.0 · .grd</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka Baku</a><a href="./kamus.html" class="nav-active">Kamus Siak</a><a href="./spesifikasi.html">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Tukar tema tampilan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <span id="theme-label">Mode Malam</span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav container" aria-label="Navigasi ringkas">
+      <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka Baku</a><a href="./kamus.html" class="nav-active">Kamus Siak</a><a href="./spesifikasi.html">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">FONOLOGI &amp; LEKSIKON MELAYU SIAK</div>
+        <h1>Kamus Kata Kunci &amp; Tipe Data Gurindam</h1>
+        <p class="lead">Penjelasan aturan fonologis Dialek Melayu Siak (Riau) beserta padanan seluruh kata kunci resmi bahasa pemrograman Gurindam.</p>
+      </div>
+
+      <div class="phonology-grid">
+        <div class="ph-cell">
+          <span class="spec-k">Kaidah 01</span>
+          <h3>Vokal Akhir -a -&gt; -o</h3>
+          <p>Bunyi vokal terbuka di akhir kata dilafalkan <code>-o</code>: <code>kenapo</code>, <code>mengapo</code>, <code>selamo</code>, <code>ghupo</code>, <code>angko</code>, <code>sudahnyo</code>.</p>
+        </div>
+        <div class="ph-cell">
+          <span class="spec-k">Kaidah 02</span>
+          <h3>Konsonan /r/ -&gt; gh</h3>
+          <p>Konsonan geseran velar bersuara khas Siak ditulis <code>gh</code>: <code>oghang</code>, <code>taghuk</code>, <code>daghi</code>, <code>baghu</code>, <code>waghis</code>, <code>dighi</code>.</p>
+        </div>
+        <div class="ph-cell">
+          <span class="spec-k">Kaidah 03</span>
+          <h3>Leksikon Sehari-hari Siak</h3>
+          <p>Kata tugas &amp; verba alamiah Riau: <code>kalau</code>, <code>jikok</code>, <code>cakap</code>, <code>tengok</code>, <code>ambik</code>, <code>balek</code>, <code>betol</code>, <code>tak</code>.</p>
+        </div>
+      </div>
+
+      <div class="search-bar-row" style="margin-top:28px;">
+        <input id="kw-search" type="search" placeholder="Cari kata kunci Melayu Siak, arti Indonesia, atau padanan Inggris..." aria-label="Cari kata kunci" />
+        <span id="kw-count" class="kw-count">36 entri ditampilkan</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Gurindam (Melayu Siak)</th>
+              <th>Kategori</th>
+              <th>Indonesia</th>
+              <th>Padanan Umum</th>
+              <th>Fungsi</th>
+            </tr>
+          </thead>
+          <tbody id="kw-tbody">
+            <tr class="kw-row">
+          <td><code>taghuk</code></td>
+          <td>Deklarasi</td>
+          <td>taruh</td>
+          <td><code>let</code></td>
+          <td>Variabel yang nilainyo dapat diubah</td>
+        </tr><tr class="kw-row">
+          <td><code>tetap</code></td>
+          <td>Deklarasi</td>
+          <td>tetap</td>
+          <td><code>const</code></td>
+          <td>Tetapan malar yang tak boleh diisi ulang</td>
+        </tr><tr class="kw-row">
+          <td><code>buat</code></td>
+          <td>Deklarasi</td>
+          <td>buat</td>
+          <td><code>function</code></td>
+          <td>Mendeklarasikan fungsi, metode, atau fungsi anonim</td>
+        </tr><tr class="kw-row">
+          <td><code>balek</code></td>
+          <td>Kontrol</td>
+          <td>kembali / balik</td>
+          <td><code>return</code></td>
+          <td>Mengembalikan nilai dari fungsi</td>
+        </tr><tr class="kw-row">
+          <td><code>jenis</code></td>
+          <td>Tipe</td>
+          <td>jenis</td>
+          <td><code>type</code></td>
+          <td>Mendeklarasikan alias tipe data</td>
+        </tr><tr class="kw-row">
+          <td><code>ghupo</code></td>
+          <td>OOP</td>
+          <td>rupa</td>
+          <td><code>class</code></td>
+          <td>Mendeklarasikan kelas / cetak biru objek</td>
+        </tr><tr class="kw-row">
+          <td><code>waghis</code></td>
+          <td>OOP</td>
+          <td>waris</td>
+          <td><code>extends</code></td>
+          <td>Pewarisan antar ghupo</td>
+        </tr><tr class="kw-row">
+          <td><code>mula</code></td>
+          <td>OOP</td>
+          <td>mula</td>
+          <td><code>constructor</code></td>
+          <td>Pembangun instansi di dalam ghupo</td>
+        </tr><tr class="kw-row">
+          <td><code>dighi</code></td>
+          <td>OOP</td>
+          <td>diri</td>
+          <td><code>this / self</code></td>
+          <td>Merujuk ke instansi objek saat ini</td>
+        </tr><tr class="kw-row">
+          <td><code>induk</code></td>
+          <td>OOP</td>
+          <td>induk</td>
+          <td><code>super</code></td>
+          <td>Merujuk ke ghupo induk dalam pewarisan</td>
+        </tr><tr class="kw-row">
+          <td><code>baghu</code></td>
+          <td>OOP</td>
+          <td>baru</td>
+          <td><code>new</code></td>
+          <td>Membuat instansi baru dari suatu ghupo</td>
+        </tr><tr class="kw-row">
+          <td><code>kalau</code></td>
+          <td>Kontrol</td>
+          <td>kalau / jika</td>
+          <td><code>if</code></td>
+          <td>Percabangan syarat</td>
+        </tr><tr class="kw-row">
+          <td><code>lain</code></td>
+          <td>Kontrol</td>
+          <td>lain</td>
+          <td><code>else</code></td>
+          <td>Cabang alternatif bila syarat tak terpenuhi</td>
+        </tr><tr class="kw-row">
+          <td><code>pilih</code></td>
+          <td>Kontrol</td>
+          <td>pilih</td>
+          <td><code>switch</code></td>
+          <td>Pencocokan nilai multi-cabang</td>
+        </tr><tr class="kw-row">
+          <td><code>jikok</code></td>
+          <td>Kontrol</td>
+          <td>jika</td>
+          <td><code>case</code></td>
+          <td>Nilai cabang di dalam blok pilih</td>
+        </tr><tr class="kw-row">
+          <td><code>bawaan</code></td>
+          <td>Kontrol</td>
+          <td>bawaan</td>
+          <td><code>default</code></td>
+          <td>Cabang baku dalam pilih</td>
+        </tr><tr class="kw-row">
+          <td><code>selamo</code></td>
+          <td>Gelung</td>
+          <td>selama</td>
+          <td><code>while</code></td>
+          <td>Perulangan bersyarat</td>
+        </tr><tr class="kw-row">
+          <td><code>untok ... dalam</code></td>
+          <td>Gelung</td>
+          <td>untuk ... dalam</td>
+          <td><code>for ... of</code></td>
+          <td>Iterasi Senaghai, Kamus, Teks, atau rentang</td>
+        </tr><tr class="kw-row">
+          <td><code>beghanti</code></td>
+          <td>Gelung</td>
+          <td>berhenti</td>
+          <td><code>break</code></td>
+          <td>Menghentikan gelung lebih awal</td>
+        </tr><tr class="kw-row">
+          <td><code>lanjut</code></td>
+          <td>Gelung</td>
+          <td>lanjut</td>
+          <td><code>continue</code></td>
+          <td>Melompat ke iterasi berikutnya</td>
+        </tr><tr class="kw-row">
+          <td><code>betol / salah</code></td>
+          <td>Nilai</td>
+          <td>benar / salah</td>
+          <td><code>true / false</code></td>
+          <td>Literal tipe Logika</td>
+        </tr><tr class="kw-row">
+          <td><code>kosong</code></td>
+          <td>Nilai</td>
+          <td>kosong</td>
+          <td><code>null</code></td>
+          <td>Literal nilai hampa</td>
+        </tr><tr class="kw-row">
+          <td><code>dan / atau / tak</code></td>
+          <td>Logika</td>
+          <td>dan / atau / tidak</td>
+          <td><code>&amp;&amp; / || / !</code></td>
+          <td>Operator logika berbahasa Melayu Siak</td>
+        </tr><tr class="kw-row">
+          <td><code>cubo</code></td>
+          <td>Masalah</td>
+          <td>coba</td>
+          <td><code>try</code></td>
+          <td>Blok percobaan kode yang berpotensi gagal</td>
+        </tr><tr class="kw-row">
+          <td><code>tangkap</code></td>
+          <td>Masalah</td>
+          <td>tangkap</td>
+          <td><code>catch</code></td>
+          <td>Menangkap objek Masalah</td>
+        </tr><tr class="kw-row">
+          <td><code>sudahnyo</code></td>
+          <td>Masalah</td>
+          <td>akhirnya</td>
+          <td><code>finally</code></td>
+          <td>Blok penutup yang selalu dijalankan</td>
+        </tr><tr class="kw-row">
+          <td><code>campak ... mengapo</code></td>
+          <td>Masalah</td>
+          <td>lempar ... mengapa</td>
+          <td><code>throw + reason</code></td>
+          <td>Melempar masalah beserta alasan sebab eksplisit</td>
+        </tr><tr class="kw-row">
+          <td><code>kenapo</code></td>
+          <td>Masalah</td>
+          <td>kenapa</td>
+          <td><code>inspect error</code></td>
+          <td>Menjelaskan sebab-akibat Masalah dalam narasi Siak</td>
+        </tr><tr class="kw-row">
+          <td><code>serentak</code></td>
+          <td>Asinkron</td>
+          <td>serentak</td>
+          <td><code>async</code></td>
+          <td>Menandai fungsi atau lambda asinkron</td>
+        </tr><tr class="kw-row">
+          <td><code>tunggu</code></td>
+          <td>Asinkron</td>
+          <td>tunggu</td>
+          <td><code>await</code></td>
+          <td>Menunggu penyelesaian janji asinkron</td>
+        </tr><tr class="kw-row">
+          <td><code>ambik ... daghi</code></td>
+          <td>Modul</td>
+          <td>ambil ... dari</td>
+          <td><code>import ... from</code></td>
+          <td>Mengimpor modul gurindam:*, .grd, atau node:*</td>
+        </tr><tr class="kw-row">
+          <td><code>sebagai</code></td>
+          <td>Modul</td>
+          <td>sebagai</td>
+          <td><code>as</code></td>
+          <td>Memberi alias lokal saat ambik</td>
+        </tr><tr class="kw-row">
+          <td><code>bagikan</code></td>
+          <td>Modul</td>
+          <td>bagikan</td>
+          <td><code>export</code></td>
+          <td>Mengekspor simbol ke modul lain</td>
+        </tr><tr class="kw-row">
+          <td><code>Angko / Teks / Logika</code></td>
+          <td>Tipe</td>
+          <td>Angka / Teks / Logika</td>
+          <td><code>number / string / boolean</code></td>
+          <td>Tipe data dasar bawaan</td>
+        </tr><tr class="kw-row">
+          <td><code>Senaghai / Kamus</code></td>
+          <td>Tipe</td>
+          <td>Senarai / Kamus</td>
+          <td><code>Array / Map</code></td>
+          <td>Tipe koleksi berurutan dan pasangan kunci-nilai</td>
+        </tr><tr class="kw-row">
+          <td><code>ApoAjo</code></td>
+          <td>Tipe</td>
+          <td>Apa saja</td>
+          <td><code>any</code></td>
+          <td>Tipe dinamis untuk pengetikan bertahap</td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GURINDAM v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
+        <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
+      </div>
+      <div class="footer-links">
+        <a href="./dokumentasi.html">Dokumentasi</a>
+        <a href="./pustaka.html">Pustaka Baku</a>
+        <a href="./kamus.html">Kamus Siak</a>
+        <a href="./spesifikasi.html">Spesifikasi EBNF</a>
+        <a href="./studio.html">Studio Kompilator</a>
+        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/site.js"></script>
+  
+</body>
+</html>

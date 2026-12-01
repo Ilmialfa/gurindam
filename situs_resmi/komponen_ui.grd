@@ -1,0 +1,595 @@
+# komponen_ui.grd — Komponen HTML editorial Gurindam (tanpo emoji, tata letak arsitektural)
+
+ambik { loloskanHtml } daghi "gurindam:web"
+
+buat tautanMenu(href: Teks, label: Teks, aktif: Teks, idMenu: Teks) -> Teks {
+    taghuk kelas = ""
+    kalau aktif == idMenu {
+        kelas = " class=\"nav-active\""
+    }
+    balek `<a href="${href}"${kelas}>${label}</a>`
+}
+
+bagikan buat kerangkaUtama(
+    judulHalaman: Teks,
+    menuAktif: Teks,
+    isiHtml: Teks,
+    catatanKakiServer: Teks,
+    skripTambahan: Teks = ""
+) -> Teks {
+    tetap navHtml = tautanMenu("./index.html", "Profil", menuAktif, "profil")
+        + tautanMenu("./dokumentasi.html", "Dokumentasi", menuAktif, "dokumentasi")
+        + tautanMenu("./pustaka.html", "Pustaka Baku", menuAktif, "pustaka")
+        + tautanMenu("./kamus.html", "Kamus Siak", menuAktif, "kamus")
+        + tautanMenu("./spesifikasi.html", "Spesifikasi EBNF", menuAktif, "spesifikasi")
+        + tautanMenu("./studio.html", "Studio Kompilator", menuAktif, "studio")
+        + "<a href=\"https://github.com/Ilmialfa/gurindam\" target=\"_blank\" rel=\"noopener\">GitHub</a>"
+
+    balek `<!DOCTYPE html>
+<html lang="id" data-theme="kertas">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${loloskanHtml(judulHalaman)}</title>
+  <meta name="description" content="Bahasa pemrograman Gurindam (.grd) berlogat Melayu Siak (Riau, Indonesia) — diciptakan oleh M. Ilmi Alfaridzi, Putera Asli Siak." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="30" height="30" />
+        <span class="brand-name">GURINDAM</span>
+        <span class="brand-meta">v1.0.0 · .grd</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        ${navHtml}
+      </nav>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Tukar tema tampilan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <span id="theme-label">Mode Malam</span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav container" aria-label="Navigasi ringkas">
+      ${navHtml}
+    </div>
+  </header>
+
+  ${isiHtml}
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GURINDAM v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
+        <div class="footer-sub">${loloskanHtml(catatanKakiServer)}</div>
+      </div>
+      <div class="footer-links">
+        <a href="./dokumentasi.html">Dokumentasi</a>
+        <a href="./pustaka.html">Pustaka Baku</a>
+        <a href="./kamus.html">Kamus Siak</a>
+        <a href="./spesifikasi.html">Spesifikasi EBNF</a>
+        <a href="./studio.html">Studio Kompilator</a>
+        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/site.js"></script>
+  ${skripTambahan}
+</body>
+</html>`
+}
+
+bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika) -> Teks {
+    tetap contohHeroOop = "ghupo Oghang {\n    taghuk namo: Teks\n    taghuk asal: Teks\n\n    buat mula(namo: Teks, asal: Teks) {\n        dighi.namo = namo\n        dighi.asal = asal\n    }\n\n    buat sapa() -> Teks {\n        balek \`Assalamu'alaikum, \${dighi.namo} daghi \${dighi.asal}!\`\n    }\n}\n\ntetap ilmi = baghu Oghang(\"M. Ilmi Alfaridzi\", \"Siak, Riau\")\ncakap(ilmi.sapa())"
+
+    tetap contohHeroWeb = "ambik { buatPeladen, loloskanHtml } daghi \"gurindam:web\"\nambik { bukakBasisdata } daghi \"gurindam:basisdata\"\n\ntetap db = bukakBasisdata(\"portal_siak.sqlite\")\ndb.eksekusi(\"CREATE TABLE IF NOT EXISTS tamu (id TEXT PRIMARY KEY, namo TEXT)\")\n\ntetap peladen = buatPeladen()\npeladen.ambik(\"/api/tamu\", (p, balas) => {\n    balas.json(db.ambikSemuo(\"SELECT * FROM tamu\"))\n})\ntetap info = tunggu peladen.hidupkan(3000)"
+
+    taghuk daftarBabRingkas = ""
+    untok bab dalam babDok {
+        daftarBabRingkas += `<a class="chapter-index-row" href="./dokumentasi.html#bab-${loloskanHtml(bab.id)}">
+          <span class="ch-num">${loloskanHtml(bab.nomor)}</span>
+          <div class="ch-body">
+            <strong>${loloskanHtml(bab.judul)}</strong>
+            <span>${loloskanHtml(bab.ringkas)}</span>
+          </div>
+          <span class="ch-arrow">Baco -&gt;</span>
+        </a>`
+    }
+
+    taghuk blokBukuTamu = ""
+    kalau modeDinamis {
+        taghuk daftarKartu = ""
+        untok item dalam daftarDukungan {
+            daftarKartu += `<article class="guest-row">
+              <div class="guest-meta"><strong>${loloskanHtml(item.namo)}</strong><span>${loloskanHtml(item.asal)}</span></div>
+              <p>${loloskanHtml(item.pesan)}</p>
+            </article>`
+        }
+        blokBukuTamu = `<section class="section section-ruled" id="buku-dukungan">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="section-kicker">04 / BUKU DUKUNGAN KOMUNITAS (SQLITE LANGSUNG)</div>
+                <h2>Tulis Salam untok Pengembangan Bahasa Gurindam</h2>
+              </div>
+              <p class="section-desc">Formulir di bawah langsung memanggil endpoint <code>POST /api/dukungan</code> milik peladen <code>situs_resmi/peladen.grd</code> dan menyimpannyo ke SQLite.</p>
+            </div>
+            <div class="guestbook-grid">
+              <form id="guest-form" class="guest-form">
+                <label>Namo Lengkap
+                  <input id="gf-namo" type="text" required placeholder="Misal: Awang Siak" />
+                </label>
+                <label>Asal Daerah / Kota
+                  <input id="gf-asal" type="text" required placeholder="Misal: Pekanbaru, Riau" />
+                </label>
+                <label>Pesan / Dukungan
+                  <textarea id="gf-pesan" rows="3" required placeholder="Tulis pesan Anda untok bahasa pemrograman Gurindam..."></textarea>
+                </label>
+                <button class="btn btn-primary" type="submit">Kighim ke Basisdata SQLite</button>
+                <span id="gf-status" class="gf-status"></span>
+              </form>
+              <div id="guest-list" class="guest-list">
+                ${daftarKartu}
+              </div>
+            </div>
+          </div>
+        </section>`
+    } lain {
+        blokBukuTamu = `<section class="section section-ruled">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <div class="section-kicker">04 / JALANKAN PELADEN DINAMISNYA SENDIRI</div>
+                <h2>Situs Ini Juga Berjalan Penuh di Atas Gurindam &amp; SQLite</h2>
+              </div>
+              <p class="section-desc">Halaman yang Anda lihat di GitHub Pages / Vercel dibangun secara statis oleh <code>situs_resmi/bangun_statis.grd</code>. Jalankan versi dinamisnya secara lokal lengkap dengan SQLite:</p>
+            </div>
+            <div class="dual-cmd-grid">
+              <div class="cmd-panel">
+                <span class="cmd-label">Peladen Web + SQLite (Port 3000)</span>
+                <pre class="grd-code"><code># Jalankan situs resmi langsung dari kode Gurindam
+node bin/gurindam.js situs_resmi/peladen.grd</code></pre>
+              </div>
+              <div class="cmd-panel">
+                <span class="cmd-label">Studio Kompilator Peramban</span>
+                <p style="margin:0 0 14px;color:var(--muted);">Uji sintaks, pemeriksa tipe <code>GRD-E*</code>, pohon AST, dan hasil kompilasi ES2024 langsung tanpa pemasangan:</p>
+                <a class="btn btn-primary" href="./studio.html">Buka Studio Kompilator</a>
+              </div>
+            </div>
+          </div>
+        </section>`
+    }
+
+    balek `<section class="hero">
+    <div class="container hero-frame">
+      <div class="hero-copy">
+        <div class="eyebrow">BAHASA PEMROGRAMAN MELAYU SIAK · RIAU · INDONESIA</div>
+        <h1>Logika Sebab-Akibat Nusantara dalam Mesin Kompilator Modern.</h1>
+        <p class="lead">
+          <strong>Gurindam (<code>.grd</code>)</strong> adalah bahasa pemrograman dari Indonesia yang diciptakan oleh
+          <strong>${loloskanHtml(pencipta.namo)}</strong> (${loloskanHtml(pencipta.gelarDaerah)}). Mengangkat keaslian dialek Melayu Siak
+          (<code>taghuk</code>, <code>ghupo</code>, <code>oghang</code>, <code>kalau</code>, <code>kenapo</code>, <code>mengapo</code>)
+          dengan pengetikan bertahap, peladen web + SQLite bawaan, Language Server (LSP), dan kompilator ES2024.
+        </p>
+        <div class="hero-actions">
+          <a href="./studio.html" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Cubo di Studio Kompilator
+          </a>
+          <a href="./dokumentasi.html" class="btn btn-outline">Baco Dokumentasi Lengkap</a>
+        </div>
+        <div class="install-box">
+          <code>git clone https://github.com/Ilmialfa/gurindam &amp;&amp; npm install &amp;&amp; npm run build</code>
+          <button class="copy-mini" data-copy="git clone https://github.com/Ilmialfa/gurindam && npm install && npm run build" type="button">Salin</button>
+        </div>
+      </div>
+
+      <div class="hero-showcase">
+        <div class="showcase-header">
+          <div class="showcase-tabs">
+            <button class="sc-tab active" data-sc-target="sc-oop" type="button">OOP &amp; Melayu Siak</button>
+            <button class="sc-tab" data-sc-target="sc-web" type="button">Web + SQLite</button>
+          </div>
+          <a class="copy-mini" href="./studio.html">Buka Studio</a>
+        </div>
+        <pre id="sc-oop" class="showcase-pre grd-code"><code>${loloskanHtml(contohHeroOop)}</code></pre>
+        <pre id="sc-web" class="showcase-pre grd-code" style="display:none;"><code>${loloskanHtml(contohHeroWeb)}</code></pre>
+      </div>
+    </div>
+
+    <div class="container spec-strip">
+      <div class="spec-cell">
+        <span class="spec-k">Pencipta</span>
+        <span class="spec-v">${loloskanHtml(pencipta.namo)} (Putera Asli Siak)</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">Sistem Tipe</span>
+        <span class="spec-v">Dinamis + Anotasi Bertahap Opsional</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">Eksekusi</span>
+        <span class="spec-v">Interpreter Asinkron &amp; Kompilator ES2024</span>
+      </div>
+      <div class="spec-cell">
+        <span class="spec-k">Ekosistem</span>
+        <span class="spec-v">CLI · REPL · LSP · Web · SQLite · VS Code</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="section" id="pencipta">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / PROFIL PENCIPTA &amp; ASAL-USUL</div>
+            <h2>Karya Putera Asli Siak untuk Ekosistem Perangkat Lunak Indonesia</h2>
+          </div>
+          <p class="section-desc">Bahasa daerah bukan hanya untuk percakapan lisan — ia sanggup mengekspresikan algoritma, sistem tipe, dan layanan web modern secara utuh.</p>
+        </div>
+
+        <div class="creator-card">
+          <div class="creator-identity">
+            <div class="creator-monogram" aria-hidden="true">MIA</div>
+            <div>
+              <h3>${loloskanHtml(pencipta.namo)}</h3>
+              <div class="creator-origin">${loloskanHtml(pencipta.gelarDaerah)}</div>
+              <div class="creator-role">${loloskanHtml(pencipta.peran)}</div>
+            </div>
+            <div class="creator-links">
+              <a class="btn btn-outline" href="${loloskanHtml(pencipta.github)}" target="_blank" rel="noopener">Profil GitHub @Ilmialfa</a>
+              <a class="btn btn-outline" href="${loloskanHtml(pencipta.repositori)}" target="_blank" rel="noopener">Repositori Gurindam</a>
+            </div>
+          </div>
+          <div class="creator-essay">
+            <blockquote>"${loloskanHtml(pencipta.kutipan)}"</blockquote>
+            <p>${loloskanHtml(pencipta.biografi)}</p>
+            <div class="pillars-grid">
+              <div class="pillar-item">
+                <strong>01. Fonologi Siak Autentik</strong>
+                <span>Mempertahankan vokal <code>-o</code>, geseran <code>gh</code>, dan leksikon Riau sehari-hari.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>02. Sebab-Akibat Terstruktur</strong>
+                <span>Galat membawa alasan <code>mengapo</code> dan dapat dijelaskan dengan <code>kenapo</code>.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>03. Pustaka Baku Mandiri</strong>
+                <span>Peladen HTTP, SQLite, berkas, kripto, dan runner uji tanpa dependensi luar.</span>
+              </div>
+              <div class="pillar-item">
+                <strong>04. Siap Produksi &amp; Interop</strong>
+                <span>Kompilasi ke ES2024 <code>.mjs</code>, Language Server LSP, serta impor <code>node:*</code>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / PETA DOKUMENTASI</div>
+            <h2>Enam Bab Panduan Lengkap Bahasa Gurindam</h2>
+          </div>
+          <p class="section-desc">Dari instalasi pertama, sistem tipe bertahap, pewarisan objek <code>ghupo</code>, hingga merakit situs web berbasiskan SQLite.</p>
+        </div>
+        <div class="chapter-index">
+          ${daftarBabRingkas}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / ARSITEKTUR KOMPILATOR &amp; CLI</div>
+            <h2>Alur Kompilasi dari Sumber <code>.grd</code> hingga ES2024 &amp; LSP</h2>
+          </div>
+          <p class="section-desc">Inti bahasa di <code>src/core/</code> berjalan identik di Node.js maupun peramban web tanpa perubahan kode.</p>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-node"><span class="pipe-step">01</span><strong>Sumber .grd</strong><span>UTF-8 Melayu Siak</span></div>
+          <div class="pipe-arrow">-&gt;</div>
+          <div class="pipe-node"><span class="pipe-step">02</span><strong>Lexer &amp; Parser</strong><span>Templat &amp; AST</span></div>
+          <div class="pipe-arrow">-&gt;</div>
+          <div class="pipe-node"><span class="pipe-step">03</span><strong>Pemeriksa Tipe</strong><span>Bertahap + GRD-E*</span></div>
+          <div class="pipe-arrow">-&gt;</div>
+          <div class="pipe-node"><span class="pipe-step">04</span><strong>Mesin Ganda</strong><span>Interpreter / ES2024</span></div>
+          <div class="pipe-arrow">-&gt;</div>
+          <div class="pipe-node"><span class="pipe-step">05</span><strong>LSP &amp; Editor</strong><span>Diagnostik &amp; Hover</span></div>
+        </div>
+      </div>
+    </section>
+
+    ${blokBukuTamu}
+  </main>`
+}
+
+bagikan buat renderDokumentasi(babDok) -> Teks {
+    taghuk tocHtml = ""
+    taghuk babHtml = ""
+    untok bab dalam babDok {
+        tocHtml += `<a class="doc-toc-link" href="#bab-${loloskanHtml(bab.id)}">
+          <span class="toc-num">${loloskanHtml(bab.nomor)}</span>
+          <span>${loloskanHtml(bab.judul)}</span>
+        </a>`
+
+        babHtml += `<article class="doc-chapter" id="bab-${loloskanHtml(bab.id)}">
+          <div class="doc-chapter-kicker">BAB ${loloskanHtml(bab.nomor)}</div>
+          <h2>${loloskanHtml(bab.judul)}</h2>
+          <p class="doc-ringkas">${loloskanHtml(bab.ringkas)}</p>
+          <div class="doc-prose">${bab.uraianHtml}</div>
+          <div class="doc-code-box">
+            <div class="doc-code-bar">
+              <span>Contoh Kode (.grd)</span>
+              <button class="copy-mini" data-copy="${loloskanHtml(bab.kodeContoh)}" type="button">Salin Kode</button>
+            </div>
+            <pre class="grd-code"><code>${loloskanHtml(bab.kodeContoh)}</code></pre>
+            <div class="doc-out-box">
+              <span class="doc-out-label">Keluaran Program</span>
+              <pre>${loloskanHtml(bab.hasilContoh)}</pre>
+            </div>
+          </div>
+        </article>`
+    }
+
+    balek `<main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">DOKUMENTASI RESMI BAHASA GURINDAM</div>
+        <h1>Panduan Lengkap Pemrograman Melayu Siak</h1>
+        <p class="lead">Disusun oleh <strong>M. Ilmi Alfaridzi</strong> sebagai rujukan resmi sintaks, sistem tipe, pemrograman berorientasi objek, sebab-akibat, dan pengembangan web dengan Gurindam v1.0.0.</p>
+      </div>
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Daftar Isi Dokumentasi">
+          <div class="doc-sidebar-title">Daftar Bab</div>
+          ${tocHtml}
+          <div class="doc-sidebar-sep"></div>
+          <a class="doc-toc-link" href="./pustaka.html"><span class="toc-num">-&gt;</span><span>Referensi Pustaka Baku</span></a>
+          <a class="doc-toc-link" href="./kamus.html"><span class="toc-num">-&gt;</span><span>Kamus Melayu Siak</span></a>
+          <a class="doc-toc-link" href="./spesifikasi.html"><span class="toc-num">-&gt;</span><span>Spesifikasi &amp; EBNF</span></a>
+        </aside>
+        <div class="doc-content">
+          ${babHtml}
+        </div>
+      </div>
+    </div>
+  </main>`
+}
+
+bagikan buat renderPustaka(modulPustaka) -> Teks {
+    taghuk daftarMenu = ""
+    taghuk daftarKartu = ""
+    untok mod dalam modulPustaka {
+        tetap idSlug = mod.id.ganti(":", "-")
+        daftarMenu += `<a class="doc-toc-link" href="#${loloskanHtml(idSlug)}"><code>${loloskanHtml(mod.id)}</code></a>`
+        taghuk simbolHtml = ""
+        untok s dalam mod.simbol {
+            simbolHtml += `<code>${loloskanHtml(s)}</code>`
+        }
+        daftarKartu += `<article class="doc-chapter" id="${loloskanHtml(idSlug)}">
+          <div class="stdlib-card-head">
+            <div>
+              <div class="doc-chapter-kicker">${loloskanHtml(mod.lingkungan)}</div>
+              <h2><code>${loloskanHtml(mod.id)}</code> — ${loloskanHtml(mod.judul)}</h2>
+            </div>
+          </div>
+          <p class="doc-ringkas">${loloskanHtml(mod.ringkas)}</p>
+          <div class="stdlib-symbols">${simbolHtml}</div>
+          <div class="doc-code-box">
+            <div class="doc-code-bar">
+              <span>Contoh Pemakaian</span>
+              <button class="copy-mini" data-copy="${loloskanHtml(mod.contoh)}" type="button">Salin Kode</button>
+            </div>
+            <pre class="grd-code"><code>${loloskanHtml(mod.contoh)}</code></pre>
+          </div>
+        </article>`
+    }
+
+    balek `<main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">PUSTAKA BAKU GURINDAM (9 MODUL RESMI)</div>
+        <h1>Referensi API Modul Standar <code>gurindam:*</code></h1>
+        <p class="lead">Seluruh modul inti maupun modul peladen web/SQLite tersedia langsung tanpa memerlukan pengelola paket eksternal.</p>
+      </div>
+      <div class="doc-layout">
+        <aside class="doc-sidebar" aria-label="Daftar Modul">
+          <div class="doc-sidebar-title">Modul Tersedia</div>
+          ${daftarMenu}
+        </aside>
+        <div class="doc-content">
+          ${daftarKartu}
+        </div>
+      </div>
+    </div>
+  </main>`
+}
+
+bagikan buat renderKamus(entriKamus) -> Teks {
+    taghuk baris = ""
+    untok e dalam entriKamus {
+        baris += `<tr class="kw-row">
+          <td><code>${loloskanHtml(e.siak)}</code></td>
+          <td>${loloskanHtml(e.kategori)}</td>
+          <td>${loloskanHtml(e.indonesia)}</td>
+          <td><code>${loloskanHtml(e.umum)}</code></td>
+          <td>${loloskanHtml(e.fungsi)}</td>
+        </tr>`
+    }
+
+    balek `<main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">FONOLOGI &amp; LEKSIKON MELAYU SIAK</div>
+        <h1>Kamus Kata Kunci &amp; Tipe Data Gurindam</h1>
+        <p class="lead">Penjelasan aturan fonologis Dialek Melayu Siak (Riau) beserta padanan seluruh kata kunci resmi bahasa pemrograman Gurindam.</p>
+      </div>
+
+      <div class="phonology-grid">
+        <div class="ph-cell">
+          <span class="spec-k">Kaidah 01</span>
+          <h3>Vokal Akhir -a -&gt; -o</h3>
+          <p>Bunyi vokal terbuka di akhir kata dilafalkan <code>-o</code>: <code>kenapo</code>, <code>mengapo</code>, <code>selamo</code>, <code>ghupo</code>, <code>angko</code>, <code>sudahnyo</code>.</p>
+        </div>
+        <div class="ph-cell">
+          <span class="spec-k">Kaidah 02</span>
+          <h3>Konsonan /r/ -&gt; gh</h3>
+          <p>Konsonan geseran velar bersuara khas Siak ditulis <code>gh</code>: <code>oghang</code>, <code>taghuk</code>, <code>daghi</code>, <code>baghu</code>, <code>waghis</code>, <code>dighi</code>.</p>
+        </div>
+        <div class="ph-cell">
+          <span class="spec-k">Kaidah 03</span>
+          <h3>Leksikon Sehari-hari Siak</h3>
+          <p>Kata tugas &amp; verba alamiah Riau: <code>kalau</code>, <code>jikok</code>, <code>cakap</code>, <code>tengok</code>, <code>ambik</code>, <code>balek</code>, <code>betol</code>, <code>tak</code>.</p>
+        </div>
+      </div>
+
+      <div class="search-bar-row" style="margin-top:28px;">
+        <input id="kw-search" type="search" placeholder="Cari kata kunci Melayu Siak, arti Indonesia, atau padanan Inggris..." aria-label="Cari kata kunci" />
+        <span id="kw-count" class="kw-count">${entriKamus.panjang} entri ditampilkan</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Gurindam (Melayu Siak)</th>
+              <th>Kategori</th>
+              <th>Indonesia</th>
+              <th>Padanan Umum</th>
+              <th>Fungsi</th>
+            </tr>
+          </thead>
+          <tbody id="kw-tbody">
+            ${baris}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>`
+}
+
+bagikan buat renderSpesifikasi(teksEbnf: Teks) -> Teks {
+    balek `<main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">SPESIFIKASI FORMAL &amp; TATA BAHASA</div>
+        <h1>Spesifikasi Bahasa &amp; Tata Bahasa ISO-14977 EBNF</h1>
+        <p class="lead">Rancangan formal leksikal, penjagaan baris baru, sistem tipe bertahap, semantik sebab-akibat, serta daftar lengkap kode galat kompilator.</p>
+      </div>
+
+      <div class="spec-summary-grid">
+        <div class="ph-cell">
+          <span class="spec-k">Aturan Baris Baru</span>
+          <h3>Titik Koma Opsional Aman</h3>
+          <p><code>balek</code> yang diikuti ganti baris otomatis bernilai <code>kosong</code>; <code>(</code> dan <code>[</code> di baris baru tak menyambung ekspresi sebelumnya, sementara <code>.</code>, <code>?.</code>, dan <code>|&gt;</code> mendukung rantai multi-baris.</p>
+        </div>
+        <div class="ph-cell">
+          <span class="spec-k">Kode Galat Resmi</span>
+          <h3>GRD-E001 s.d. GRD-E401</h3>
+          <p>Mencakup leksikal (<code>E001-E002</code>), sintaks (<code>E003</code>), cakupan &amp; tetapan (<code>E101-E105</code>), tipe statis bertahap (<code>E201-E205</code>), runtime (<code>E301</code>), dan modul (<code>E401</code>). Jalankan <code>gurindam kenapo &lt;KODE&gt;</code> di CLI.</p>
+        </div>
+      </div>
+
+      <div class="doc-code-box" style="margin-top:24px;">
+        <div class="doc-code-bar">
+          <span>grammar/gurindam.ebnf (ISO-14977 EBNF)</span>
+          <button class="copy-mini" data-copy="${loloskanHtml(teksEbnf)}" type="button">Salin EBNF</button>
+        </div>
+        <pre class="ebnf-pre"><code>${loloskanHtml(teksEbnf)}</code></pre>
+      </div>
+    </div>
+  </main>`
+}
+
+bagikan buat renderStudio() -> Teks {
+    balek `<main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">STUDIO KOMPILATOR PERAMBAN</div>
+        <h1>Tulis, Perikso Tipe, Inspeksi AST &amp; Rakit ke ES2024</h1>
+        <p class="lead">Mesin leksikal, parser, pemeriksa tipe, interpreter, dan transpiler Gurindam berjalan 100% di sisi klien peramban Anda.</p>
+      </div>
+
+      <div class="studio">
+        <div class="studio-toolbar">
+          <div class="toolbar-left">
+            <label for="example-select" class="toolbar-label">Contoh</label>
+            <select id="example-select" aria-label="Pilih contoh program Gurindam"></select>
+          </div>
+          <div class="toolbar-right">
+            <button id="btn-run" class="s-btn s-btn-run" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              Jalankan (Ctrl+Enter)
+            </button>
+            <button id="btn-check" class="s-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Perikso Tipe
+            </button>
+            <button id="btn-format" class="s-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h14"/></svg>
+              Rapikan
+            </button>
+            <button id="btn-share" class="s-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Salin Tautan
+            </button>
+            <button id="btn-download" class="s-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh .grd
+            </button>
+          </div>
+        </div>
+
+        <div class="studio-split">
+          <div class="editor-panel">
+            <div class="panel-bar">
+              <span>arena.grd</span>
+              <span id="cursor-pos">Baris 1, Kolom 1</span>
+            </div>
+            <div class="editor-wrap">
+              <div id="line-gutter" class="line-gutter" aria-hidden="true"></div>
+              <div class="editor-layers">
+                <pre id="editor-highlight" class="editor-highlight" aria-hidden="true"></pre>
+                <textarea id="code-editor" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="output-panel">
+            <div class="output-tabs" role="tablist">
+              <button class="out-tab active" data-tab="keluaran" type="button">Keluaran</button>
+              <button class="out-tab" data-tab="diagnostik" type="button">Diagnostik</button>
+              <button class="out-tab" data-tab="inspeksi" type="button">Token &amp; AST</button>
+              <button class="out-tab" data-tab="js" type="button">ES2024 JS</button>
+            </div>
+            <div id="js-copy-bar" class="sub-bar" style="display:none;">
+              <span>Keluaran transpiler <code>gurindam rakit</code></span>
+              <button id="btn-copy-js" class="copy-mini" type="button">Salin JS</button>
+            </div>
+            <pre id="output-body" class="output-body"></pre>
+          </div>
+        </div>
+
+        <div class="studio-status">
+          <span id="status-text" class="st-ok">Siap.</span>
+          <span id="status-duration"></span>
+        </div>
+      </div>
+    </div>
+  </main>`
+}

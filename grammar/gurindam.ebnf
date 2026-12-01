@@ -1,0 +1,110 @@
+(* ============================================================================
+   Tata Bahasa Formal Gurindam v1.0.0 (ISO-14977 EBNF)
+   Bahasa Pemrograman Melayu Dialek Siak (Riau, Indonesia)
+   ============================================================================ *)
+
+Program         = { Statement } , EOF ;
+
+Statement       = ImportStmt
+                | ExportStmt
+                | TypeAliasStmt
+                | VarDecl
+                | FuncDecl
+                | ClassDecl
+                | IfStmt
+                | SwitchStmt
+                | WhileStmt
+                | ForInStmt
+                | ReturnStmt
+                | BreakStmt
+                | ContinueStmt
+                | TryStmt
+                | ThrowStmt
+                | Block
+                | ExprStmt ;
+
+ImportStmt      = "ambik" , ( Identifier | "{" , ImportSpec , { "," , ImportSpec } , "}" )
+                , "daghi" , StringLiteral , [ ";" ] ;
+ImportSpec      = Identifier , [ "sebagai" , Identifier ] ;
+
+ExportStmt      = "bagikan" , ( VarDecl | FuncDecl | ClassDecl | TypeAliasStmt ) ;
+
+TypeAliasStmt   = "jenis" , Identifier , "=" , TypeNode , [ ";" ] ;
+
+VarDecl         = ( "taghuk" | "tetap" ) , Identifier , [ ":" , TypeNode ]
+                , [ "=" , Expr ] , [ ";" ] ;
+
+FuncDecl        = [ "serentak" ] , "buat" , ( Identifier | "mula" )
+                , "(" , [ ParamList ] , ")" , [ "->" , TypeNode ] , Block ;
+ParamList       = Param , { "," , Param } ;
+Param           = Identifier , [ ":" , TypeNode ] , [ "=" , Expr ] ;
+
+ClassDecl       = "ghupo" , Identifier , [ "waghis" , Identifier ]
+                , "{" , { ClassMember } , "}" ;
+ClassMember     = VarDecl | FuncDecl ;
+
+Block           = "{" , { Statement } , "}" ;
+
+IfStmt          = "kalau" , Expr , Block , [ "lain" , ( IfStmt | Block ) ] ;
+SwitchStmt      = "pilih" , Expr , "{" , { SwitchCase } , [ "bawaan" , Block ] , "}" ;
+SwitchCase      = "jikok" , Expr , { "," , Expr } , Block ;
+
+WhileStmt       = "selamo" , Expr , Block ;
+ForInStmt       = "untok" , Identifier , [ "," , Identifier ] , "dalam" , Expr , Block ;
+
+ReturnStmt      = "balek" , [ Expr ] , [ ";" ] ;
+BreakStmt       = "beghanti" , [ ";" ] ;
+ContinueStmt    = "lanjut" , [ ";" ] ;
+
+TryStmt         = "cubo" , Block
+                , [ "tangkap" , [ "(" , Identifier , ")" ] , Block ]
+                , [ "sudahnyo" , Block ] ;
+ThrowStmt       = "campak" , Expr , [ "mengapo" , Expr ] , [ ";" ] ;
+
+ExprStmt        = Expr , [ ";" ] ;
+
+(* --- Sistem Tipe Bertahap --- *)
+TypeNode        = UnionMember , { "|" , UnionMember } ;
+UnionMember     = PrimaryType , [ "?" ] ;
+PrimaryType     = Identifier , [ "<" , TypeNode , { "," , TypeNode } , ">" ]
+                | "(" , [ TypeNode , { "," , TypeNode } ] , ")" , "->" , TypeNode
+                | "{" , [ ObjectField , { "," , ObjectField } ] , "}" ;
+ObjectField     = Identifier , [ "?" ] , ":" , TypeNode ;
+
+(* --- Hirarki Ekspresi (Terendah ke Tertinggi) --- *)
+Expr            = Assignment ;
+Assignment      = Pipe , [ ( "=" | "+=" | "-=" | "*=" | "/=" | "%=" ) , Assignment ] ;
+Pipe            = Nullish , { "|>" , Nullish } ;
+Nullish         = LogicalOr , { "??" , LogicalOr } ;
+LogicalOr       = LogicalAnd , { ( "atau" | "||" ) , LogicalAnd } ;
+LogicalAnd      = Equality , { ( "dan" | "&&" ) , Equality } ;
+Equality        = Comparison , { ( "==" | "!=" ) , Comparison } ;
+Comparison      = Range , { ( "<" | "<=" | ">" | ">=" ) , Range } ;
+Range           = Additive , [ ( ".." | "..=" ) , Additive ] ;
+Additive        = Multiplicative , { ( "+" | "-" ) , Multiplicative } ;
+Multiplicative  = Power , { ( "*" | "/" | "%" ) , Power } ;
+Power           = Unary , [ "**" , Power ] ;
+Unary           = ( "-" | "tak" | "!" | "tunggu" | "kenapo" ) , Unary | Postfix ;
+Postfix         = Primary , { "(" , [ ArgList ] , ")"
+                            | "[" , Expr , "]"
+                            | ( "." | "?." ) , ( Identifier | Keyword ) } ;
+
+ArgList         = Expr , { "," , Expr } ;
+
+Primary         = NumberLiteral
+                | StringLiteral
+                | TemplateLiteral
+                | "betol" | "salah" | "kosong" | "dighi" | "induk"
+                | "baghu" , Identifier , "(" , [ ArgList ] , ")"
+                | LambdaExpr
+                | Identifier
+                | "(" , Expr , ")"
+                | "[" , [ Expr , { "," , Expr } ] , "]"
+                | "{" , [ MapEntry , { "," , MapEntry } ] , "}" ;
+
+LambdaExpr      = [ "serentak" ] , ( Identifier , "=>" , ( Block | Expr )
+                                   | "(" , [ ParamList ] , ")" , [ "->" , TypeNode ] , "=>" , ( Block | Expr )
+                                   | "buat" , "(" , [ ParamList ] , ")" , [ "->" , TypeNode ] , Block ) ;
+
+MapEntry        = ( Identifier | Keyword | StringLiteral | "[" , Expr , "]" ) , ":" , Expr
+                | Identifier ;

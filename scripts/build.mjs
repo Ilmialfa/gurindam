@@ -12,13 +12,13 @@ if (!fs.existsSync(tscBin)) {
   process.exit(1);
 }
 
-console.log("[1/2] Mengompilasi TypeScript (tsc)...");
+console.log("[1/3] Mengompilasi TypeScript (tsc)...");
 execFileSync(process.execPath, [tscBin, "-p", path.join(rootDir, "tsconfig.json")], {
   cwd: rootDir,
   stdio: "inherit",
 });
 
-console.log("[2/2] Membundel mesin peramban (esbuild)...");
+console.log("[2/3] Membundel mesin peramban (esbuild)...");
 const esbuild = await import("esbuild");
 const outDir = path.join(rootDir, "docs", "assets");
 fs.mkdirSync(outDir, { recursive: true });
@@ -34,4 +34,11 @@ await esbuild.build({
   outfile: path.join(outDir, "gurindam-browser.js"),
 });
 
-console.log("Selesai! Berkas dist/ dan docs/assets/gurindam-browser.js siap digunakan.");
+console.log("[3/3] Membangun situs profil & dokumentasi dengan Gurindam (situs_resmi/bangun_statis.grd)...");
+execFileSync(
+  process.execPath,
+  [path.join(rootDir, "bin", "gurindam.js"), path.join(rootDir, "situs_resmi", "bangun_statis.grd")],
+  { cwd: rootDir, stdio: "inherit" }
+);
+
+console.log("Selesai! Berkas dist/, docs/assets/gurindam-browser.js, dan situs resmi HTML siap digunakan.");

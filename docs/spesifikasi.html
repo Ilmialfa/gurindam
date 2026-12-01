@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="kertas">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spesifikasi &amp; Tata Bahasa EBNF — Gurindam (.grd)</title>
+  <meta name="description" content="Bahasa pemrograman Gurindam (.grd) berlogat Melayu Siak (Riau, Indonesia) — diciptakan oleh M. Ilmi Alfaridzi, Putera Asli Siak." />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="30" height="30" />
+        <span class="brand-name">GURINDAM</span>
+        <span class="brand-meta">v1.0.0 · .grd</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka Baku</a><a href="./kamus.html">Kamus Siak</a><a href="./spesifikasi.html" class="nav-active">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" title="Tukar tema tampilan">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
+          </svg>
+          <span id="theme-label">Mode Malam</span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav container" aria-label="Navigasi ringkas">
+      <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka Baku</a><a href="./kamus.html">Kamus Siak</a><a href="./spesifikasi.html" class="nav-active">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-header">
+        <div class="section-kicker">SPESIFIKASI FORMAL &amp; TATA BAHASA</div>
+        <h1>Spesifikasi Bahasa &amp; Tata Bahasa ISO-14977 EBNF</h1>
+        <p class="lead">Rancangan formal leksikal, penjagaan baris baru, sistem tipe bertahap, semantik sebab-akibat, serta daftar lengkap kode galat kompilator.</p>
+      </div>
+
+      <div class="spec-summary-grid">
+        <div class="ph-cell">
+          <span class="spec-k">Aturan Baris Baru</span>
+          <h3>Titik Koma Opsional Aman</h3>
+          <p><code>balek</code> yang diikuti ganti baris otomatis bernilai <code>kosong</code>; <code>(</code> dan <code>[</code> di baris baru tak menyambung ekspresi sebelumnya, sementara <code>.</code>, <code>?.</code>, dan <code>|&gt;</code> mendukung rantai multi-baris.</p>
+        </div>
+        <div class="ph-cell">
+          <span class="spec-k">Kode Galat Resmi</span>
+          <h3>GRD-E001 s.d. GRD-E401</h3>
+          <p>Mencakup leksikal (<code>E001-E002</code>), sintaks (<code>E003</code>), cakupan &amp; tetapan (<code>E101-E105</code>), tipe statis bertahap (<code>E201-E205</code>), runtime (<code>E301</code>), dan modul (<code>E401</code>). Jalankan <code>gurindam kenapo &lt;KODE&gt;</code> di CLI.</p>
+        </div>
+      </div>
+
+      <div class="doc-code-box" style="margin-top:24px;">
+        <div class="doc-code-bar">
+          <span>grammar/gurindam.ebnf (ISO-14977 EBNF)</span>
+          <button class="copy-mini" data-copy="(* ============================================================================
+   Tata Bahasa Formal Gurindam v1.0.0 (ISO-14977 EBNF)
+   Bahasa Pemrograman Melayu Dialek Siak (Riau, Indonesia)
+   ============================================================================ *)
+
+Program         = { Statement } , EOF ;
+
+Statement       = ImportStmt
+                | ExportStmt
+                | TypeAliasStmt
+                | VarDecl
+                | FuncDecl
+                | ClassDecl
+                | IfStmt
+                | SwitchStmt
+                | WhileStmt
+                | ForInStmt
+                | ReturnStmt
+                | BreakStmt
+                | ContinueStmt
+                | TryStmt
+                | ThrowStmt
+                | Block
+                | ExprStmt ;
+
+ImportStmt      = &quot;ambik&quot; , ( Identifier | &quot;{&quot; , ImportSpec , { &quot;,&quot; , ImportSpec } , &quot;}&quot; )
+                , &quot;daghi&quot; , StringLiteral , [ &quot;;&quot; ] ;
+ImportSpec      = Identifier , [ &quot;sebagai&quot; , Identifier ] ;
+
+ExportStmt      = &quot;bagikan&quot; , ( VarDecl | FuncDecl | ClassDecl | TypeAliasStmt ) ;
+
+TypeAliasStmt   = &quot;jenis&quot; , Identifier , &quot;=&quot; , TypeNode , [ &quot;;&quot; ] ;
+
+VarDecl         = ( &quot;taghuk&quot; | &quot;tetap&quot; ) , Identifier , [ &quot;:&quot; , TypeNode ]
+                , [ &quot;=&quot; , Expr ] , [ &quot;;&quot; ] ;
+
+FuncDecl        = [ &quot;serentak&quot; ] , &quot;buat&quot; , ( Identifier | &quot;mula&quot; )
+                , &quot;(&quot; , [ ParamList ] , &quot;)&quot; , [ &quot;-&gt;&quot; , TypeNode ] , Block ;
+ParamList       = Param , { &quot;,&quot; , Param } ;
+Param           = Identifier , [ &quot;:&quot; , TypeNode ] , [ &quot;=&quot; , Expr ] ;
+
+ClassDecl       = &quot;ghupo&quot; , Identifier , [ &quot;waghis&quot; , Identifier ]
+                , &quot;{&quot; , { ClassMember } , &quot;}&quot; ;
+ClassMember     = VarDecl | FuncDecl ;
+
+Block           = &quot;{&quot; , { Statement } , &quot;}&quot; ;
+
+IfStmt          = &quot;kalau&quot; , Expr , Block , [ &quot;lain&quot; , ( IfStmt | Block ) ] ;
+SwitchStmt      = &quot;pilih&quot; , Expr , &quot;{&quot; , { SwitchCase } , [ &quot;bawaan&quot; , Block ] , &quot;}&quot; ;
+SwitchCase      = &quot;jikok&quot; , Expr , { &quot;,&quot; , Expr } , Block ;
+
+WhileStmt       = &quot;selamo&quot; , Expr , Block ;
+ForInStmt       = &quot;untok&quot; , Identifier , [ &quot;,&quot; , Identifier ] , &quot;dalam&quot; , Expr , Block ;
+
+ReturnStmt      = &quot;balek&quot; , [ Expr ] , [ &quot;;&quot; ] ;
+BreakStmt       = &quot;beghanti&quot; , [ &quot;;&quot; ] ;
+ContinueStmt    = &quot;lanjut&quot; , [ &quot;;&quot; ] ;
+
+TryStmt         = &quot;cubo&quot; , Block
+                , [ &quot;tangkap&quot; , [ &quot;(&quot; , Identifier , &quot;)&quot; ] , Block ]
+                , [ &quot;sudahnyo&quot; , Block ] ;
+ThrowStmt       = &quot;campak&quot; , Expr , [ &quot;mengapo&quot; , Expr ] , [ &quot;;&quot; ] ;
+
+ExprStmt        = Expr , [ &quot;;&quot; ] ;
+
+(* --- Sistem Tipe Bertahap --- *)
+TypeNode        = UnionMember , { &quot;|&quot; , UnionMember } ;
+UnionMember     = PrimaryType , [ &quot;?&quot; ] ;
+PrimaryType     = Identifier , [ &quot;&lt;&quot; , TypeNode , { &quot;,&quot; , TypeNode } , &quot;&gt;&quot; ]
+                | &quot;(&quot; , [ TypeNode , { &quot;,&quot; , TypeNode } ] , &quot;)&quot; , &quot;-&gt;&quot; , TypeNode
+                | &quot;{&quot; , [ ObjectField , { &quot;,&quot; , ObjectField } ] , &quot;}&quot; ;
+ObjectField     = Identifier , [ &quot;?&quot; ] , &quot;:&quot; , TypeNode ;
+
+(* --- Hirarki Ekspresi (Terendah ke Tertinggi) --- *)
+Expr            = Assignment ;
+Assignment      = Pipe , [ ( &quot;=&quot; | &quot;+=&quot; | &quot;-=&quot; | &quot;*=&quot; | &quot;/=&quot; | &quot;%=&quot; ) , Assignment ] ;
+Pipe            = Nullish , { &quot;|&gt;&quot; , Nullish } ;
+Nullish         = LogicalOr , { &quot;??&quot; , LogicalOr } ;
+LogicalOr       = LogicalAnd , { ( &quot;atau&quot; | &quot;||&quot; ) , LogicalAnd } ;
+LogicalAnd      = Equality , { ( &quot;dan&quot; | &quot;&amp;&amp;&quot; ) , Equality } ;
+Equality        = Comparison , { ( &quot;==&quot; | &quot;!=&quot; ) , Comparison } ;
+Comparison      = Range , { ( &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; ) , Range } ;
+Range           = Additive , [ ( &quot;..&quot; | &quot;..=&quot; ) , Additive ] ;
+Additive        = Multiplicative , { ( &quot;+&quot; | &quot;-&quot; ) , Multiplicative } ;
+Multiplicative  = Power , { ( &quot;*&quot; | &quot;/&quot; | &quot;%&quot; ) , Power } ;
+Power           = Unary , [ &quot;**&quot; , Power ] ;
+Unary           = ( &quot;-&quot; | &quot;tak&quot; | &quot;!&quot; | &quot;tunggu&quot; | &quot;kenapo&quot; ) , Unary | Postfix ;
+Postfix         = Primary , { &quot;(&quot; , [ ArgList ] , &quot;)&quot;
+                            | &quot;[&quot; , Expr , &quot;]&quot;
+                            | ( &quot;.&quot; | &quot;?.&quot; ) , ( Identifier | Keyword ) } ;
+
+ArgList         = Expr , { &quot;,&quot; , Expr } ;
+
+Primary         = NumberLiteral
+                | StringLiteral
+                | TemplateLiteral
+                | &quot;betol&quot; | &quot;salah&quot; | &quot;kosong&quot; | &quot;dighi&quot; | &quot;induk&quot;
+                | &quot;baghu&quot; , Identifier , &quot;(&quot; , [ ArgList ] , &quot;)&quot;
+                | LambdaExpr
+                | Identifier
+                | &quot;(&quot; , Expr , &quot;)&quot;
+                | &quot;[&quot; , [ Expr , { &quot;,&quot; , Expr } ] , &quot;]&quot;
+                | &quot;{&quot; , [ MapEntry , { &quot;,&quot; , MapEntry } ] , &quot;}&quot; ;
+
+LambdaExpr      = [ &quot;serentak&quot; ] , ( Identifier , &quot;=&gt;&quot; , ( Block | Expr )
+                                   | &quot;(&quot; , [ ParamList ] , &quot;)&quot; , [ &quot;-&gt;&quot; , TypeNode ] , &quot;=&gt;&quot; , ( Block | Expr )
+                                   | &quot;buat&quot; , &quot;(&quot; , [ ParamList ] , &quot;)&quot; , [ &quot;-&gt;&quot; , TypeNode ] , Block ) ;
+
+MapEntry        = ( Identifier | Keyword | StringLiteral | &quot;[&quot; , Expr , &quot;]&quot; ) , &quot;:&quot; , Expr
+                | Identifier ;
+" type="button">Salin EBNF</button>
+        </div>
+        <pre class="ebnf-pre"><code>(* ============================================================================
+   Tata Bahasa Formal Gurindam v1.0.0 (ISO-14977 EBNF)
+   Bahasa Pemrograman Melayu Dialek Siak (Riau, Indonesia)
+   ============================================================================ *)
+
+Program         = { Statement } , EOF ;
+
+Statement       = ImportStmt
+                | ExportStmt
+                | TypeAliasStmt
+                | VarDecl
+                | FuncDecl
+                | ClassDecl
+                | IfStmt
+                | SwitchStmt
+                | WhileStmt
+                | ForInStmt
+                | ReturnStmt
+                | BreakStmt
+                | ContinueStmt
+                | TryStmt
+                | ThrowStmt
+                | Block
+                | ExprStmt ;
+
+ImportStmt      = &quot;ambik&quot; , ( Identifier | &quot;{&quot; , ImportSpec , { &quot;,&quot; , ImportSpec } , &quot;}&quot; )
+                , &quot;daghi&quot; , StringLiteral , [ &quot;;&quot; ] ;
+ImportSpec      = Identifier , [ &quot;sebagai&quot; , Identifier ] ;
+
+ExportStmt      = &quot;bagikan&quot; , ( VarDecl | FuncDecl | ClassDecl | TypeAliasStmt ) ;
+
+TypeAliasStmt   = &quot;jenis&quot; , Identifier , &quot;=&quot; , TypeNode , [ &quot;;&quot; ] ;
+
+VarDecl         = ( &quot;taghuk&quot; | &quot;tetap&quot; ) , Identifier , [ &quot;:&quot; , TypeNode ]
+                , [ &quot;=&quot; , Expr ] , [ &quot;;&quot; ] ;
+
+FuncDecl        = [ &quot;serentak&quot; ] , &quot;buat&quot; , ( Identifier | &quot;mula&quot; )
+                , &quot;(&quot; , [ ParamList ] , &quot;)&quot; , [ &quot;-&gt;&quot; , TypeNode ] , Block ;
+ParamList       = Param , { &quot;,&quot; , Param } ;
+Param           = Identifier , [ &quot;:&quot; , TypeNode ] , [ &quot;=&quot; , Expr ] ;
+
+ClassDecl       = &quot;ghupo&quot; , Identifier , [ &quot;waghis&quot; , Identifier ]
+                , &quot;{&quot; , { ClassMember } , &quot;}&quot; ;
+ClassMember     = VarDecl | FuncDecl ;
+
+Block           = &quot;{&quot; , { Statement } , &quot;}&quot; ;
+
+IfStmt          = &quot;kalau&quot; , Expr , Block , [ &quot;lain&quot; , ( IfStmt | Block ) ] ;
+SwitchStmt      = &quot;pilih&quot; , Expr , &quot;{&quot; , { SwitchCase } , [ &quot;bawaan&quot; , Block ] , &quot;}&quot; ;
+SwitchCase      = &quot;jikok&quot; , Expr , { &quot;,&quot; , Expr } , Block ;
+
+WhileStmt       = &quot;selamo&quot; , Expr , Block ;
+ForInStmt       = &quot;untok&quot; , Identifier , [ &quot;,&quot; , Identifier ] , &quot;dalam&quot; , Expr , Block ;
+
+ReturnStmt      = &quot;balek&quot; , [ Expr ] , [ &quot;;&quot; ] ;
+BreakStmt       = &quot;beghanti&quot; , [ &quot;;&quot; ] ;
+ContinueStmt    = &quot;lanjut&quot; , [ &quot;;&quot; ] ;
+
+TryStmt         = &quot;cubo&quot; , Block
+                , [ &quot;tangkap&quot; , [ &quot;(&quot; , Identifier , &quot;)&quot; ] , Block ]
+                , [ &quot;sudahnyo&quot; , Block ] ;
+ThrowStmt       = &quot;campak&quot; , Expr , [ &quot;mengapo&quot; , Expr ] , [ &quot;;&quot; ] ;
+
+ExprStmt        = Expr , [ &quot;;&quot; ] ;
+
+(* --- Sistem Tipe Bertahap --- *)
+TypeNode        = UnionMember , { &quot;|&quot; , UnionMember } ;
+UnionMember     = PrimaryType , [ &quot;?&quot; ] ;
+PrimaryType     = Identifier , [ &quot;&lt;&quot; , TypeNode , { &quot;,&quot; , TypeNode } , &quot;&gt;&quot; ]
+                | &quot;(&quot; , [ TypeNode , { &quot;,&quot; , TypeNode } ] , &quot;)&quot; , &quot;-&gt;&quot; , TypeNode
+                | &quot;{&quot; , [ ObjectField , { &quot;,&quot; , ObjectField } ] , &quot;}&quot; ;
+ObjectField     = Identifier , [ &quot;?&quot; ] , &quot;:&quot; , TypeNode ;
+
+(* --- Hirarki Ekspresi (Terendah ke Tertinggi) --- *)
+Expr            = Assignment ;
+Assignment      = Pipe , [ ( &quot;=&quot; | &quot;+=&quot; | &quot;-=&quot; | &quot;*=&quot; | &quot;/=&quot; | &quot;%=&quot; ) , Assignment ] ;
+Pipe            = Nullish , { &quot;|&gt;&quot; , Nullish } ;
+Nullish         = LogicalOr , { &quot;??&quot; , LogicalOr } ;
+LogicalOr       = LogicalAnd , { ( &quot;atau&quot; | &quot;||&quot; ) , LogicalAnd } ;
+LogicalAnd      = Equality , { ( &quot;dan&quot; | &quot;&amp;&amp;&quot; ) , Equality } ;
+Equality        = Comparison , { ( &quot;==&quot; | &quot;!=&quot; ) , Comparison } ;
+Comparison      = Range , { ( &quot;&lt;&quot; | &quot;&lt;=&quot; | &quot;&gt;&quot; | &quot;&gt;=&quot; ) , Range } ;
+Range           = Additive , [ ( &quot;..&quot; | &quot;..=&quot; ) , Additive ] ;
+Additive        = Multiplicative , { ( &quot;+&quot; | &quot;-&quot; ) , Multiplicative } ;
+Multiplicative  = Power , { ( &quot;*&quot; | &quot;/&quot; | &quot;%&quot; ) , Power } ;
+Power           = Unary , [ &quot;**&quot; , Power ] ;
+Unary           = ( &quot;-&quot; | &quot;tak&quot; | &quot;!&quot; | &quot;tunggu&quot; | &quot;kenapo&quot; ) , Unary | Postfix ;
+Postfix         = Primary , { &quot;(&quot; , [ ArgList ] , &quot;)&quot;
+                            | &quot;[&quot; , Expr , &quot;]&quot;
+                            | ( &quot;.&quot; | &quot;?.&quot; ) , ( Identifier | Keyword ) } ;
+
+ArgList         = Expr , { &quot;,&quot; , Expr } ;
+
+Primary         = NumberLiteral
+                | StringLiteral
+                | TemplateLiteral
+                | &quot;betol&quot; | &quot;salah&quot; | &quot;kosong&quot; | &quot;dighi&quot; | &quot;induk&quot;
+                | &quot;baghu&quot; , Identifier , &quot;(&quot; , [ ArgList ] , &quot;)&quot;
+                | LambdaExpr
+                | Identifier
+                | &quot;(&quot; , Expr , &quot;)&quot;
+                | &quot;[&quot; , [ Expr , { &quot;,&quot; , Expr } ] , &quot;]&quot;
+                | &quot;{&quot; , [ MapEntry , { &quot;,&quot; , MapEntry } ] , &quot;}&quot; ;
+
+LambdaExpr      = [ &quot;serentak&quot; ] , ( Identifier , &quot;=&gt;&quot; , ( Block | Expr )
+                                   | &quot;(&quot; , [ ParamList ] , &quot;)&quot; , [ &quot;-&gt;&quot; , TypeNode ] , &quot;=&gt;&quot; , ( Block | Expr )
+                                   | &quot;buat&quot; , &quot;(&quot; , [ ParamList ] , &quot;)&quot; , [ &quot;-&gt;&quot; , TypeNode ] , Block ) ;
+
+MapEntry        = ( Identifier | Keyword | StringLiteral | &quot;[&quot; , Expr , &quot;]&quot; ) , &quot;:&quot; , Expr
+                | Identifier ;
+</code></pre>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>GURINDAM v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
+        <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
+      </div>
+      <div class="footer-links">
+        <a href="./dokumentasi.html">Dokumentasi</a>
+        <a href="./pustaka.html">Pustaka Baku</a>
+        <a href="./kamus.html">Kamus Siak</a>
+        <a href="./spesifikasi.html">Spesifikasi EBNF</a>
+        <a href="./studio.html">Studio Kompilator</a>
+        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/site.js"></script>
+  
+</body>
+</html>

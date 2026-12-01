@@ -1,0 +1,182 @@
+# data_dokumentasi.grd — Data profil pencipta, bab dokumentasi, pustaka baku, dan kamus Melayu Siak
+
+bagikan tetap PENCIPTA = {
+    namo: "M. Ilmi Alfaridzi",
+    gelarDaerah: "Putera Asli Siak, Riau, Indonesia",
+    peran: "Pencipta & Perancang Utama Bahasa Pemrograman Gurindam",
+    github: "https://github.com/Ilmialfa",
+    repositori: "https://github.com/Ilmialfa/gurindam",
+    kutipan: "Jika hendak mengenal orang berbangsa, lihat kepada budi dan bahasa — kini bahasa Melayu Siak turut hidup merangkai logika mesin modern.",
+    biografi: "Lahir dari semangat memajukan warisan intelektual Tanah Siak Sri Indrapura, M. Ilmi Alfaridzi merancang Gurindam bukan sekadar alih kata kunci, melainkan bahasa pemrograman utuh yang mencerminkan fonologi dialek Melayu Siak serta filsafat sebab-akibat Gurindam Dua Belas di atas arsitektur kompilator dan runtime modern."
+}
+
+bagikan tetap BAB_DOKUMENTASI = [
+    {
+        id: "mulai-cepat",
+        nomor: "01",
+        judul: "Pemasangan, CLI & Program Pertamo",
+        ringkas: "Menyiapkan Node.js, membangun kompilator Gurindam, dan menjalankan skrip .grd pertamo.",
+        uraianHtml: "<p>Bahasa pemrograman <strong>Gurindam</strong> berjalan di atas Node.js (>= 20.0.0; disarankan Node 24+ untok dukungan <code>node:sqlite</code> bawaan) tanpo dependensi runtime eksternal. Seluruh perkakas resmi—mulai dari interpreter, pemeriksa tipe, pemformat kode, kompilator ES2024, hingga <em>Language Server</em> (LSP)—tersedia melalui perintah <code>gurindam</code>.</p><p>Setiap projek baru dapat dibuat seketika memakai <code>gurindam mula namo-projek --templat web</code>, yang menghasilkan berkas manifes <code>gurindam.json</code> dan titik masuk <code>utama.grd</code>.</p>",
+        kodeContoh: "# 1. Pasang dan bangun dari repositori\n# git clone https://github.com/Ilmialfa/gurindam\n# npm install && npm run build\n\n# 2. Program pertamo Melayu Siak\ntetap namo: Teks = \"M. Ilmi Alfaridzi\"\ntetap negeri: Teks = \"Siak Sri Indrapura, Riau\"\n\nbuat sapa(oghang: Teks, asal: Teks) -> Teks {\n    balek `Assalamu'alaikum, ${oghang} daghi ${asal}!`\n}\n\ncakap(sapa(namo, negeri))",
+        hasilContoh: "Assalamu'alaikum, M. Ilmi Alfaridzi daghi Siak Sri Indrapura, Riau!"
+    },
+    {
+        id: "sintaks-siak",
+        nomor: "02",
+        judul: "Fonologi Siak, Variabel, Percabangan & Gelung",
+        ringkas: "Menggunakan taghuk, tetap, kalau/lain, pilih/jikok/bawaan, selamo, dan untok...dalam.",
+        uraianHtml: "<p>Kata kunci Gurindam mengikuti tiga hukum bunyi Bahasa Melayu Dialek Siak: vokal akhir <code>-a</code> terbuka bergeser ke <code>-o</code> (<code>selamo</code>, <code>ghupo</code>, <code>kenapo</code>), konsonan <code>/r/</code> menjadi geseran velar <code>gh</code> (<code>taghuk</code>, <code>daghi</code>, <code>baghu</code>, <code>oghang</code>), serta leksikon keseharian Riau (<code>kalau</code>, <code>cakap</code>, <code>ambik</code>, <code>balek</code>).</p><p>Variabel ubah dideklarasikan dengan <code>taghuk</code>, sedangkan tetapan malar memakai <code>tetap</code>. Perulangan <code>untok ... dalam</code> mendukung <code>Senaghai</code>, <code>Kamus</code> (dengan kunci dan nilai sekaligus), <code>Teks</code>, serta rentang <code>..</code> dan <code>..=</code>.</p>",
+        kodeContoh: "taghuk jumlah: Angko = 0\n\nuntok i dalam 1..=6 {\n    kalau i == 4 { lanjut }\n    jumlah += i\n}\n\npilih jumlah {\n    jikok 17 {\n        cakap(\"Jumlah tepat tujuh belas:\", jumlah)\n    }\n    bawaan {\n        cakap(\"Jumlah:\", jumlah)\n    }\n}",
+        hasilContoh: "Jumlah tepat tujuh belas: 17"
+    },
+    {
+        id: "sistem-tipe",
+        nomor: "03",
+        judul: "Sistem Tipe Bertahap Opsional",
+        ringkas: "Menulis luwes seperti skrip atau mengaktifkan pemeriksaan statis dengan Angko, Teks, T?, dan jenis.",
+        uraianHtml: "<p>Gurindam menganut <strong>pengetikan bertahap</strong> (<em>gradual typing</em>). Parameter tanpa anotasi bertipe <code>ApoAjo</code>, sementara <code>taghuk</code> dan <code>tetap</code> menyimpulkan tipe dari nilai awalnya bila memungkinkan.</p><p>Saat proyek membesar, tambahkan anotasi <code>Angko</code>, <code>Teks</code>, <code>Logika</code>, <code>Kosong</code>, <code>Senaghai&lt;T&gt;</code>, <code>Kamus&lt;K, V&gt;</code>, tipe opsional <code>T?</code>, gabungan <code>A | B</code>, tipe fungsi <code>(Angko) -&gt; Teks</code>, atau alias <code>jenis</code>. Pemeriksa tipe (<code>gurindam perikso</code>) menangkap salah tipe (<code>GRD-E201</code>) dan salah jumlah argumen (<code>GRD-E204</code>) sebelum program dijalankan.</p>",
+        kodeContoh: "jenis Pengguna = { namo: Teks, gelar?: Teks }\n\nbuat sapaRasmi(namo: Teks, gelar: Teks?) -> Teks {\n    tetap sebutan = gelar ?? \"Saudaro\"\n    balek `Selamat datang, ${sebutan} ${namo}.`\n}\n\ncakap(sapaRasmi(\"Ilmi\", \"Datuk\"))\ncakap(sapaRasmi(\"Awang\", kosong))",
+        hasilContoh: "Selamat datang, Datuk Ilmi.\nSelamat datang, Saudaro Awang."
+    },
+    {
+        id: "oop-ghupo",
+        nomor: "04",
+        judul: "Pemrograman Objek Ringan (ghupo & waghis)",
+        ringkas: "Merancang cetak biru objek dengan ghupo, pewarisan waghis, mula, dighi, induk, dan baghu.",
+        uraianHtml: "<p>Deklarasi kelas dalam Gurindam memakai kata kunci <code>ghupo</code> (rupa). Metode pembangun bernama <code>buat mula(...)</code>, instansi saat ini diakses lewat <code>dighi</code>, dan pewarisan dinyatakan memakai <code>waghis</code> dengan akses kelas induk melalui <code>induk</code>.</p><p>Pemeriksa tipe turut memvalidasi subtiping nominal: instansi kelas anak sah diberikan ke parameter bertipe kelas induknyo.</p>",
+        kodeContoh: "ghupo Negeri {\n    taghuk namo: Teks\n    buat mula(namo: Teks) { dighi.namo = namo }\n    buat perihal() -> Teks { balek `Negeri ${dighi.namo}` }\n}\n\nghupo Kabupaten waghis Negeri {\n    taghuk ibukota: Teks\n    buat mula(namo: Teks, ibukota: Teks) {\n        induk.mula(namo)\n        dighi.ibukota = ibukota\n    }\n    buat perihal() -> Teks {\n        balek `${induk.perihal()}, berpusat di ${dighi.ibukota}.`\n    }\n}\n\ntetap siak = baghu Kabupaten(\"Siak\", \"Siak Sri Indrapura\")\ncakap(siak.perihal())",
+        hasilContoh: "Negeri Siak, berpusat di Siak Sri Indrapura."
+    },
+    {
+        id: "sebab-akibat",
+        nomor: "05",
+        judul: "Sebab-Akibat Eksplisit (kenapo & mengapo)",
+        ringkas: "Menghubungkan syarat dan jawab pada penanganan galat dengan campak ... mengapo ... dan kenapo.",
+        uraianHtml: "<p>Terinspirasi dari struktur dua baris <em>Gurindam Dua Belas</em> (sebab dan akibat), setiap pelemparan masalah melalui <code>campak</code> dapat langsung mengikat sebabnya dengan kata kunci <code>mengapo</code>.</p><p>Saat ditangkap di blok <code>cubo { ... } tangkap (masalah) { ... } sudahnyo { ... }</code>, pengembang dapat membaca <code>masalah.pesan</code>, <code>masalah.mengapo</code>, lokasi baris/kolom, atau memanggil <code>kenapo masalah</code> untuk penjelasan naratif lengkap.</p>",
+        kodeContoh: "buat bagiRata(jumlah: Angko, oghang: Angko) -> Angko {\n    kalau oghang <= 0 {\n        campak \"Tak biso membagi hasil\"\n            mengapo \"Jumlah oghang penerima mesti lebih daghi nol\"\n    }\n    balek jumlah / oghang\n}\n\ncubo {\n    cakap(bagiRata(120, 0))\n} tangkap (e) {\n    cakap(kenapo e)\n}",
+        hasilContoh: "Masalah: Tak biso membagi hasil\nMengapo: Jumlah oghang penerima mesti lebih daghi nol\nDi baris 3, kolom 9"
+    },
+    {
+        id: "web-sqlite",
+        nomor: "06",
+        judul: "Website Full-Stack & SQLite Bawaan",
+        ringkas: "Membangun peladen web HTTP, berkas statis, API JSON, dan basisdata SQLite hanya dengan modul baku.",
+        uraianHtml: "<p>Modul <code>gurindam:web</code> menyediakan router HTTP lengkap (<code>.ambik</code>, <code>.kighim</code>, <code>.ubah</code>, <code>.buang</code>, <code>.pakai</code>, <code>.statis</code>), pengurai parameter rute <code>:param</code>, dan pengaman XSS <code>loloskanHtml</code>. Sedangkan <code>gurindam:basisdata</code> membungkus SQLite bawaan secara langsung.</p><p>Bahakan situs profil dan dokumentasi yang sedang Anda baco ini turut ditulis dan dijalankan langsung di atas peladen <code>situs_resmi/peladen.grd</code>!</p>",
+        kodeContoh: "ambik { buatPeladen, loloskanHtml } daghi \"gurindam:web\"\nambik { bukakBasisdata } daghi \"gurindam:basisdata\"\n\ntetap db = bukakBasisdata(\":memory:\")\ndb.eksekusi(\"CREATE TABLE catatan (id INTEGER PRIMARY KEY, isi TEXT)\")\ndb.jalankan(\"INSERT INTO catatan (isi) VALUES (?)\", [\"Salam Siak!\"])\n\ntetap peladen = buatPeladen()\npeladen.ambik(\"/api/catatan\", (p, balas) => {\n    balas.json(db.ambikSemuo(\"SELECT * FROM catatan\"))\n})\n\ntetap info = tunggu peladen.hidupkan(3000)\ncakap(`Peladen aktif di ${info.alamat}`)",
+        hasilContoh: "Peladen aktif di http://127.0.0.1:3000"
+    }
+]
+
+bagikan tetap MODUL_PUSTAKA = [
+    {
+        id: "gurindam:web",
+        judul: "Peladen HTTP, Router, Berkas Statis & Klien Fetch",
+        lingkungan: "Node.js CLI",
+        ringkas: "Membangun aplikasi web SSR HTML, API JSON dengan parameter jalur, middleware, berkas statis, dan klien HTTP asinkron.",
+        simbol: ["buatPeladen()", ".ambik()", ".kighim()", ".ubah()", ".buang()", ".pakai()", ".statis()", ".hidupkan()", "loloskanHtml()", "ambikUrl()", "kighimJson()"],
+        contoh: "ambik { buatPeladen, loloskanHtml } daghi \"gurindam:web\"\n\ntetap peladen = buatPeladen()\npeladen.ambik(\"/salam/:namo\", (p, balas) => {\n    balas.html(`<h1>Assalamu'alaikum, ${loloskanHtml(p.param.namo)}</h1>`)\n})\ntetap info = tunggu peladen.hidupkan(3000)"
+    },
+    {
+        id: "gurindam:basisdata",
+        judul: "Basisdata SQLite Bawaan",
+        lingkungan: "Node.js >= 22.5",
+        ringkas: "Menjalankan kueri SQL DDL dan DML dengan parameter terikat, mengembalikan Kamus dan Senaghai Gurindam secara langsung.",
+        simbol: ["bukakBasisdata(jalur)", ".eksekusi(sql)", ".jalankan(sql, params)", ".ambikSatu(sql, params)", ".ambikSemuo(sql, params)", ".tutup()"],
+        contoh: "ambik { bukakBasisdata } daghi \"gurindam:basisdata\"\n\ntetap db = bukakBasisdata(\":memory:\")\ndb.eksekusi(\"CREATE TABLE kota (namo TEXT, negeri TEXT)\")\ndb.jalankan(\"INSERT INTO kota VALUES (?, ?)\", [\"Siak\", \"Riau\"])\ncakap(db.ambikSemuo(\"SELECT * FROM kota\"))"
+    },
+    {
+        id: "gurindam:matematika",
+        judul: "Fungsi Matematis & Bilangan Acak",
+        lingkungan: "Portabel (CLI + Peramban)",
+        ringkas: "Konstanta PI dan E beserta fungsi akar, pangkat, pembulatan, trigonometri, nilai ekstrem, batas jepit, dan pengacakan.",
+        simbol: ["PI", "E", "akar()", "pangkat()", "bulat()", "lantai()", "langit()", "mutlak()", "sin()", "cos()", "tan()", "log()", "maks()", "min()", "acak()", "acakBulat()", "jepit()"],
+        contoh: "ambik { PI, bulat, akar, acakBulat } daghi \"gurindam:matematika\"\n\ncakap(\"Luas:\", bulat(PI * 7 * 7))\ncakap(\"Akar 144:\", akar(144))\ncakap(\"Undian:\", acakBulat(1, 100))"
+    },
+    {
+        id: "gurindam:berkas",
+        judul: "I/O Berkas & Direktori",
+        lingkungan: "Node.js CLI",
+        ringkas: "Membaca, menulis, menambah teks dan JSON, memeriksa berkas, membuat folder, serta menyusun jalur lintas platform.",
+        simbol: ["bacoTeks()", "tulihTeks()", "tambahTeks()", "bacoJson()", "tulihJson()", "adoBerkas()", "buatFolder()", "daftaBerkas()", "buangBerkas()", "gabungJalur()"],
+        contoh: "ambik { tulihJson, bacoJson } daghi \"gurindam:berkas\"\n\ntulihJson(\"data/profil.json\", { namo: \"M. Ilmi Alfaridzi\", asal: \"Siak\" }, betol)\ncakap(bacoJson(\"data/profil.json\").namo)"
+    },
+    {
+        id: "gurindam:kripto",
+        judul: "Kriptografi & Pengenal Unik",
+        lingkungan: "Node.js CLI",
+        ringkas: "Membuat ringkasan SHA-256, tanda tangan HMAC-SHA256, UUID v4 acak, dan token heksadesimal.",
+        simbol: ["sha256(teks)", "hmacSha256(kunci, teks)", "uuid()", "tokenAcak(byte?)"],
+        contoh: "ambik { sha256, uuid, tokenAcak } daghi \"gurindam:kripto\"\n\ncakap(\"UUID :\", uuid())\ncakap(\"Hash :\", sha256(\"gurindam-siak\"))\ncakap(\"Token:\", tokenAcak(16))"
+    },
+    {
+        id: "gurindam:waktu",
+        judul: "Waktu, Jeda Asinkron & Tolok Ukur",
+        lingkungan: "Portabel (CLI + Peramban)",
+        ringkas: "Mengambil stempel waktu milidetik, format ISO-8601, menunda eksekusi secara asinkron, dan mengukur durasi fungsi.",
+        simbol: ["sekarang()", "isoSekarang()", "formatTanggal()", "tungguSebenta(ms)", "ukurMs(fn)"],
+        contoh: "ambik { isoSekarang, tungguSebenta, ukurMs } daghi \"gurindam:waktu\"\n\ntetap ms = tunggu ukurMs(serentak () => {\n    tunggu tungguSebenta(20)\n})\ncakap(isoSekarang(), ms)"
+    },
+    {
+        id: "gurindam:json",
+        judul: "Penguraian & Serialisasi JSON",
+        lingkungan: "Portabel (CLI + Peramban)",
+        ringkas: "Mengurai string JSON menjadi Kamus atau Senaghai dan mengubah objek Gurindam menjadi teks JSON terformat.",
+        simbol: ["urai(teks)", "jadikanTeks(nilai, rapi?)"],
+        contoh: "ambik { jadikanTeks, urai } daghi \"gurindam:json\"\n\ntetap teks = jadikanTeks({ negeri: \"Riau\", pusat: \"Siak\" }, betol)\ncakap(urai(teks).pusat)"
+    },
+    {
+        id: "gurindam:sistem",
+        judul: "Argumen, Lingkungan & Sistem Operasi",
+        lingkungan: "Node.js CLI",
+        ringkas: "Membaca argumen baris perintah, variabel lingkungan, spesifikasi OS/Node, masukan terminal, dan perintah eksternal.",
+        simbol: ["argumen", "lingkungan()", "semuoLingkungan()", "infoSistem()", "tanyo()", "jalankanPerintah()", "kelua()"],
+        contoh: "ambik { infoSistem, argumen } daghi \"gurindam:sistem\"\n\ntetap info = infoSistem()\ncakap(info.sistemOperasi, info.nodeVersi, argumen)"
+    },
+    {
+        id: "gurindam:uji",
+        judul: "Kerangka Pengujian Mandiri",
+        lingkungan: "Portabel (CLI + Peramban)",
+        ringkas: "Menulis berkas *.uji.grd terstruktur dengan kelompok, uji, perbandingan dalam, serta verifikasi masalah sebab-akibat.",
+        simbol: ["kelompok(judul, fn)", "uji(judul, fn)", "samokan(a, b)", "takSamo(a, b)", "pastikanBetol(x)", "pastikanGagal(fn)"],
+        contoh: "ambik { kelompok, uji, samokan, pastikanGagal } daghi \"gurindam:uji\"\n\nkelompok(\"Dasar\", () => {\n    uji(\"tambah\", () => { samokan(2 + 3, 5) })\n    uji(\"gagal\", () => { pastikanGagal(() => { campak \"Uji\" mengapo \"Sengaja\" }) })\n})"
+    }
+]
+
+bagikan tetap ENTRI_KAMUS = [
+    { siak: "taghuk", kategori: "Deklarasi", indonesia: "taruh", umum: "let", fungsi: "Variabel yang nilainyo dapat diubah" },
+    { siak: "tetap", kategori: "Deklarasi", indonesia: "tetap", umum: "const", fungsi: "Tetapan malar yang tak boleh diisi ulang" },
+    { siak: "buat", kategori: "Deklarasi", indonesia: "buat", umum: "function", fungsi: "Mendeklarasikan fungsi, metode, atau fungsi anonim" },
+    { siak: "balek", kategori: "Kontrol", indonesia: "kembali / balik", umum: "return", fungsi: "Mengembalikan nilai dari fungsi" },
+    { siak: "jenis", kategori: "Tipe", indonesia: "jenis", umum: "type", fungsi: "Mendeklarasikan alias tipe data" },
+    { siak: "ghupo", kategori: "OOP", indonesia: "rupa", umum: "class", fungsi: "Mendeklarasikan kelas / cetak biru objek" },
+    { siak: "waghis", kategori: "OOP", indonesia: "waris", umum: "extends", fungsi: "Pewarisan antar ghupo" },
+    { siak: "mula", kategori: "OOP", indonesia: "mula", umum: "constructor", fungsi: "Pembangun instansi di dalam ghupo" },
+    { siak: "dighi", kategori: "OOP", indonesia: "diri", umum: "this / self", fungsi: "Merujuk ke instansi objek saat ini" },
+    { siak: "induk", kategori: "OOP", indonesia: "induk", umum: "super", fungsi: "Merujuk ke ghupo induk dalam pewarisan" },
+    { siak: "baghu", kategori: "OOP", indonesia: "baru", umum: "new", fungsi: "Membuat instansi baru dari suatu ghupo" },
+    { siak: "kalau", kategori: "Kontrol", indonesia: "kalau / jika", umum: "if", fungsi: "Percabangan syarat" },
+    { siak: "lain", kategori: "Kontrol", indonesia: "lain", umum: "else", fungsi: "Cabang alternatif bila syarat tak terpenuhi" },
+    { siak: "pilih", kategori: "Kontrol", indonesia: "pilih", umum: "switch", fungsi: "Pencocokan nilai multi-cabang" },
+    { siak: "jikok", kategori: "Kontrol", indonesia: "jika", umum: "case", fungsi: "Nilai cabang di dalam blok pilih" },
+    { siak: "bawaan", kategori: "Kontrol", indonesia: "bawaan", umum: "default", fungsi: "Cabang baku dalam pilih" },
+    { siak: "selamo", kategori: "Gelung", indonesia: "selama", umum: "while", fungsi: "Perulangan bersyarat" },
+    { siak: "untok ... dalam", kategori: "Gelung", indonesia: "untuk ... dalam", umum: "for ... of", fungsi: "Iterasi Senaghai, Kamus, Teks, atau rentang" },
+    { siak: "beghanti", kategori: "Gelung", indonesia: "berhenti", umum: "break", fungsi: "Menghentikan gelung lebih awal" },
+    { siak: "lanjut", kategori: "Gelung", indonesia: "lanjut", umum: "continue", fungsi: "Melompat ke iterasi berikutnya" },
+    { siak: "betol / salah", kategori: "Nilai", indonesia: "benar / salah", umum: "true / false", fungsi: "Literal tipe Logika" },
+    { siak: "kosong", kategori: "Nilai", indonesia: "kosong", umum: "null", fungsi: "Literal nilai hampa" },
+    { siak: "dan / atau / tak", kategori: "Logika", indonesia: "dan / atau / tidak", umum: "&& / || / !", fungsi: "Operator logika berbahasa Melayu Siak" },
+    { siak: "cubo", kategori: "Masalah", indonesia: "coba", umum: "try", fungsi: "Blok percobaan kode yang berpotensi gagal" },
+    { siak: "tangkap", kategori: "Masalah", indonesia: "tangkap", umum: "catch", fungsi: "Menangkap objek Masalah" },
+    { siak: "sudahnyo", kategori: "Masalah", indonesia: "akhirnya", umum: "finally", fungsi: "Blok penutup yang selalu dijalankan" },
+    { siak: "campak ... mengapo", kategori: "Masalah", indonesia: "lempar ... mengapa", umum: "throw + reason", fungsi: "Melempar masalah beserta alasan sebab eksplisit" },
+    { siak: "kenapo", kategori: "Masalah", indonesia: "kenapa", umum: "inspect error", fungsi: "Menjelaskan sebab-akibat Masalah dalam narasi Siak" },
+    { siak: "serentak", kategori: "Asinkron", indonesia: "serentak", umum: "async", fungsi: "Menandai fungsi atau lambda asinkron" },
+    { siak: "tunggu", kategori: "Asinkron", indonesia: "tunggu", umum: "await", fungsi: "Menunggu penyelesaian janji asinkron" },
+    { siak: "ambik ... daghi", kategori: "Modul", indonesia: "ambil ... dari", umum: "import ... from", fungsi: "Mengimpor modul gurindam:*, .grd, atau node:*" },
+    { siak: "sebagai", kategori: "Modul", indonesia: "sebagai", umum: "as", fungsi: "Memberi alias lokal saat ambik" },
+    { siak: "bagikan", kategori: "Modul", indonesia: "bagikan", umum: "export", fungsi: "Mengekspor simbol ke modul lain" },
+    { siak: "Angko / Teks / Logika", kategori: "Tipe", indonesia: "Angka / Teks / Logika", umum: "number / string / boolean", fungsi: "Tipe data dasar bawaan" },
+    { siak: "Senaghai / Kamus", kategori: "Tipe", indonesia: "Senarai / Kamus", umum: "Array / Map", fungsi: "Tipe koleksi berurutan dan pasangan kunci-nilai" },
+    { siak: "ApoAjo", kategori: "Tipe", indonesia: "Apa saja", umum: "any", fungsi: "Tipe dinamis untuk pengetikan bertahap" }
+]

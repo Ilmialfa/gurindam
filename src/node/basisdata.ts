@@ -1,5 +1,8 @@
-import { DatabaseSync, SQLInputValue } from "node:sqlite";
+import { createRequire } from "node:module";
+import type { DatabaseSync, SQLInputValue } from "node:sqlite";
 import { GurindamError, GurindamValue, NativeFunction } from "../core/values.js";
+
+const require = createRequire(import.meta.url);
 
 function toPlainRow(row: unknown): Record<string, GurindamValue> | null {
   if (!row || typeof row !== "object") return null;
@@ -32,11 +35,12 @@ export function createBasisdataModule(): Record<string, GurindamValue> {
       const dbPath = args[0] !== undefined && args[0] !== null ? String(args[0]) : ":memory:";
       let db: DatabaseSync;
       try {
-        db = new DatabaseSync(dbPath);
+        const sqliteMod = require("node:sqlite") as typeof import("node:sqlite");
+        db = new sqliteMod.DatabaseSync(dbPath);
       } catch (err) {
         throw new GurindamError(
           `Gagal membuka basisdata '${dbPath}'.`,
-          err instanceof Error ? err.message : String(err),
+          err instanceof Error ? err.message : "Modul bawaan node:sqlite memerlukan Node.js >= 22.5.0.",
           ctx.line ?? 0,
           ctx.column ?? 0
         );

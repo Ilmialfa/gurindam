@@ -19,7 +19,7 @@
     }
   },
   "engines": {
-    "node": ">=22.5.0"
+    "node": ">=20.0.0"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -39,7 +39,7 @@
     "transpiler",
     "typescript"
   ],
-  "author": "Ilmialfa",
+  "author": "M. Ilmi Alfaridzi (Putera Asli Siak, Riau, Indonesia)",
   "license": "MIT",
   "repository": {
     "type": "git",

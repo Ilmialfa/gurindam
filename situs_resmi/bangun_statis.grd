@@ -1,0 +1,77 @@
+# bangun_statis.grd — Membangun seluruh halaman HTML resmi ke docs/ untuk GitHub Pages & Vercel
+
+ambik { bacoTeks, tulihTeks, adoBerkas } daghi "gurindam:berkas"
+ambik {
+    PENCIPTA,
+    BAB_DOKUMENTASI,
+    MODUL_PUSTAKA,
+    ENTRI_KAMUS
+} daghi "./data_dokumentasi.grd"
+ambik {
+    kerangkaUtama,
+    renderBeranda,
+    renderDokumentasi,
+    renderPustaka,
+    renderKamus,
+    renderSpesifikasi,
+    renderStudio
+} daghi "./komponen_ui.grd"
+
+tetap jalurEbnf = "grammar/gurindam.ebnf"
+taghuk teksEbnf = "(* Tata bahasa EBNF tidak ditemui *)"
+kalau adoBerkas(jalurEbnf) {
+    teksEbnf = bacoTeks(jalurEbnf)
+}
+
+tetap catatanStatis = "Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages & Vercel App"
+
+tetap halamanDaftar = [
+    {
+        berkas: "docs/index.html",
+        judul: "Gurindam (.grd) — Bahasa Pemrograman Melayu Siak oleh M. Ilmi Alfaridzi",
+        menu: "profil",
+        isi: renderBeranda(PENCIPTA, BAB_DOKUMENTASI, [], salah),
+        skrip: ""
+    },
+    {
+        berkas: "docs/dokumentasi.html",
+        judul: "Dokumentasi Lengkap — Gurindam (.grd)",
+        menu: "dokumentasi",
+        isi: renderDokumentasi(BAB_DOKUMENTASI),
+        skrip: ""
+    },
+    {
+        berkas: "docs/pustaka.html",
+        judul: "Pustaka Baku (gurindam:*) — Gurindam (.grd)",
+        menu: "pustaka",
+        isi: renderPustaka(MODUL_PUSTAKA),
+        skrip: ""
+    },
+    {
+        berkas: "docs/kamus.html",
+        judul: "Kamus Melayu Siak — Gurindam (.grd)",
+        menu: "kamus",
+        isi: renderKamus(ENTRI_KAMUS),
+        skrip: ""
+    },
+    {
+        berkas: "docs/spesifikasi.html",
+        judul: "Spesifikasi & Tata Bahasa EBNF — Gurindam (.grd)",
+        menu: "spesifikasi",
+        isi: renderSpesifikasi(teksEbnf),
+        skrip: ""
+    },
+    {
+        berkas: "docs/studio.html",
+        judul: "Studio Kompilator Interaktif — Gurindam (.grd)",
+        menu: "studio",
+        isi: renderStudio(),
+        skrip: "<script type=\"module\" src=\"./assets/app.js\"></script>"
+    }
+]
+
+untok h dalam halamanDaftar {
+    tetap htmlLengkap = kerangkaUtama(h.judul, h.menu, h.isi, catatanStatis, h.skrip)
+    tulihTeks(h.berkas, htmlLengkap)
+    cakap("[TERBANGUN]", h.berkas)
+}

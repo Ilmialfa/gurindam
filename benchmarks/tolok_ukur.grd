@@ -1,0 +1,49 @@
+# tolok_ukur.grd — Mengukur kinerja mesin eksekusi Gurindam
+
+ambik { ukurMs } daghi "gurindam:waktu"
+
+buat fib(n: Angko) -> Angko {
+    kalau n <= 1 { balek n }
+    balek fib(n - 1) + fib(n - 2)
+}
+
+ghupo Titik {
+    taghuk x: Angko
+    taghuk y: Angko
+    buat mula(x: Angko, y: Angko) {
+        dighi.x = x
+        dighi.y = y
+    }
+    buat jarakKuadrat() -> Angko {
+        balek (dighi.x * dighi.x) + (dighi.y * dighi.y)
+    }
+}
+
+cakap("Tolok Ukur Kinerja Gurindam v1.0.0")
+cakap("-------------------------------------")
+
+taghuk hasilFib = 0
+tetap tFib = tunggu ukurMs(() => {
+    hasilFib = fib(24)
+})
+cakap(`1. Rekursi fib(24) = ${hasilFib}        -> ${tFib} ms`)
+
+taghuk jumlahPipa = 0
+tetap tPipa = tunggu ukurMs(() => {
+    jumlahPipa = (1..=5000)
+        .petakan(n => n * 2)
+        .saring(n => n % 4 == 0)
+        .lipat((acc, n) => acc + n, 0)
+})
+cakap(`2. Pipa Senaghai 5000 = ${jumlahPipa} -> ${tPipa} ms`)
+
+taghuk totalJarak = 0
+tetap tOop = tunggu ukurMs(() => {
+    taghuk i = 0
+    selamo i < 2000 {
+        tetap p = baghu Titik(i, i + 1)
+        totalJarak += p.jarakKuadrat()
+        i += 1
+    }
+})
+cakap(`3. OOP 2000 objek ghupo = ${totalJarak} -> ${tOop} ms`)

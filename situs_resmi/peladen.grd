@@ -1,0 +1,201 @@
+# peladen.grd — Peladen Web Full-Stack + SQLite resmi bahasa Gurindam
+# Jalankan: node bin/gurindam.js situs_resmi/peladen.grd
+# Swa-uji : node bin/gurindam.js situs_resmi/peladen.grd -- --uji-sekali
+
+ambik { buatPeladen, ambikUrl, kighimJson } daghi "gurindam:web"
+ambik { bukakBasisdata } daghi "gurindam:basisdata"
+ambik { bacoTeks, adoBerkas } daghi "gurindam:berkas"
+ambik { uuid } daghi "gurindam:kripto"
+ambik { isoSekarang } daghi "gurindam:waktu"
+ambik { argumen, lingkungan } daghi "gurindam:sistem"
+
+ambik {
+    PENCIPTA,
+    BAB_DOKUMENTASI,
+    MODUL_PUSTAKA,
+    ENTRI_KAMUS
+} daghi "./data_dokumentasi.grd"
+ambik {
+    kerangkaUtama,
+    renderBeranda,
+    renderDokumentasi,
+    renderPustaka,
+    renderKamus,
+    renderSpesifikasi,
+    renderStudio
+} daghi "./komponen_ui.grd"
+
+taghuk folderAset = "../docs/assets"
+kalau adoBerkas("docs/assets/style.css") {
+    folderAset = "docs/assets"
+}
+
+taghuk jalurEbnf = "../grammar/gurindam.ebnf"
+kalau adoBerkas("grammar/gurindam.ebnf") {
+    jalurEbnf = "grammar/gurindam.ebnf"
+}
+
+taghuk teksEbnf = "(* Berkas EBNF tak ditemui *)"
+kalau adoBerkas(jalurEbnf) {
+    teksEbnf = bacoTeks(jalurEbnf)
+}
+
+tetap db = bukakBasisdata(":memory:")
+db.eksekusi("CREATE TABLE IF NOT EXISTS kunjungan (id INTEGER PRIMARY KEY, jumlah INTEGER)")
+db.jalankan("INSERT OR IGNORE INTO kunjungan (id, jumlah) VALUES (1, 0)", [])
+db.eksekusi("CREATE TABLE IF NOT EXISTS dukungan (id TEXT PRIMARY KEY, namo TEXT, asal TEXT, pesan TEXT, waktu TEXT)")
+
+db.jalankan("INSERT INTO dukungan (id, namo, asal, pesan, waktu) VALUES (?, ?, ?, ?, ?)", [
+    uuid(),
+    "Tengku Raja",
+    "Siak Sri Indrapura, Riau",
+    "Bangga melihat bahaso Melayu Siak hidup dalam ekosistem kompilator modern.",
+    isoSekarang()
+])
+db.jalankan("INSERT INTO dukungan (id, namo, asal, pesan, waktu) VALUES (?, ?, ?, ?, ?)", [
+    uuid(),
+    "Rani Putri",
+    "Pekanbaru, Riau",
+    "Fitur kenapo dan mengapo membuat belajar logika pemrograman terasa sangat akrab.",
+    isoSekarang()
+])
+
+buat catatKunjungan() -> Angko {
+    db.jalankan("UPDATE kunjungan SET jumlah = jumlah + 1 WHERE id = 1", [])
+    tetap baris = db.ambikSatu("SELECT jumlah FROM kunjungan WHERE id = 1", [])
+    kalau baris != kosong {
+        balek baris.jumlah
+    }
+    balek 1
+}
+
+buat bacaKunjungan() -> Angko {
+    tetap baris = db.ambikSatu("SELECT jumlah FROM kunjungan WHERE id = 1", [])
+    kalau baris != kosong {
+        balek baris.jumlah
+    }
+    balek 0
+}
+
+buat catatanServer(kunjungan: Angko) -> Teks {
+    balek `Dijalankan langsung oleh peladen web Gurindam (situs_resmi/peladen.grd) · Kunjungan SQLite: ${kunjungan}`
+}
+
+tetap peladen = buatPeladen()
+peladen.statis("/assets", folderAset)
+
+buat penanganBeranda(p, balas) {
+    tetap k = catatKunjungan()
+    tetap daftar = db.ambikSemuo("SELECT id, namo, asal, pesan, waktu FROM dukungan ORDER BY rowid DESC LIMIT 12", [])
+    tetap isi = renderBeranda(PENCIPTA, BAB_DOKUMENTASI, daftar, betol)
+    balas.html(kerangkaUtama("Gurindam (.grd) — Bahasa Pemrograman Melayu Siak oleh M. Ilmi Alfaridzi", "profil", isi, catatanServer(k)))
+}
+
+peladen.ambik("/", penanganBeranda)
+peladen.ambik("/index.html", penanganBeranda)
+
+peladen.ambik("/dokumentasi.html", (p, balas) => {
+    tetap k = bacaKunjungan()
+    tetap isi = renderDokumentasi(BAB_DOKUMENTASI)
+    balas.html(kerangkaUtama("Dokumentasi Lengkap — Gurindam (.grd)", "dokumentasi", isi, catatanServer(k)))
+})
+
+peladen.ambik("/pustaka.html", (p, balas) => {
+    tetap k = bacaKunjungan()
+    tetap isi = renderPustaka(MODUL_PUSTAKA)
+    balas.html(kerangkaUtama("Pustaka Baku (gurindam:*) — Gurindam (.grd)", "pustaka", isi, catatanServer(k)))
+})
+
+peladen.ambik("/kamus.html", (p, balas) => {
+    tetap k = bacaKunjungan()
+    tetap isi = renderKamus(ENTRI_KAMUS)
+    balas.html(kerangkaUtama("Kamus Melayu Siak — Gurindam (.grd)", "kamus", isi, catatanServer(k)))
+})
+
+peladen.ambik("/spesifikasi.html", (p, balas) => {
+    tetap k = bacaKunjungan()
+    tetap isi = renderSpesifikasi(teksEbnf)
+    balas.html(kerangkaUtama("Spesifikasi & Tata Bahasa EBNF — Gurindam (.grd)", "spesifikasi", isi, catatanServer(k)))
+})
+
+peladen.ambik("/studio.html", (p, balas) => {
+    tetap k = bacaKunjungan()
+    tetap isi = renderStudio()
+    balas.html(kerangkaUtama("Studio Kompilator Interaktif — Gurindam (.grd)", "studio", isi, catatanServer(k), "<script type=\"module\" src=\"./assets/app.js\"></script>"))
+})
+
+peladen.ambik("/api/status", (p, balas) => {
+    balas.json({
+        bahaso: "Gurindam",
+        versi: "1.0.0",
+        pencipta: PENCIPTA.namo,
+        asal: PENCIPTA.gelarDaerah,
+        kunjungan: bacaKunjungan(),
+        waktuServer: isoSekarang()
+    })
+})
+
+peladen.ambik("/api/dukungan", (p, balas) => {
+    balas.json(db.ambikSemuo("SELECT id, namo, asal, pesan, waktu FROM dukungan ORDER BY rowid DESC LIMIT 20", []))
+})
+
+peladen.kighim("/api/dukungan", serentak (p, balas) => {
+    tetap badan = tunggu p.isiJson()
+    tetap namo = ke_teks(badan.namo ?? "").rapikan()
+    tetap asal = ke_teks(badan.asal ?? "Riau").rapikan()
+    tetap pesan = ke_teks(badan.pesan ?? "").rapikan()
+
+    kalau namo.panjang == 0 atau pesan.panjang == 0 {
+        balas.status(400).json({ galat: "Namo dan pesan wajib diisi." })
+        balek
+    }
+
+    tetap idBaghu = uuid()
+    tetap waktu = isoSekarang()
+    db.jalankan("INSERT INTO dukungan (id, namo, asal, pesan, waktu) VALUES (?, ?, ?, ?, ?)", [
+        idBaghu,
+        namo,
+        asal,
+        pesan,
+        waktu
+    ])
+    balas.status(201).json({ id: idBaghu, namo: namo, asal: asal, pesan: pesan, waktu: waktu })
+})
+
+tetap modeUjiSekali = argumen.ado("--uji-sekali")
+
+kalau modeUjiSekali {
+    tetap info = tunggu peladen.hidupkan(0)
+    cakap("Peladen swa-uji hidup di:", info.alamat)
+
+    tetap halaman = ["/", "/dokumentasi.html", "/pustaka.html", "/kamus.html", "/spesifikasi.html", "/studio.html"]
+    untok jalur dalam halaman {
+        tetap res = tunggu ambikUrl(`${info.alamat}${jalur}`)
+        pastikan(res.status == 200, `Halaman ${jalur} mesti 200`)
+        pastikan(res.teks.ado("M. Ilmi Alfaridzi"), `Halaman ${jalur} mesti mencantumkan M. Ilmi Alfaridzi`)
+        cakap("  [OK 200]", jalur)
+    }
+
+    tetap postRes = tunggu kighimJson(`${info.alamat}/api/dukungan`, {
+        namo: "Awang Penguji",
+        asal: "Mempura, Siak",
+        pesan: "Terus berkarya untok teknologi Riau!"
+    })
+    pastikan(postRes.status == 201, "POST /api/dukungan mesti 201")
+    cakap("  [OK 201] POST /api/dukungan ->", postRes.json.namo)
+
+    tetap statusRes = tunggu ambikUrl(`${info.alamat}/api/status`)
+    pastikan(statusRes.status == 200, "GET /api/status mesti 200")
+    pastikan(statusRes.json.pencipta == "M. Ilmi Alfaridzi", "Pencipta mesti M. Ilmi Alfaridzi")
+    cakap("  [OK 200] GET /api/status -> pencipta:", statusRes.json.pencipta)
+
+    tunggu info.tutup()
+    db.tutup()
+    cakap("Swa-uji peladen situs_resmi selesai dengan elok.")
+} lain {
+    tetap portEnv = lingkungan("PORT") ?? "3000"
+    tetap port = ke_angko(portEnv)
+    tetap info = tunggu peladen.hidupkan(port)
+    cakap(`Situs Resmi Gurindam (.grd) aktif di ${info.alamat}`)
+    cakap("Diciptakan oleh M. Ilmi Alfaridzi — Putera Asli Siak, Riau, Indonesia.")
+}

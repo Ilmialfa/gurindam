@@ -70,6 +70,32 @@ test("CLI perikso, kenapo, uji, dan mula bekerja dengan baik", () => {
   }
 });
 
+test("Situs resmi berbahasa Gurindam (situs_resmi/*.grd) lolos perikso, swa-uji, dan pembangun statis", () => {
+  const modules = [
+    path.join(rootDir, "situs_resmi", "data_dokumentasi.grd"),
+    path.join(rootDir, "situs_resmi", "komponen_ui.grd"),
+    path.join(rootDir, "situs_resmi", "bangun_statis.grd"),
+    path.join(rootDir, "situs_resmi", "peladen.grd"),
+  ];
+  const checkOut = execFileSync(process.execPath, [cliBin, "perikso", ...modules], { encoding: "utf8" });
+  assert.match(checkOut, /\[ELOK\]/);
+
+  const selfTestOut = execFileSync(
+    process.execPath,
+    [cliBin, path.join(rootDir, "situs_resmi", "peladen.grd"), "--", "--uji-sekali"],
+    { encoding: "utf8" }
+  );
+  assert.match(selfTestOut, /\[OK 200\] \/dokumentasi\.html/);
+  assert.match(selfTestOut, /\[OK 200\] GET \/api\/status -> pencipta: M\. Ilmi Alfaridzi/);
+
+  for (const page of ["index.html", "dokumentasi.html", "pustaka.html", "kamus.html", "spesifikasi.html", "studio.html"]) {
+    const filePath = path.join(rootDir, "docs", page);
+    assert.ok(fs.existsSync(filePath), `Halaman statis docs/${page} harus ado`);
+    const html = fs.readFileSync(filePath, "utf8");
+    assert.match(html, /M\. Ilmi Alfaridzi/);
+  }
+});
+
 test("Seluruh contoh Playground Peramban berjalan tanpa galat", async () => {
   const browserBundle = await import(pathToFileURL(path.join(rootDir, "docs", "assets", "gurindam-browser.js")).href);
   const { PLAYGROUND_EXAMPLES } = await import(pathToFileURL(path.join(rootDir, "docs", "assets", "examples.js")).href);
