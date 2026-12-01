@@ -1,0 +1,32 @@
+# 03_oghang_oop.grd — OOP Melayu Siak: `ghupo`, `waghis`, `mula`, `dighi`, `induk`, `baghu`
+
+ghupo Oghang {
+    taghuk namo: Teks
+    taghuk daerah: Teks
+
+    buat mula(namo: Teks, daerah: Teks) {
+        dighi.namo = namo
+        dighi.daerah = daerah
+    }
+
+    buat perkenalkan() -> Teks {
+        balek `Namo ambo ${dighi.namo}, asal daghi ${dighi.daerah}.`
+    }
+}
+
+ghupo Pengembang waghis Oghang {
+    taghuk keahlian: Teks
+
+    buat mula(namo: Teks, daerah: Teks, keahlian: Teks) {
+        induk.mula(namo, daerah)
+        dighi.keahlian = keahlian
+    }
+
+    buat perkenalkan() -> Teks {
+        balek `${induk.perkenalkan()} Keahlian ambo: ${dighi.keahlian}.`
+    }
+}
+
+tetap ilmi = baghu Pengembang("Ilmi", "Siak, Riau", "Kompilator & Sistem Web")
+cakap(ilmi.perkenalkan())
+cakap("Jenis objek:", jenis_daghi(ilmi))

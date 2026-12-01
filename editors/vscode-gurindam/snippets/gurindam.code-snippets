@@ -1,0 +1,54 @@
+{
+  "Buat Fungsi": {
+    "prefix": "buat",
+    "body": [
+      "buat ${1:namoFungsi}(${2:param}: ${3:Teks}) -> ${4:Teks} {",
+      "    ${0:balek kosong}",
+      "}"
+    ],
+    "description": "Deklarasi fungsi Gurindam"
+  },
+  "Buat Ghupo (Kelas)": {
+    "prefix": "ghupo",
+    "body": [
+      "ghupo ${1:NamoGhupo} {",
+      "    taghuk ${2:bidang}: ${3:Teks}",
+      "",
+      "    buat mula(${2:bidang}: ${3:Teks}) {",
+      "        dighi.${2:bidang} = ${2:bidang}",
+      "    }",
+      "",
+      "    buat ${4:metode}() {",
+      "        ${0}",
+      "    }",
+      "}"
+    ],
+    "description": "Deklarasi ghupo (OOP) Melayu Siak"
+  },
+  "Cubo Tangkap": {
+    "prefix": "cubo",
+    "body": [
+      "cubo {",
+      "    ${1}",
+      "} tangkap (masalah) {",
+      "    cakap(kenapo masalah)",
+      "}"
+    ],
+    "description": "Blok penanganan masalah cubo/tangkap"
+  },
+  "Peladen Web Gurindam": {
+    "prefix": "web",
+    "body": [
+      "ambik { buatPeladen } daghi \"gurindam:web\"",
+      "",
+      "tetap peladen = buatPeladen()",
+      "peladen.ambik(\"/\", (p, balas) => {",
+      "    balas.html(\"<h1>Selamat Datang ke Gurindam!</h1>\")",
+      "})",
+      "",
+      "tetap info = tunggu peladen.hidupkan(${1:3000})",
+      "cakap(`Peladen aktif di ${info.alamat}`)"
+    ],
+    "description": "Kerangka peladen web Gurindam"
+  }
+}

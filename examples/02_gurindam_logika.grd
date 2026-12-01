@@ -1,0 +1,22 @@
+# 02_gurindam_logika.grd — Pencocokan nilai dengan `pilih`, `jikok`, `bawaan` & rentang
+
+buat nasihatPasal(pasal: Angko) -> Teks {
+    pilih pasal {
+        jikok 1 {
+            balek "Barang siapa tiada memegang agama, sekali-kali tiada boleh dibilangkan nama."
+        }
+        jikok 2, 3 {
+            balek "Peliharalah hati, mata, dan budi bahasa dalam pergaulan."
+        }
+        jikok 5 {
+            balek "Jika hendak mengenal orang berbangsa, lihat kepada budi dan bahasa."
+        }
+        bawaan {
+            balek "Nasihat umum Gurindam Dua Belas daghi Pulau Penyengat dan Siak."
+        }
+    }
+}
+
+untok pasal dalam 1..=5 {
+    cakap(`Pasal ${pasal}: ${nasihatPasal(pasal)}`)
+}

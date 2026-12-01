@@ -1,0 +1,24 @@
+# 04_kenapo_mengapo.grd — Penanganan masalah sebab-akibat asli Gurindam
+
+buat tarikDana(saldo: Angko, jumlah: Angko) -> Angko {
+    kalau jumlah <= 0 {
+        campak "Penarikan tak sah" mengapo "Jumlah penarikan mesti lebih besa daghi nol"
+    }
+    kalau jumlah > saldo {
+        campak "Saldo tak mencukupi" mengapo `Saldo hanya Rp ${saldo}, diminta Rp ${jumlah}`
+    }
+    balek saldo - jumlah
+}
+
+cubo {
+    taghuk baki = tarikDana(500_000, 150_000)
+    cakap("Penarikan berhasil! Baki:", baki)
+    baki = tarikDana(baki, 900_000)
+} tangkap (masalah) {
+    cakap("Terjadi masalah saat transaksi:")
+    cakap(kenapo masalah)
+    cakap("Pesan singkat :", masalah.pesan)
+    cakap("Sebab mengapo :", masalah.mengapo)
+} sudahnyo {
+    cakap("Catatan transaksi sudah ditutup dengan rapi.")
+}

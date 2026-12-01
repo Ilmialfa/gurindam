@@ -1,0 +1,22 @@
+# 05_pipa_fungsional.grd — Pengolahan data dengan operator pipa `|>` & lambda
+
+tetap nilaiUjian: Senaghai<Angko> = [58, 72, 85, 91, 64, 79, 95, 88]
+
+buat tambahBonus(daftar: Senaghai<Angko>, bonus: Angko) {
+    balek daftar.petakan(n => n + bonus)
+}
+
+buat saringLulus(daftar: Senaghai<Angko>, batas: Angko) {
+    balek daftar.saring(n => n >= batas)
+}
+
+buat hituangRata(daftar: Senaghai<Angko>) -> Angko {
+    tetap total = daftar.lipat((acc, n) => acc + n, 0)
+    balek total / daftar.panjang
+}
+
+tetap lulus = nilaiUjian |> tambahBonus(5) |> saringLulus(75)
+tetap rataRata = lulus |> hituangRata
+
+cakap("Nilai lulus setelah bonus:", lulus)
+cakap("Rata-rata nilai lulus    :", rataRata)

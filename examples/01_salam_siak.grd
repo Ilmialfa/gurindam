@@ -1,0 +1,18 @@
+# 01_salam_siak.grd — Pengenalan dasar bahasa pemrograman Gurindam (Melayu Siak)
+
+tetap namo: Teks = "Awang"
+tetap kampung: Teks = "Siak Sri Indrapura"
+taghuk umugh: Angko = 22
+
+buat sapaOghang(oghang: Teks, asal: Teks) -> Teks {
+    balek `Assalamu'alaikum, ${oghang} daghi ${asal}!`
+}
+
+cakap(sapaOghang(namo, kampung))
+cakap(`Umugh ${namo} sekarang ${umugh} tahun.`)
+
+kalau umugh >= 18 {
+    cakap("Oghang ni sudah cukup umugh untok berkaryo di bidang teknologi.")
+} lain {
+    cakap("Masih belaja di bangku sekolah.")
+}

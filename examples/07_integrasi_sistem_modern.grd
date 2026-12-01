@@ -1,0 +1,33 @@
+# 07_integrasi_sistem_modern.grd — Kriptografi, Waktu, JSON & Interop Node.js
+
+ambik { sha256, uuid } daghi "gurindam:kripto"
+ambik { jadikanTeks, urai } daghi "gurindam:json"
+ambik { isoSekarang, tungguSebenta, ukurMs } daghi "gurindam:waktu"
+ambik { infoSistem } daghi "gurindam:sistem"
+ambik jalurNode daghi "node:path"
+
+tetap info = infoSistem()
+tetap idUnik = uuid()
+tetap sidik = sha256(`gurindam-siak-${idUnik}`)
+
+tetap paket = {
+    bahaso: "Gurindam (Melayu Siak)",
+    id: idUnik,
+    sidikSha256: sidik,
+    waktu: isoSekarang(),
+    platform: info.sistemOperasi,
+    node: info.nodeVersi,
+    contohJalurInterop: jalurNode.join("projek", "utama.grd")
+}
+
+tetap jsonTeks = jadikanTeks(paket, betol)
+cakap("Muatan JSON Terstruktur:")
+cakap(jsonTeks)
+
+tetap durasi = tunggu ukurMs(serentak () => {
+    tunggu tungguSebenta(20)
+})
+cakap(`Jeda asinkron selesai dalam ~${durasi} ms.`)
+tetap hasilUrai = urai(jsonTeks)
+pastikan(hasilUrai.id == idUnik, "ID mesti cocok selepas diurai")
+cakap("Verifikasi JSON & Interop node:path berjayo!")

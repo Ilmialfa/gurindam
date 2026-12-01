@@ -1,0 +1,84 @@
+# 06_website_portal_siak.grd — Portal Web Full-Stack + SQLite Bawaan
+# Jalankan biasa (`gurindam examples/06_website_portal_siak.grd`) untok mode peladen di port 3000,
+# atau sertakan `-- --uji-sekali` untok swa-uji sekali jalan lalu tutup otomatis.
+
+ambik { buatPeladen, loloskanHtml, ambikUrl, kighimJson } daghi "gurindam:web"
+ambik { bukakBasisdata } daghi "gurindam:basisdata"
+ambik { uuid } daghi "gurindam:kripto"
+ambik { argumen } daghi "gurindam:sistem"
+
+tetap db = bukakBasisdata(":memory:")
+db.eksekusi("CREATE TABLE IF NOT EXISTS tamu (id TEXT PRIMARY KEY, namo TEXT, asal TEXT, pesan TEXT)")
+db.jalankan("INSERT INTO tamu (id, namo, asal, pesan) VALUES (?, ?, ?, ?)", [
+    uuid(),
+    "Tengku Agung",
+    "Siak",
+    "Semoga teknologi anak Melayu Riau terus maju!"
+])
+
+tetap peladen = buatPeladen()
+
+peladen.ambik("/", (p, balas) => {
+    tetap daftar = db.ambikSemuo("SELECT namo, asal, pesan FROM tamu")
+    taghuk baris = ""
+    untok item dalam daftar {
+        baris += `<li><strong>${loloskanHtml(item.namo)}</strong> (${loloskanHtml(item.asal)}): ${loloskanHtml(item.pesan)}</li>`
+    }
+    balas.html(`<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><title>Portal Melayu Siak — Gurindam</title></head>
+<body style="font-family:sans-serif;max-width:720px;margin:2rem auto;background:#071310;color:#ecfdf5;">
+  <h1 style="color:#fbbf24;">Portal Buku Tamu Negeri Siak</h1>
+  <p>Dibangun 100% dengan bahasa pemrograman <b>Gurindam (.grd)</b>.</p>
+  <ul>${baris}</ul>
+</body>
+</html>`)
+})
+
+peladen.ambik("/api/tamu", (p, balas) => {
+    balas.json(db.ambikSemuo("SELECT id, namo, asal, pesan FROM tamu"))
+})
+
+peladen.kighim("/api/tamu", serentak (p, balas) => {
+    tetap badan = tunggu p.isiJson()
+    tetap idBaghu = uuid()
+    db.jalankan("INSERT INTO tamu (id, namo, asal, pesan) VALUES (?, ?, ?, ?)", [
+        idBaghu,
+        badan.namo ?? "Tanpo Namo",
+        badan.asal ?? "Riau",
+        badan.pesan ?? "-"
+    ])
+    balas.status(201).json({ id: idBaghu, status: "tersimpan" })
+})
+
+peladen.ambik("/api/salam/:namo", (p, balas) => {
+    balas.json({ salam: `Assalamu'alaikum, ${p.param.namo}!` })
+})
+
+tetap modeUjiSekali = argumen.ado("--uji-sekali")
+
+kalau modeUjiSekali {
+    tetap info = tunggu peladen.hidupkan(0)
+    cakap("Peladen swa-uji hidup di:", info.alamat)
+
+    tetap resPost = tunggu kighimJson(`${info.alamat}/api/tamu`, {
+        namo: "Awang",
+        asal: "Mempura",
+        pesan: "Integrasi web dan SQLite berjalan lancar!"
+    })
+    cakap("Status POST /api/tamu:", resPost.status, resPost.json.status)
+
+    tetap resGet = tunggu ambikUrl(`${info.alamat}/api/tamu`)
+    cakap("Jumlah tamu dalam SQLite:", resGet.json.panjang)
+
+    tetap resSalam = tunggu ambikUrl(`${info.alamat}/api/salam/Ilmi`)
+    cakap("Salam API:", resSalam.json.salam)
+
+    tunggu info.tutup()
+    db.tutup()
+    cakap("Peladen & SQLite ditutup dengan elok.")
+} lain {
+    tetap info = tunggu peladen.hidupkan(3000)
+    cakap(`Portal Siak aktif di ${info.alamat}`)
+    cakap("Tekan Ctrl+C untok mematikan peladen.")
+}

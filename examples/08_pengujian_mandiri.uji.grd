@@ -1,0 +1,37 @@
+# 08_pengujian_mandiri.uji.grd — Berkas swa-uji menggunakan `gurindam uji`
+
+ambik { kelompok, uji, samokan, takSamo, pastikanBetol, pastikanGagal } daghi "gurindam:uji"
+ambik { akar, pangkat } daghi "gurindam:matematika"
+
+kelompok("Sintaks & Logika Melayu Siak", () => {
+    uji("perhitungan aritmetika dan pangkat", () => {
+        samokan(2 + 3 * 4, 14)
+        samokan(pangkat(2, 5), 32)
+        samokan(akar(81), 9)
+    })
+
+    uji("manipulasi Teks dan Senaghai", () => {
+        tetap kato = "  melayu siak  ".rapikan().besa()
+        samokan(kato, "MELAYU SIAK")
+        tetap hasil = (1..=4).petakan(x => x * 10)
+        samokan(hasil, [10, 20, 30, 40])
+        takSamo(hasil.panjang, 0)
+    })
+
+    uji("penanganan sebab-akibat kenapo dan mengapo", () => {
+        taghuk alasan = ""
+        cubo {
+            campak "Berkas rusak" mengapo "Kepala berkas tak valid"
+        } tangkap (e) {
+            alasan = e.mengapo
+            pastikanBetol(kenapo(e).ado("Kepala berkas tak valid"))
+        }
+        samokan(alasan, "Kepala berkas tak valid")
+    })
+
+    uji("pastikanGagal menangkap campak", () => {
+        pastikanGagal(() => {
+            pastikan(salah, "Syarat gagal sengaja")
+        })
+    })
+})

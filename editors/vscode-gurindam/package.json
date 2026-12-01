@@ -1,0 +1,35 @@
+{
+  "name": "gurindam-lang",
+  "displayName": "Gurindam (Melayu Siak)",
+  "description": "Pewarnaan sintaks, pelipatan kurung, dan potongan kode untuk bahasa pemrograman Gurindam (.grd) berlogat Melayu Siak, Riau.",
+  "version": "1.0.0",
+  "publisher": "Ilmialfa",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Programming Languages", "Snippets"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "gurindam",
+        "aliases": ["Gurindam", "gurindam"],
+        "extensions": [".grd"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "gurindam",
+        "scopeName": "source.gurindam",
+        "path": "./syntaxes/gurindam.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "gurindam",
+        "path": "./snippets/gurindam.code-snippets"
+      }
+    ]
+  }
+}

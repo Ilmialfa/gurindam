@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gurindam (.grd) — Bahasa Pemrograman Melayu Siak, Riau, Indonesia</title>
+  <meta name="description" content="Gurindam ialah bahasa pemrograman modern berlogat Melayu Siak (Riau, Indonesia) lengkap dengan pengetikan bertahap, sebab-akibat kenapo/mengapo, peladen web, SQLite bawaan, dan kompilator ES2024." />
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+  <div class="songket-border"></div>
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path d="M16 2L28 16L16 30L4 16L16 2Z" stroke="#fbbf24" stroke-width="2.2" fill="#064e3b"/>
+          <path d="M16 8L22 16L16 24L10 16L16 8Z" fill="#fbbf24"/>
+        </svg>
+        GURINDAM <span class="sub">v1.0.0 · Riau</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#arena">Arena Cubo</a>
+        <a href="#keunggulan">Keunggulan</a>
+        <a href="#web-sistem">Web &amp; SQLite</a>
+        <a href="#kamus">Kamus Melayu Siak</a>
+        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge-riau">Dari Tanah Siak, Riau — Untuk Ekosistem Teknologi Indonesia</div>
+        <h1>Bahasa Pemrograman Modern <span class="accent">Melayu Siak</span></h1>
+        <p>
+          <strong>Gurindam (<code>.grd</code>)</strong> menyatukan kearifan logika sebab-akibat <em>Gurindam Dua Belas</em>
+          dan keaslian dialek Melayu Siak (<code>oghang</code>, <code>kenapo</code>, <code>mengapo</code>, <code>kalau</code>, <code>taghuk</code>, <code>ghupo</code>)
+          dengan teknologi kompilator modern, pengetikan bertahap, peladen web HTTP, SQLite bawaan, serta interop ES2024.
+        </p>
+        <div class="cta-row">
+          <a href="#arena" class="btn btn-primary">Cubo Langsung di Peramban</a>
+          <a href="https://github.com/Ilmialfa/gurindam/blob/main/docs/SPESIFIKASI.md" target="_blank" rel="noopener" class="btn btn-secondary">Baco Spesifikasi EBNF</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-head">
+          <span>salam_siak.grd</span>
+          <span>Melayu Siak · Ketikan Opsional</span>
+        </div>
+        <pre><code>ghupo Oghang {
+    taghuk namo: Teks
+    buat mula(namo: Teks) { dighi.namo = namo }
+    buat sapa() -> Teks {
+        balek `Assalamu'alaikum, ${dighi.namo}!`
+    }
+}
+
+cubo {
+    tetap awang = baghu Oghang("Awang Siak")
+    cakap(awang.sapa())
+    kalau salah {
+        campak "Gagal" mengapo "Sebab contoh"
+    }
+} tangkap (masalah) {
+    cakap(kenapo masalah)
+}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="arena" class="section">
+      <div class="container">
+        <h2 class="section-title">Arena Cubo Interaktif (Langsung di Peramban)</h2>
+        <p class="section-sub">
+          Tulis kode Gurindam, jalankan langsung di peramban Anda, perikso tipe data, rapikan kode, atau lihat hasil kompilasi ke JavaScript ES2024.
+        </p>
+        <div class="playground-shell">
+          <div class="playground-toolbar">
+            <div class="toolbar-group">
+              <label for="example-select" style="font-size:0.85rem;color:var(--gold-300);">Contoh:</label>
+              <select id="example-select"></select>
+            </div>
+            <div class="toolbar-group">
+              <button id="btn-run" class="pg-btn pg-btn-run">▶ Jalankan (Ctrl+Enter)</button>
+              <button id="btn-check" class="pg-btn">✓ Perikso Tipe</button>
+              <button id="btn-build" class="pg-btn">⚙ Tengok Hasil JS</button>
+              <button id="btn-format" class="pg-btn">✦ Rapikan Kode</button>
+            </div>
+          </div>
+          <div class="playground-panes">
+            <div class="editor-pane">
+              <div class="pane-label">
+                <span>arena.grd</span>
+                <span>UTF-8 · Tab = 4 spasi</span>
+              </div>
+              <textarea id="code-editor" spellcheck="false"></textarea>
+            </div>
+            <div class="output-pane">
+              <div class="tabs">
+                <button class="tab-btn active" data-tab="keluaran">Keluaran (cakap)</button>
+                <button class="tab-btn" data-tab="diagnostik">Diagnostik &amp; Tipe</button>
+                <button class="tab-btn" data-tab="js">Hasil ES2024 JS</button>
+              </div>
+              <pre id="output-body" class="output-body"></pre>
+            </div>
+          </div>
+          <div class="status-bar">
+            <span id="status-text" class="status-ok">Siap.</span>
+            <span id="status-duration"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="keunggulan" class="section" style="background:rgba(6,55,42,0.18);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+      <div class="container">
+        <h2 class="section-title">Keunggulan Utama Gurindam</h2>
+        <p class="section-sub">Dirancang dari awal agar nyaman dipelajari pemula sekaligus bertenaga untok aplikasi produksi.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>1. Dialek Melayu Siak Asli</h3>
+            <p>Menggunakan kata kunci alami seperti <code>taghuk</code>, <code>tetap</code>, <code>ghupo</code>, <code>waghis</code>, <code>baghu</code>, <code>kalau</code>, <code>selamo</code>, <code>untok</code>, <code>kenapo</code>, dan <code>mengapo</code>.</p>
+          </div>
+          <div class="feature-card">
+            <h3>2. Sebab-Akibat Eksplisit</h3>
+            <p>Terinspirasi pasangan baris Gurindam Dua Belas: <code>campak ... mengapo ...</code> mengikat alasan galat, dan <code>kenapo</code> menjelaskannyo secara manusiawi.</p>
+          </div>
+          <div class="feature-card">
+            <h3>3. Pengetikan Bertahap Opsional</h3>
+            <p>Mulai tanpa tipe layaknya skrip cepat, lalu tambahkan anotasi <code>Angko</code>, <code>Teks</code>, <code>Logika</code>, <code>Senaghai&lt;T&gt;</code>, <code>Kamus&lt;K,V&gt;</code>, <code>T?</code>, dan <code>jenis</code>.</p>
+          </div>
+          <div class="feature-card">
+            <h3>4. Web &amp; SQLite Bawaan</h3>
+            <p>Buat peladen web REST/HTML lengkap dengan parameter rute dan SQLite (<code>gurindam:web</code> &amp; <code>gurindam:basisdata</code>) tanpa memasang dependensi pihak ketiga.</p>
+          </div>
+          <div class="feature-card">
+            <h3>5. Mesin Ganda &amp; Interop</h3>
+            <p>Jalankan langsung lewat interpreter asinkron (<code>serentak</code>/<code>tunggu</code>) atau kompilasi menjadi JavaScript ES2024 murni (<code>gurindam rakit</code>) serta impor paket <code>node:*</code>/<code>npm:*</code>.</p>
+          </div>
+          <div class="feature-card">
+            <h3>6. Ekosistem Lengkap</h3>
+            <p>Hadir dengan REPL interaktif, formatter <code>rapikan</code>, test runner <code>uji</code>, scaffolder <code>mula</code>, kamus galat <code>kenapo</code>, dan ekstensi VS Code.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="web-sistem" class="section">
+      <div class="container">
+        <h2 class="section-title">Buat Website Lengkap &amp; Integrasi Sistem Modern</h2>
+        <p class="section-sub">Contoh peladen web full-stack dengan basisdata SQLite, proteksi XSS, dan klien HTTP asinkron dalam satu berkas.</p>
+        <pre class="code-block"><code>ambik { buatPeladen, loloskanHtml, ambikUrl } daghi "gurindam:web"
+ambik { bukakBasisdata } daghi "gurindam:basisdata"
+ambik { uuid } daghi "gurindam:kripto"
+
+tetap db = bukakBasisdata("portal_siak.sqlite")
+db.eksekusi("CREATE TABLE IF NOT EXISTS tamu (id TEXT PRIMARY KEY, namo TEXT, pesan TEXT)")
+
+tetap peladen = buatPeladen()
+
+peladen.ambik("/api/tamu", (p, balas) => {
+    balas.json(db.ambikSemuo("SELECT id, namo, pesan FROM tamu"))
+})
+
+peladen.kighim("/api/tamu", serentak (p, balas) => {
+    tetap isi = tunggu p.isiJson()
+    tetap idBaghu = uuid()
+    db.jalankan("INSERT INTO tamu (id, namo, pesan) VALUES (?, ?, ?)", [idBaghu, isi.namo, isi.pesan])
+    balas.status(201).json({ id: idBaghu, status: "tersimpan" })
+})
+
+tetap info = tunggu peladen.hidupkan(3000)
+cakap(`Peladen web Melayu Siak aktif di ${info.alamat}`)</code></pre>
+      </div>
+    </section>
+
+    <section id="kamus" class="section" style="background:rgba(6,55,42,0.18);border-top:1px solid var(--border);">
+      <div class="container">
+        <h2 class="section-title">Kamus Ringkas Kata Kunci Melayu Siak</h2>
+        <p class="section-sub">Padanan kata kunci resmi Gurindam v1.0.0 dengan bahasa Indonesia dan istilah pemrograman umum.</p>
+        <table class="kw-table">
+          <thead>
+            <tr>
+              <th>Gurindam (Melayu Siak)</th>
+              <th>Makna Indonesia</th>
+              <th>Padanan Umum</th>
+              <th>Fungsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>taghuk</code> / <code>tetap</code></td><td>taruh / tetap</td><td><code>let</code> / <code>const</code></td><td>Variabel ubah / tetapan</td></tr>
+            <tr><td><code>buat</code> / <code>balek</code></td><td>buat / kembali</td><td><code>function</code> / <code>return</code></td><td>Deklarasi fungsi &amp; nilai balik</td></tr>
+            <tr><td><code>ghupo</code> / <code>waghis</code> / <code>baghu</code></td><td>rupa / waris / baru</td><td><code>class</code> / <code>extends</code> / <code>new</code></td><td>OOP kelas, pewarisan, instansiasi</td></tr>
+            <tr><td><code>dighi</code> / <code>induk</code> / <code>mula</code></td><td>diri / induk / mula</td><td><code>this</code> / <code>super</code> / <code>constructor</code></td><td>Konteks objek &amp; pembangun</td></tr>
+            <tr><td><code>kalau</code> / <code>lain</code> / <code>pilih</code> / <code>jikok</code></td><td>kalau / lain / pilih / jika</td><td><code>if</code> / <code>else</code> / <code>switch</code> / <code>case</code></td><td>Percabangan &amp; pencocokan nilai</td></tr>
+            <tr><td><code>selamo</code> / <code>untok ... dalam</code></td><td>selama / untuk ... dalam</td><td><code>while</code> / <code>for ... of</code></td><td>Perulangan</td></tr>
+            <tr><td><code>beghanti</code> / <code>lanjut</code></td><td>berhenti / lanjut</td><td><code>break</code> / <code>continue</code></td><td>Kontrol gelung</td></tr>
+            <tr><td><code>cubo</code> / <code>tangkap</code> / <code>sudahnyo</code></td><td>coba / tangkap / akhirnya</td><td><code>try</code> / <code>catch</code> / <code>finally</code></td><td>Penanganan kesalahan</td></tr>
+            <tr><td><code>campak ... mengapo</code> / <code>kenapo</code></td><td>lempar ... mengapa / kenapa</td><td><code>throw</code> + reason / inspect</td><td>Sebab-akibat galat eksplisit</td></tr>
+            <tr><td><code>serentak</code> / <code>tunggu</code></td><td>serentak / tunggu</td><td><code>async</code> / <code>await</code></td><td>Pemrograman asinkron</td></tr>
+            <tr><td><code>ambik ... daghi</code> / <code>bagikan</code></td><td>ambil ... dari / bagikan</td><td><code>import ... from</code> / <code>export</code></td><td>Sistem modul</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Gurindam v1.0.0</strong> — Dibangun di Indonesia dengan warisan Bahasa Melayu Siak (Riau) · Lisensi MIT ·
+      <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">Repositori GitHub</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
