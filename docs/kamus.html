@@ -13,6 +13,22 @@
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <nav id="floating-nav" class="floating-nav" aria-label="Navigasi melayang">
+    <a href="./index.html" class="fn-brand" aria-label="Beranda Gurindam">
+      <svg width="26" height="15" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 20 L4 7 L23 18 L42 7 L42 20 Z" />
+        <circle cx="23" cy="7" r="3.5" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="hud-node hud-node-br" aria-hidden="true"></span>
+    </a>
+    <div class="fn-links">
+      <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka</a><a href="./kamus.html" class="hud-nav-active">Kamus</a><a href="./spesifikasi.html">EBNF</a><a href="./studio.html">Studio</a>
+    </div>
+    <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener" class="fn-gh">
+      <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+      <span>GitHub</span>
+    </a>
+  </nav>
   <header class="subpage-banner">
     <div class="subpage-banner-bg art-parallax" style="background-image:url('./assets/scene-istana-siak.jpg')" aria-hidden="true"></div>
     <div class="hud-frame hud-frame-banner">
@@ -47,10 +63,10 @@
   <main class="siak-sunlit subpage-main">
     <div class="container">
       <div class="subpage-hero-card reveal">
-      <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
-      <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
-      <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
-      <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+      <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+      <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+      <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+      <span class="hud-node hud-node-br" aria-hidden="true"></span>
       <div class="subpage-hero-grid">
         <div>
           <div class="page-kicker">FONOLOGI &amp; LEKSIKON · <span class="kicker-coord">KOSAKATA RESMI</span></div>
@@ -59,11 +75,11 @@
         </div>
         <div class="subpage-astrolabe" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none">
-            <circle class="astro-ring-outer" cx="60" cy="60" r="50" stroke="rgba(166,109,24,0.42)" stroke-width="1" stroke-dasharray="4 5"/>
-            <circle class="astro-ring-inner" cx="60" cy="60" r="34" stroke="rgba(24,39,54,0.25)" stroke-width="1"/>
-            <path d="M60 6 V20 M60 100 V114 M6 60 H20 M100 60 H114" stroke="rgba(166,109,24,0.55)" stroke-width="1.2"/>
-            <path d="M40 76 L40 46 L60 66 L80 46 L80 76 Z" stroke="#182736" stroke-width="1.6" stroke-linejoin="round"/>
-            <circle cx="60" cy="40" r="4" fill="#b85d4c"/>
+            <circle class="astro-ring-outer" cx="60" cy="60" r="50" stroke="rgba(246,214,144,0.65)" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle class="astro-ring-inner" cx="60" cy="60" r="34" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+            <path d="M60 6 V20 M60 100 V114 M6 60 H20 M100 60 H114" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+            <path d="M40 76 L40 46 L60 66 L80 46 L80 76 Z" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="60" cy="40" r="4" fill="#f6d690"/>
           </svg>
         </div>
       </div>
@@ -330,10 +346,10 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-frame reveal">
-        <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
-        <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-br" aria-hidden="true"></span>
         <div class="footer-inner">
           <div>
             <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT

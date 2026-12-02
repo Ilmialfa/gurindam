@@ -1,4 +1,4 @@
-# komponen_ui.grd — Komponen HTML: Galeri Seni Rupa Melayu Siak Terang & Animasi Interaktif
+# komponen_ui.grd — Komponen HTML: Seni Rupa Melayu Siak Senada Hero, Garis Putih Tanpa Shadow & Navbar Melayang
 
 ambik { loloskanHtml } daghi "gurindam:web"
 
@@ -42,6 +42,32 @@ buat bilahHud(menuAktif: Teks) -> Teks {
       </nav>`
 }
 
+buat navMelayang(menuAktif: Teks) -> Teks {
+    tetap navTautan = tautanHud("./index.html", "Profil", menuAktif, "profil")
+        + tautanHud("./dokumentasi.html", "Dokumentasi", menuAktif, "dokumentasi")
+        + tautanHud("./pustaka.html", "Pustaka", menuAktif, "pustaka")
+        + tautanHud("./kamus.html", "Kamus", menuAktif, "kamus")
+        + tautanHud("./spesifikasi.html", "EBNF", menuAktif, "spesifikasi")
+        + tautanHud("./studio.html", "Studio", menuAktif, "studio")
+
+    balek `<nav id="floating-nav" class="floating-nav" aria-label="Navigasi melayang">
+    <a href="./index.html" class="fn-brand" aria-label="Beranda Gurindam">
+      <svg width="26" height="15" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M4 20 L4 7 L23 18 L42 7 L42 20 Z" />
+        <circle cx="23" cy="7" r="3.5" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="hud-node hud-node-br" aria-hidden="true"></span>
+    </a>
+    <div class="fn-links">
+      ${navTautan}
+    </div>
+    <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener" class="fn-gh">
+      <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+      <span>GitHub</span>
+    </a>
+  </nav>`
+}
+
 buat tandaTanganSvg(warna: Teks) -> Teks {
     balek `<svg class="sig-svg" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tanda tangan M. Ilmi Alfaridzi">
       <path class="sig-stroke" d="M18 58 C24 30, 32 18, 36 46 C40 24, 52 16, 54 48 C58 32, 68 28, 72 44 C78 36, 88 18, 92 14 C86 38, 84 52, 92 50 C102 48, 108 32, 114 38 C116 44, 124 32, 128 38 C134 46, 146 24, 152 16 C146 38, 144 50, 156 44 C166 40, 174 30, 180 38 C186 44, 196 28, 206 34 C216 38, 228 24, 244 26" stroke="${warna}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -53,10 +79,10 @@ buat tandaTanganSvg(warna: Teks) -> Teks {
 
 buat tajukSubhalaman(kicker: Teks, judulHtml: Teks, pengantarHtml: Teks, koordinat: Teks) -> Teks {
     balek `<div class="subpage-hero-card reveal">
-      <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
-      <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
-      <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
-      <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+      <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+      <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+      <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+      <span class="hud-node hud-node-br" aria-hidden="true"></span>
       <div class="subpage-hero-grid">
         <div>
           <div class="page-kicker">${loloskanHtml(kicker)} · <span class="kicker-coord">${loloskanHtml(koordinat)}</span></div>
@@ -65,11 +91,11 @@ buat tajukSubhalaman(kicker: Teks, judulHtml: Teks, pengantarHtml: Teks, koordin
         </div>
         <div class="subpage-astrolabe" aria-hidden="true">
           <svg viewBox="0 0 120 120" fill="none">
-            <circle class="astro-ring-outer" cx="60" cy="60" r="50" stroke="rgba(166,109,24,0.42)" stroke-width="1" stroke-dasharray="4 5"/>
-            <circle class="astro-ring-inner" cx="60" cy="60" r="34" stroke="rgba(24,39,54,0.25)" stroke-width="1"/>
-            <path d="M60 6 V20 M60 100 V114 M6 60 H20 M100 60 H114" stroke="rgba(166,109,24,0.55)" stroke-width="1.2"/>
-            <path d="M40 76 L40 46 L60 66 L80 46 L80 76 Z" stroke="#182736" stroke-width="1.6" stroke-linejoin="round"/>
-            <circle cx="60" cy="40" r="4" fill="#b85d4c"/>
+            <circle class="astro-ring-outer" cx="60" cy="60" r="50" stroke="rgba(246,214,144,0.65)" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle class="astro-ring-inner" cx="60" cy="60" r="34" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+            <path d="M60 6 V20 M60 100 V114 M6 60 H20 M100 60 H114" stroke="rgba(255,255,255,0.6)" stroke-width="1.2"/>
+            <path d="M40 76 L40 46 L60 66 L80 46 L80 76 Z" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="60" cy="40" r="4" fill="#f6d690"/>
           </svg>
         </div>
       </div>
@@ -115,6 +141,7 @@ bagikan buat kerangkaUtama(
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  ${navMelayang(menuAktif)}
   ${headerHtml}
 
   ${isiHtml}
@@ -122,10 +149,10 @@ bagikan buat kerangkaUtama(
   <footer class="footer">
     <div class="container">
       <div class="footer-frame reveal">
-        <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
-        <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-br" aria-hidden="true"></span>
         <div class="footer-inner">
           <div>
             <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
@@ -333,10 +360,10 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
     <section class="section" id="sandbox-gurindam">
       <div class="container">
         <div class="gallery-wireframe reveal">
-          <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
-          <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
-          <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
-          <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+          <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+          <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+          <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+          <span class="hud-node hud-node-br" aria-hidden="true"></span>
 
           <div class="wireframe-bar">
             <span>01 / SUNGAI SIAK · EKOSISTEM GURINDAM V1.0</span>
@@ -361,9 +388,9 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
                 <span>Sungai Siak · Riau</span>
               </div>
               <svg class="vignette-compass" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-                <circle class="astro-ring-outer" cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.8)" stroke-width="1" stroke-dasharray="3 4"/>
-                <circle cx="40" cy="40" r="22" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                <polygon points="40,14 45,40 40,66 35,40" fill="rgba(255,255,255,0.88)"/>
+                <circle class="astro-ring-outer" cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.85)" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="40" cy="40" r="22" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+                <polygon points="40,14 45,40 40,66 35,40" fill="rgba(255,255,255,0.9)"/>
               </svg>
             </div>
           </div>
@@ -409,19 +436,19 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
         <div class="feature-columns">
           <article class="pillar-card spotlight-card reveal" data-delay="0">
             <svg class="pillar-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
-              <line x1="28" y1="41" x2="192" y2="41" stroke="rgba(24,39,54,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
-              <path class="svg-flow-path" d="M36 41 L82 18 L138 64 L184 41" stroke="#a66d18" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <line x1="28" y1="41" x2="192" y2="41" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-dasharray="4 4"/>
+              <path class="svg-flow-path" d="M36 41 L82 18 L138 64 L184 41" stroke="#f6d690" stroke-width="1.6" stroke-dasharray="6 4"/>
               <g class="svg-float-a">
-                <rect x="24" y="29" width="24" height="24" transform="rotate(45 36 41)" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
-                <circle cx="36" cy="41" r="3.5" fill="#bf6250"/>
+                <rect x="24" y="29" width="24" height="24" transform="rotate(45 36 41)" fill="rgba(24,40,58,0.65)" stroke="#ffffff" stroke-width="1.3"/>
+                <circle cx="36" cy="41" r="3.5" fill="#f6baa8"/>
               </g>
               <g class="svg-float-b">
-                <circle cx="110" cy="41" r="18" fill="rgba(231,239,247,0.85)" stroke="#a66d18" stroke-width="1.3"/>
-                <text x="110" y="45" text-anchor="middle" fill="#182736" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">T?</text>
+                <circle cx="110" cy="41" r="18" fill="rgba(255,255,255,0.14)" stroke="#f6d690" stroke-width="1.3"/>
+                <text x="110" y="45" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">T?</text>
               </g>
               <g class="svg-float-a">
-                <rect x="172" y="29" width="24" height="24" transform="rotate(45 184 41)" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
-                <circle cx="184" cy="41" r="3.5" fill="#0f766e"/>
+                <rect x="172" y="29" width="24" height="24" transform="rotate(45 184 41)" fill="rgba(24,40,58,0.65)" stroke="#ffffff" stroke-width="1.3"/>
+                <circle cx="184" cy="41" r="3.5" fill="#86efac"/>
               </g>
             </svg>
             <h3>Pengetikan Bertahap Opsional</h3>
@@ -430,12 +457,12 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
 
           <article class="pillar-card spotlight-card reveal" data-delay="90">
             <svg class="pillar-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
-              <path d="M22 52 Q66 12, 110 42 T198 32" stroke="rgba(24,39,54,0.22)" stroke-width="1.2"/>
-              <path class="svg-flow-path" d="M22 42 Q66 72, 110 42 T198 42" stroke="#bf6250" stroke-width="1.8" stroke-dasharray="8 4"/>
-              <circle cx="52" cy="51" r="6" fill="#fffcf6" stroke="#182736" stroke-width="1.4"/>
-              <circle class="svg-beacon" cx="110" cy="42" r="7" fill="#a66d18"/>
-              <circle cx="168" cy="35" r="6" fill="#fffcf6" stroke="#182736" stroke-width="1.4"/>
-              <circle cx="110" cy="42" r="17" stroke="rgba(166,109,24,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M22 52 Q66 12, 110 42 T198 32" stroke="rgba(255,255,255,0.34)" stroke-width="1.2"/>
+              <path class="svg-flow-path" d="M22 42 Q66 72, 110 42 T198 42" stroke="#f6baa8" stroke-width="1.8" stroke-dasharray="8 4"/>
+              <circle cx="52" cy="51" r="6" fill="rgba(24,40,58,0.7)" stroke="#ffffff" stroke-width="1.4"/>
+              <circle class="svg-beacon" cx="110" cy="42" r="7" fill="#f6d690"/>
+              <circle cx="168" cy="35" r="6" fill="rgba(24,40,58,0.7)" stroke="#ffffff" stroke-width="1.4"/>
+              <circle cx="110" cy="42" r="17" stroke="rgba(246,214,144,0.55)" stroke-width="1" stroke-dasharray="3 3"/>
             </svg>
             <h3>Sebab-Akibat Eksplisit</h3>
             <p>Terinspirasi <em>Gurindam Dua Belas</em>: lempar masalah beserta alasannyo via <code>campak ... mengapo</code> dan periksa dengan <code>kenapo</code>.</p>
@@ -444,15 +471,15 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
           <article class="pillar-card spotlight-card reveal" data-delay="180">
             <svg class="pillar-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
               <g class="svg-spin-slow">
-                <circle cx="110" cy="41" r="28" stroke="#a66d18" stroke-width="1.2" stroke-dasharray="5 4"/>
+                <circle cx="110" cy="41" r="28" stroke="#f6d690" stroke-width="1.2" stroke-dasharray="5 4"/>
               </g>
-              <line x1="36" y1="41" x2="184" y2="41" stroke="rgba(24,39,54,0.22)" stroke-width="1.1"/>
-              <rect x="26" y="27" width="38" height="28" rx="3" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
-              <text x="45" y="45" text-anchor="middle" fill="#182736" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">HTTP</text>
-              <circle cx="110" cy="41" r="14" fill="#fffcf6" stroke="#a66d18" stroke-width="1.5"/>
-              <text x="110" y="45" text-anchor="middle" fill="#a66d18" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">SQL</text>
-              <rect x="156" y="27" width="38" height="28" rx="3" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
-              <text x="175" y="45" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">JS</text>
+              <line x1="36" y1="41" x2="184" y2="41" stroke="rgba(255,255,255,0.35)" stroke-width="1.1"/>
+              <rect x="26" y="27" width="38" height="28" fill="rgba(24,40,58,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="45" y="45" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">HTTP</text>
+              <circle cx="110" cy="41" r="14" fill="rgba(24,40,58,0.8)" stroke="#f6d690" stroke-width="1.5"/>
+              <text x="110" y="45" text-anchor="middle" fill="#f6d690" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">SQL</text>
+              <rect x="156" y="27" width="38" height="28" fill="rgba(24,40,58,0.7)" stroke="#ffffff" stroke-width="1.3"/>
+              <text x="175" y="45" text-anchor="middle" fill="#86efac" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">JS</text>
             </svg>
             <h3>Web, SQLite &amp; Kompilator JS</h3>
             <p>Peladen HTTP, router, SQLite bawaan, Language Server (<code>lsp</code>), serta kompilasi penuh ke ES2024 (<code>.mjs</code>) dalam satu paket.</p>
@@ -465,10 +492,10 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
       <div class="container">
         <div class="creator-gallery-grid">
           <div class="istana-showcase reveal">
-            <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
-            <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
-            <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
-            <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+            <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+            <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+            <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+            <span class="hud-node hud-node-br" aria-hidden="true"></span>
             <div class="istana-frame-head">
               <span>03 / ISTANA SIAK SRI INDRAPURA</span>
               <span>0°47'N · 102°03'E</span>
@@ -494,7 +521,7 @@ bagikan buat renderBeranda(pencipta, babDok, daftarDukungan, modeDinamis: Logika
             <p>${loloskanHtml(pencipta.biografi)}</p>
             <p>Seluruh halaman HTML &amp; peladen situs ini disusun langsung dengan kode Gurindam (<code>situs_resmi/*.grd</code>) di atas mesin TypeScript/Node.js, sementara interaksi peramban &amp; Studio ditenagai bundel mesin Gurindam ke JavaScript.</p>
             <div class="creator-sig-wrap">
-              ${tandaTanganSvg("#9e6816")}
+              ${tandaTanganSvg("#ffffff")}
             </div>
             <div class="creator-meta-links">
               <a class="btn btn-primary" href="${loloskanHtml(pencipta.github)}" target="_blank" rel="noopener">GitHub @Ilmialfa</a>

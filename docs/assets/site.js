@@ -18,8 +18,9 @@ for (const pre of document.querySelectorAll("pre.grd-code")) {
   }
 }
 
-// 2. Scroll Progress Bar + Smooth Fine-Art Parallax
+// 2. Scroll Progress Bar + Floating Sticky Navbar + Smooth Parallax
 const progressEl = document.getElementById("scroll-progress");
+const floatingNav = document.getElementById("floating-nav");
 const parallaxEls = [...document.querySelectorAll(".art-parallax")];
 let scrollTicking = false;
 
@@ -29,6 +30,10 @@ function onScrollFrame() {
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
     const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
     progressEl.style.width = `${pct.toFixed(2)}%`;
+  }
+
+  if (floatingNav) {
+    floatingNav.classList.toggle("is-shown", window.scrollY > 220);
   }
 
   if (!prefersReducedMotion && parallaxEls.length > 0) {
@@ -90,7 +95,7 @@ if (revealEls.length > 0) {
   }
 }
 
-// 4. Warm Sunlit Pointer Spotlight Glow
+// 4. Subtle Pointer Spotlight Glow
 if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
   for (const card of document.querySelectorAll(".spotlight-card")) {
     card.addEventListener("pointermove", (e) => {
