@@ -1,5 +1,10 @@
 import { jalankanDiPeramban, sorotSintaks } from "./gurindam-browser.js";
 
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!prefersReducedMotion) {
+  document.documentElement.classList.add("js-motion");
+}
+
 // 1. Highlight every .grd-code block using the real Gurindam Lexer
 const rawSnippets = new Map();
 for (const pre of document.querySelectorAll("pre.grd-code")) {
@@ -13,7 +18,76 @@ for (const pre of document.querySelectorAll("pre.grd-code")) {
   }
 }
 
-// 2. Hero Fine-Art Couplet Slide Switcher (< Sebelum / Lanjut >)
+// 2. Scroll Progress Bar
+const progressEl = document.getElementById("scroll-progress");
+if (progressEl) {
+  let ticking = false;
+  const updateProgress = () => {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    progressEl.style.width = `${pct.toFixed(2)}%`;
+    ticking = false;
+  };
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    },
+    { passive: true }
+  );
+  updateProgress();
+}
+
+// 3. Scroll-Reveal Choreography via IntersectionObserver
+const revealEls = [...document.querySelectorAll(".reveal")];
+if (revealEls.length > 0) {
+  if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+    for (const el of revealEls) el.classList.add("is-visible");
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          const delay = el.getAttribute("data-delay");
+          if (delay) el.style.transitionDelay = `${delay}ms`;
+          el.classList.add("is-visible");
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -24px 0px" }
+    );
+    for (const el of revealEls) io.observe(el);
+
+    // Ensure elements already above or inside the initial viewport reveal promptly
+    requestAnimationFrame(() => {
+      for (const el of revealEls) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.98) {
+          el.classList.add("is-visible");
+          io.unobserve(el);
+        }
+      }
+    });
+  }
+}
+
+// 4. Pointer Spotlight Glow on Architectural Glass Cards
+if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
+  for (const card of document.querySelectorAll(".spotlight-card")) {
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+    });
+  }
+}
+
+// 5. Hero Fine-Art Couplet Slide Switcher (< Sebelum / Lanjut >)
 const HERO_SLIDES = [
   {
     line1: "Halus Tuturnyo",
@@ -36,6 +110,7 @@ const HERO_SLIDES = [
 ];
 
 let heroSlideIdx = 0;
+let slideTimer = null;
 const line1El = document.getElementById("hero-line-1");
 const line2El = document.getElementById("hero-line-2");
 const manifestoEl = document.getElementById("hero-manifesto");
@@ -45,15 +120,31 @@ const nextBtn = document.getElementById("hero-next");
 function applyHeroSlide(idx) {
   heroSlideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
   const s = HERO_SLIDES[heroSlideIdx];
-  if (line1El) line1El.textContent = s.line1;
-  if (line2El) line2El.textContent = s.line2;
-  if (manifestoEl) manifestoEl.textContent = s.manifesto;
+  const targets = [line1El, line2El, manifestoEl].filter(Boolean);
+
+  if (prefersReducedMotion) {
+    if (line1El) line1El.textContent = s.line1;
+    if (line2El) line2El.textContent = s.line2;
+    if (manifestoEl) manifestoEl.textContent = s.manifesto;
+    return;
+  }
+
+  if (slideTimer) clearTimeout(slideTimer);
+  for (const el of targets) el.classList.add("is-switching");
+  slideTimer = setTimeout(() => {
+    if (line1El) line1El.textContent = s.line1;
+    if (line2El) line2El.textContent = s.line2;
+    if (manifestoEl) manifestoEl.textContent = s.manifesto;
+    requestAnimationFrame(() => {
+      for (const el of targets) el.classList.remove("is-switching");
+    });
+  }, 190);
 }
 
 if (prevBtn) prevBtn.addEventListener("click", () => applyHeroSlide(heroSlideIdx - 1));
 if (nextBtn) nextBtn.addEventListener("click", () => applyHeroSlide(heroSlideIdx + 1));
 
-// 3. Copy buttons ([data-copy])
+// 6. Copy buttons ([data-copy])
 for (const btn of document.querySelectorAll("[data-copy]")) {
   btn.addEventListener("click", async () => {
     const text = btn.getAttribute("data-copy") || "";
@@ -66,7 +157,7 @@ for (const btn of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-// 4. Sandbox tab switching & live execution
+// 7. Sandbox tab switching & live execution
 const scTabs = document.querySelectorAll("[data-sc-target]");
 const heroRunBtn = document.getElementById("hero-run-btn");
 const heroOutEl = document.getElementById("hero-output");
@@ -102,7 +193,9 @@ if (scTabs.length > 0) {
       activeHeroId = targetId;
       scTabs.forEach((t) => t.classList.toggle("active", t === tab));
       for (const pane of document.querySelectorAll(".showcase-pre")) {
-        pane.style.display = pane.id === targetId ? "block" : "none";
+        const isActive = pane.id === targetId;
+        pane.style.display = isActive ? "block" : "none";
+        pane.classList.toggle("tab-enter", isActive);
       }
       runActiveHeroSnippet();
     });
@@ -113,7 +206,7 @@ if (heroRunBtn) {
   heroRunBtn.addEventListener("click", runActiveHeroSnippet);
 }
 
-// 5. Keyword search on kamus.html
+// 8. Keyword search on kamus.html
 const kwSearch = document.getElementById("kw-search");
 const kwTbody = document.getElementById("kw-tbody");
 const kwCount = document.getElementById("kw-count");
@@ -131,7 +224,7 @@ if (kwSearch && kwTbody) {
   });
 }
 
-// 6. Live SQLite guestbook form (when running on situs_resmi/peladen.grd)
+// 9. Live SQLite guestbook form (when running on situs_resmi/peladen.grd)
 const guestForm = document.getElementById("guest-form");
 const guestList = document.getElementById("guest-list");
 const gfStatus = document.getElementById("gf-status");

@@ -12,44 +12,52 @@
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="./index.html" class="brand">
-        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="28" height="28" />
-        <span class="brand-name">Gurindam</span>
-        <span class="brand-ver">v1.0</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="nav-active">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
-      </nav>
-      <div class="topbar-actions">
-        <a class="nav-gh" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          GitHub
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <header class="subpage-topwrap">
+    <div class="hud-frame hud-frame-compact">
+      <div class="hud-topbar">
+        <a href="./index.html" class="hud-brand-cell" aria-label="Beranda Gurindam">
+          <svg width="42" height="22" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M4 20 L4 7 L23 18 L42 7 L42 20 Z" />
+            <circle cx="23" cy="7" r="3.5" fill="currentColor" stroke="none"/>
+            <path d="M12 20 L23 11 L34 20" />
+          </svg>
+          <span class="hud-node hud-node-br" aria-hidden="true"></span>
         </a>
-        <a class="nav-cta" href="./studio.html">Studio</a>
+
+        <nav class="hud-nav-cell" aria-label="Navigasi utama">
+          <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="hud-nav-active">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a><a href="./studio.html">Studio</a>
+        </nav>
+
+        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener" class="hud-right-cell">
+          <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+          <span>GitHub</span>
+        </a>
       </div>
-    </div>
-    <div class="mobile-nav container" aria-label="Navigasi ringkas">
-      <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="nav-active">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
-      <a href="./studio.html">Studio</a>
+      <nav class="hud-mobile-nav" aria-label="Navigasi ringkas">
+        <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="hud-nav-active">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a><a href="./studio.html">Studio</a>
+      </nav>
     </div>
   </header>
 
-  <main class="section">
+  <main class="siak-canvas subpage-main">
     <div class="container">
-      <div class="page-header">
+      <div class="subpage-hero-card reveal">
+        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-br" aria-hidden="true"></span>
         <div class="page-kicker">PUSTAKA BAKU (9 MODUL)</div>
         <h1>Referensi API Modul Standar <code>gurindam:*</code></h1>
         <p class="page-lead">Seluruh modul inti, peladen web HTTP, dan SQLite tersedia langsung di dalam runtime tanpa memasang dependensi pihak ketiga.</p>
       </div>
       <div class="doc-layout">
-        <aside class="doc-sidebar" aria-label="Daftar Modul">
+        <aside class="doc-sidebar reveal" aria-label="Daftar Modul">
           <div class="doc-sidebar-title">Modul Tersedia</div>
           <a class="doc-toc-link" href="#gurindam-web"><code>gurindam:web</code></a><a class="doc-toc-link" href="#gurindam-basisdata"><code>gurindam:basisdata</code></a><a class="doc-toc-link" href="#gurindam-matematika"><code>gurindam:matematika</code></a><a class="doc-toc-link" href="#gurindam-berkas"><code>gurindam:berkas</code></a><a class="doc-toc-link" href="#gurindam-kripto"><code>gurindam:kripto</code></a><a class="doc-toc-link" href="#gurindam-waktu"><code>gurindam:waktu</code></a><a class="doc-toc-link" href="#gurindam-json"><code>gurindam:json</code></a><a class="doc-toc-link" href="#gurindam-sistem"><code>gurindam:sistem</code></a><a class="doc-toc-link" href="#gurindam-uji"><code>gurindam:uji</code></a>
         </aside>
         <div class="doc-content">
-          <article class="doc-chapter" id="gurindam-web">
+          <article class="doc-chapter spotlight-card reveal" id="gurindam-web">
           <div class="page-kicker">Node.js CLI</div>
           <h2><code>gurindam:web</code> — Peladen HTTP, Router, Berkas Statis &amp; Klien Fetch</h2>
           <p class="doc-ringkas">Membangun aplikasi web SSR HTML, API JSON dengan parameter jalur, middleware, berkas statis, dan klien HTTP asinkron.</p>
@@ -73,7 +81,7 @@ peladen.ambik(&quot;/salam/:namo&quot;, (p, balas) =&gt; {
 })
 tetap info = tunggu peladen.hidupkan(3000)</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-basisdata">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-basisdata">
           <div class="page-kicker">Node.js &gt;= 22.5</div>
           <h2><code>gurindam:basisdata</code> — Basisdata SQLite Bawaan</h2>
           <p class="doc-ringkas">Menjalankan kueri SQL DDL dan DML dengan parameter terikat, mengembalikan Kamus dan Senaghai Gurindam secara langsung.</p>
@@ -95,7 +103,7 @@ db.eksekusi(&quot;CREATE TABLE kota (namo TEXT, negeri TEXT)&quot;)
 db.jalankan(&quot;INSERT INTO kota VALUES (?, ?)&quot;, [&quot;Siak&quot;, &quot;Riau&quot;])
 cakap(db.ambikSemuo(&quot;SELECT * FROM kota&quot;))</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-matematika">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-matematika">
           <div class="page-kicker">Portabel (CLI + Peramban)</div>
           <h2><code>gurindam:matematika</code> — Fungsi Matematis &amp; Bilangan Acak</h2>
           <p class="doc-ringkas">Konstanta PI dan E beserta fungsi akar, pangkat, pembulatan, trigonometri, nilai ekstrem, batas jepit, dan pengacakan.</p>
@@ -115,7 +123,7 @@ cakap(&quot;Luas:&quot;, bulat(PI * 7 * 7))
 cakap(&quot;Akar 144:&quot;, akar(144))
 cakap(&quot;Undian:&quot;, acakBulat(1, 100))</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-berkas">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-berkas">
           <div class="page-kicker">Node.js CLI</div>
           <h2><code>gurindam:berkas</code> — I/O Berkas &amp; Direktori</h2>
           <p class="doc-ringkas">Membaca, menulis, menambah teks dan JSON, memeriksa berkas, membuat folder, serta menyusun jalur lintas platform.</p>
@@ -133,7 +141,7 @@ cakap(bacoJson(&quot;data/profil.json&quot;).namo)" type="button">Salin Kode</bu
 tulihJson(&quot;data/profil.json&quot;, { namo: &quot;M. Ilmi Alfaridzi&quot;, asal: &quot;Siak&quot; }, betol)
 cakap(bacoJson(&quot;data/profil.json&quot;).namo)</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-kripto">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-kripto">
           <div class="page-kicker">Node.js CLI</div>
           <h2><code>gurindam:kripto</code> — Kriptografi &amp; Pengenal Unik</h2>
           <p class="doc-ringkas">Membuat ringkasan SHA-256, tanda tangan HMAC-SHA256, UUID v4 acak, dan token heksadesimal.</p>
@@ -153,7 +161,7 @@ cakap(&quot;UUID :&quot;, uuid())
 cakap(&quot;Hash :&quot;, sha256(&quot;gurindam-siak&quot;))
 cakap(&quot;Token:&quot;, tokenAcak(16))</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-waktu">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-waktu">
           <div class="page-kicker">Portabel (CLI + Peramban)</div>
           <h2><code>gurindam:waktu</code> — Waktu, Jeda Asinkron &amp; Tolok Ukur</h2>
           <p class="doc-ringkas">Mengambil stempel waktu milidetik, format ISO-8601, menunda eksekusi secara asinkron, dan mengukur durasi fungsi.</p>
@@ -175,7 +183,7 @@ tetap ms = tunggu ukurMs(serentak () =&gt; {
 })
 cakap(isoSekarang(), ms)</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-json">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-json">
           <div class="page-kicker">Portabel (CLI + Peramban)</div>
           <h2><code>gurindam:json</code> — Penguraian &amp; Serialisasi JSON</h2>
           <p class="doc-ringkas">Mengurai string JSON menjadi Kamus atau Senaghai dan mengubah objek Gurindam menjadi teks JSON terformat.</p>
@@ -193,7 +201,7 @@ cakap(urai(teks).pusat)" type="button">Salin Kode</button>
 tetap teks = jadikanTeks({ negeri: &quot;Riau&quot;, pusat: &quot;Siak&quot; }, betol)
 cakap(urai(teks).pusat)</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-sistem">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-sistem">
           <div class="page-kicker">Node.js CLI</div>
           <h2><code>gurindam:sistem</code> — Argumen, Lingkungan &amp; Sistem Operasi</h2>
           <p class="doc-ringkas">Membaca argumen baris perintah, variabel lingkungan, spesifikasi OS/Node, masukan terminal, dan perintah eksternal.</p>
@@ -211,7 +219,7 @@ cakap(info.sistemOperasi, info.nodeVersi, argumen)" type="button">Salin Kode</bu
 tetap info = infoSistem()
 cakap(info.sistemOperasi, info.nodeVersi, argumen)</code></pre>
           </div>
-        </article><article class="doc-chapter" id="gurindam-uji">
+        </article><article class="doc-chapter spotlight-card reveal" id="gurindam-uji">
           <div class="page-kicker">Portabel (CLI + Peramban)</div>
           <h2><code>gurindam:uji</code> — Kerangka Pengujian Mandiri</h2>
           <p class="doc-ringkas">Menulis berkas *.uji.grd terstruktur dengan kelompok, uji, perbandingan dalam, serta verifikasi masalah sebab-akibat.</p>
@@ -240,19 +248,27 @@ kelompok(&quot;Dasar&quot;, () =&gt; {
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
-        <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
-      </div>
-      <div class="footer-links">
-        <a href="./index.html">Profil</a>
-        <a href="./dokumentasi.html">Dokumentasi</a>
-        <a href="./pustaka.html">Pustaka</a>
-        <a href="./kamus.html">Kamus Siak</a>
-        <a href="./spesifikasi.html">EBNF</a>
-        <a href="./studio.html">Studio</a>
-        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+    <div class="container">
+      <div class="footer-frame reveal">
+        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-br" aria-hidden="true"></span>
+        <div class="footer-inner">
+          <div>
+            <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
+            <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
+          </div>
+          <div class="footer-links">
+            <a href="./index.html">Profil</a>
+            <a href="./dokumentasi.html">Dokumentasi</a>
+            <a href="./pustaka.html">Pustaka</a>
+            <a href="./kamus.html">Kamus Siak</a>
+            <a href="./spesifikasi.html">EBNF</a>
+            <a href="./studio.html">Studio</a>
+            <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>

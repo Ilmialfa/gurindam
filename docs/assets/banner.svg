@@ -1,21 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" fill="none">
-  <rect width="920" height="210" rx="14" fill="#FFFFFF"/>
-  <rect x="1" y="1" width="918" height="208" rx="13" stroke="#E2E8F0" stroke-width="1.5"/>
   <defs>
-    <pattern id="dotgrid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1"/>
+    <radialGradient id="sunsetGlow" cx="85%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#F2A793" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#F0C674" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0C1722" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,0.16)"/>
     </pattern>
   </defs>
-  <rect x="520" y="16" width="380" height="178" fill="url(#dotgrid)" opacity="0.55"/>
-  <g transform="translate(48, 57)">
-    <rect x="0" y="0" width="96" height="96" rx="22" fill="#2563EB"/>
-    <path d="M48 22L72 48L48 74L24 48L48 22Z" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
-    <path d="M48 37L59 48L48 59L37 48L48 37Z" fill="#FFFFFF"/>
-    <path d="M54 48H69" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
-  </g>
-  <text x="172" y="96" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="42" font-weight="800" letter-spacing="-1.2">Gurindam</text>
-  <rect x="380" y="69" width="76" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
-  <text x="418" y="86" fill="#2563EB" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">v1.0.0</text>
-  <text x="172" y="129" fill="#475569" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="17" font-weight="500">Bahasa Pemrograman Modern Berlogat Melayu Siak (Riau, Indonesia)</text>
-  <text x="172" y="156" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="12.5">M. Ilmi Alfaridzi · Putera Asli Siak  |  Tipe Bertahap  ·  Web &amp; SQLite  ·  ES2024  ·  LSP</text>
+  <rect width="920" height="210" rx="6" fill="#0C1722"/>
+  <rect width="920" height="210" rx="6" fill="url(#sunsetGlow)"/>
+  <rect x="2" y="2" width="916" height="206" rx="4" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+  <rect x="520" y="16" width="384" height="178" fill="url(#dotgrid)"/>
+  <rect x="44" y="54" width="98" height="98" rx="6" fill="#09121B" stroke="#F0C674" stroke-width="2"/>
+  <path d="M62 126 L62 84 L93 116 L124 84 L124 126 Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="93" cy="76" r="5.5" fill="#F0C674"/>
+  <path d="M75 126 L93 102 L111 126" stroke="#F0C674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="172" y="95" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-size="44" font-weight="700" letter-spacing="-0.8">Gurindam</text>
+  <rect x="394" y="68" width="78" height="26" rx="4" fill="rgba(240,198,116,0.14)" stroke="rgba(240,198,116,0.48)"/>
+  <text x="433" y="85" fill="#F0C674" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">v1.0.0</text>
+  <text x="172" y="130" fill="#E2ECF5" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="500">Halus Tuturnyo, Teguh Mesinnyo — Dialek Melayu Siak (Riau, Indonesia)</text>
+  <text x="172" y="157" fill="#A9BED2" font-family="'JetBrains Mono', monospace" font-size="12.5">M. Ilmi Alfaridzi · Putera Asli Siak  |  Tipe Bertahap  ·  Web &amp; SQLite  ·  ES2024  ·  LSP</text>
 </svg>
