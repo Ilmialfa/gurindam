@@ -13,7 +13,47 @@ for (const pre of document.querySelectorAll("pre.grd-code")) {
   }
 }
 
-// 2. Copy buttons ([data-copy])
+// 2. Hero Fine-Art Couplet Slide Switcher (< Sebelum / Lanjut >)
+const HERO_SLIDES = [
+  {
+    line1: "Halus Tuturnyo",
+    line2: "Teguh Mesinnyo",
+    manifesto:
+      "Bahasa pemrograman modern berlogat Melayu Siak — menyatukan pengetikan bertahap, sebab-akibat kenapo/mengapo, peladen web, SQLite, dan kompilator ES2024.",
+  },
+  {
+    line1: "Sebab Mengapo",
+    line2: "Jawab Kenapo",
+    manifesto:
+      "Terinspirasi Gurindam Dua Belas Raja Ali Haji: setiap masalah membawa alasan mengapo secara eksplisit dan dapat diurai seketika lewat kenapo.",
+  },
+  {
+    line1: "Daghi Siak",
+    line2: "Untok Dunia",
+    manifesto:
+      "Dirancang oleh M. Ilmi Alfaridzi, Putera Asli Siak, Riau — agar kekayaan bahasa Melayu Nusantara hidup merangkai sistem web, data, dan perkakas modern.",
+  },
+];
+
+let heroSlideIdx = 0;
+const line1El = document.getElementById("hero-line-1");
+const line2El = document.getElementById("hero-line-2");
+const manifestoEl = document.getElementById("hero-manifesto");
+const prevBtn = document.getElementById("hero-prev");
+const nextBtn = document.getElementById("hero-next");
+
+function applyHeroSlide(idx) {
+  heroSlideIdx = (idx + HERO_SLIDES.length) % HERO_SLIDES.length;
+  const s = HERO_SLIDES[heroSlideIdx];
+  if (line1El) line1El.textContent = s.line1;
+  if (line2El) line2El.textContent = s.line2;
+  if (manifestoEl) manifestoEl.textContent = s.manifesto;
+}
+
+if (prevBtn) prevBtn.addEventListener("click", () => applyHeroSlide(heroSlideIdx - 1));
+if (nextBtn) nextBtn.addEventListener("click", () => applyHeroSlide(heroSlideIdx + 1));
+
+// 3. Copy buttons ([data-copy])
 for (const btn of document.querySelectorAll("[data-copy]")) {
   btn.addEventListener("click", async () => {
     const text = btn.getAttribute("data-copy") || "";
@@ -26,7 +66,7 @@ for (const btn of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-// 3. Hero sandbox tab switching & live execution
+// 4. Sandbox tab switching & live execution
 const scTabs = document.querySelectorAll("[data-sc-target]");
 const heroRunBtn = document.getElementById("hero-run-btn");
 const heroOutEl = document.getElementById("hero-output");
@@ -37,7 +77,8 @@ async function runActiveHeroSnippet() {
   if (!heroOutEl) return;
   if (activeHeroId === "sc-web") {
     heroOutEl.style.color = "var(--ink-2)";
-    heroOutEl.textContent = "Modul gurindam:web & gurindam:basisdata berjalan penuh via CLI:\n  node bin/gurindam.js examples/06_website_portal_siak.grd -- --uji-sekali";
+    heroOutEl.textContent =
+      "Modul gurindam:web & gurindam:basisdata berjalan penuh via CLI:\n  node bin/gurindam.js examples/06_website_portal_siak.grd -- --uji-sekali";
     if (heroTimeEl) heroTimeEl.textContent = "Mode CLI Node.js";
     return;
   }
@@ -72,7 +113,7 @@ if (heroRunBtn) {
   heroRunBtn.addEventListener("click", runActiveHeroSnippet);
 }
 
-// 4. Keyword search on kamus.html
+// 5. Keyword search on kamus.html
 const kwSearch = document.getElementById("kw-search");
 const kwTbody = document.getElementById("kw-tbody");
 const kwCount = document.getElementById("kw-count");
@@ -90,7 +131,7 @@ if (kwSearch && kwTbody) {
   });
 }
 
-// 5. Live SQLite guestbook form (when running on situs_resmi/peladen.grd)
+// 6. Live SQLite guestbook form (when running on situs_resmi/peladen.grd)
 const guestForm = document.getElementById("guest-form");
 const guestList = document.getElementById("guest-list");
 const gfStatus = document.getElementById("gf-status");

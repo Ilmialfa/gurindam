@@ -8,76 +8,163 @@
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a href="./index.html" class="brand">
-        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="28" height="28" />
-        <span class="brand-name">Gurindam</span>
-        <span class="brand-ver">v1.0</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="./index.html" class="nav-active">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
-      </nav>
-      <div class="topbar-actions">
-        <a class="nav-gh" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          GitHub
+  
+
+  <section class="siak-hero" aria-label="Panggung Utama Gurindam Melayu Siak">
+    <div class="hud-frame">
+      <div class="hud-topbar">
+        <a href="./index.html" class="hud-brand-cell" aria-label="Beranda Gurindam">
+          <svg width="42" height="22" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M4 20 L4 7 L23 18 L42 7 L42 20 Z" />
+            <circle cx="23" cy="7" r="3.5" fill="currentColor" stroke="none"/>
+            <path d="M12 20 L23 11 L34 20" />
+          </svg>
+          <span class="hud-node hud-node-br" aria-hidden="true"></span>
         </a>
-        <a class="nav-cta" href="./studio.html">Studio</a>
-      </div>
-    </div>
-    <div class="mobile-nav container" aria-label="Navigasi ringkas">
-      <a href="./index.html" class="nav-active">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
-      <a href="./studio.html">Studio</a>
-    </div>
-  </header>
 
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-center">
-        <div class="hero-pill">
-          <span class="hero-pill-dot" aria-hidden="true"></span>
-          <span>Gurindam 1.0 · Dialek Melayu Siak, Riau</span>
-        </div>
-        <h1>Bahasa pemrograman modern berbahasa Melayu Siak.</h1>
-        <p class="hero-lead">
-          Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia).
-          Menghadirkan sintaks alami Melayu Siak (<code>taghuk</code>, <code>ghupo</code>, <code>kalau</code>, <code>kenapo</code>)
-          dengan pengetikan bertahap, peladen HTTP + SQLite bawaan, LSP, dan kompilator ES2024.
-        </p>
-        <div class="hero-actions">
-          <a href="./studio.html" class="btn btn-primary">
-            Buka Studio Kompilator
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="./dokumentasi.html" class="btn btn-outline">Baca Dokumentasi</a>
-        </div>
-        <div class="install-inline">
-          <code>git clone https://github.com/Ilmialfa/gurindam &amp;&amp; npm install &amp;&amp; npm run build</code>
-          <button class="copy-mini" data-copy="git clone https://github.com/Ilmialfa/gurindam && npm install && npm run build" type="button">Salin</button>
-        </div>
+        <nav class="hud-nav-cell" aria-label="Navigasi utama">
+          <a href="./index.html" class="hud-nav-active">Profil</a>
+          <a href="./dokumentasi.html">Dokumentasi</a>
+          <a href="./pustaka.html">Pustaka</a>
+          <a href="./kamus.html">Kamus</a>
+          <a href="./spesifikasi.html">EBNF</a>
+          <a href="./studio.html">Studio</a>
+        </nav>
+
+        <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener" class="hud-right-cell">
+          <span class="hud-node hud-node-bl" aria-hidden="true"></span>
+          <span>GitHub</span>
+        </a>
       </div>
 
-      <div class="hero-sandbox">
-        <div class="sandbox-bar">
-          <div class="sandbox-tabs" role="tablist">
-            <button class="sc-tab active" data-sc-target="sc-oop" type="button">OOP Ghupo</button>
-            <button class="sc-tab" data-sc-target="sc-sebab" type="button">Sebab-Akibat</button>
-            <button class="sc-tab" data-sc-target="sc-web" type="button">Web + SQLite</button>
+      <div class="hud-stage">
+        <h1 class="hud-headline">
+          <span id="hero-line-1">Halus Tuturnyo</span>
+          <span id="hero-line-2">Teguh Mesinnyo</span>
+        </h1>
+
+        <div class="hud-callout hud-callout-left">
+          <div class="callout-card">
+            <div class="callout-title">Dialek Melayu Siak</div>
+            <div class="callout-sub">taghuk · ghupo · kenapo · mengapo</div>
+            <div class="callout-badges">
+              <span class="cb-dark">GRD</span>
+              <a class="cb-plus" href="./studio.html" title="Buka Studio Kompilator">+</a>
+            </div>
           </div>
-          <div class="sandbox-actions">
-            <button id="hero-run-btn" class="btn-run-mini" type="button">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              Jalankan
-            </button>
-            <a class="copy-mini" href="./studio.html">Edit di Studio</a>
+          <svg class="callout-elbow callout-elbow-left" viewBox="0 0 110 72" fill="none" aria-hidden="true">
+            <path d="M0 12 H54 L96 58" stroke="rgba(255,255,255,0.86)" stroke-width="1.3"/>
+            <circle cx="96" cy="58" r="5" fill="#ffffff"/>
+          </svg>
+        </div>
+
+        <div class="hud-callout hud-callout-right">
+          <div class="callout-card">
+            <div class="callout-title">Putera Asli Siak</div>
+            <div class="callout-sub">M. Ilmi Alfaridzi · Riau, Indonesia</div>
+            <div class="callout-badges">
+              <span class="cb-chip">LSP</span>
+              <span class="cb-chip">SQL</span>
+              <span class="cb-chip">JS</span>
+            </div>
+          </div>
+          <svg class="callout-elbow callout-elbow-right" viewBox="0 0 120 72" fill="none" aria-hidden="true">
+            <path d="M120 12 H62 L14 60" stroke="rgba(255,255,255,0.86)" stroke-width="1.3"/>
+            <circle cx="14" cy="60" r="5" fill="#ffffff"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <a href="#sandbox-gurindam" class="hud-center-orb" title="Jelajahi bahasa Gurindam">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </a>
+
+        <div class="hud-cell hud-cell-left">
+          <div class="hud-cell-meta">
+            <span>2026©</span>
+            <button id="hero-prev" class="hud-step-btn" type="button">&lt; Sebelum</button>
+          </div>
+          <div class="hud-mosaic-grid" aria-hidden="true">
+            <div class="mosaic-block m-a"></div>
+            <div class="mosaic-block m-b"></div>
+            <div class="mosaic-block m-c"></div>
+            <div class="mosaic-block m-d"></div>
+            <div class="mosaic-block m-e"></div>
+            <div class="mosaic-block m-f"></div>
           </div>
         </div>
-        <pre id="sc-oop" class="showcase-pre sandbox-pre grd-code"><code>ghupo Oghang {
+
+        <div class="hud-cell hud-cell-center">
+          <span class="hud-node hud-node-tl" aria-hidden="true"></span>
+          <span class="hud-node hud-node-tr" aria-hidden="true"></span>
+          <svg class="hud-orbit-arc" viewBox="0 0 360 150" fill="none" aria-hidden="true">
+            <path d="M24 148 A156 156 0 0 1 336 148" stroke="rgba(255,255,255,0.48)" stroke-width="1.1" stroke-dasharray="4 5"/>
+          </svg>
+          <p id="hero-manifesto" class="hud-manifesto">
+            Bahasa pemrograman modern berlogat Melayu Siak — menyatukan pengetikan bertahap, sebab-akibat kenapo/mengapo, peladen web, SQLite, dan kompilator ES2024.
+          </p>
+        </div>
+
+        <div class="hud-cell hud-cell-right">
+          <div class="hud-cell-meta">
+            <button id="hero-next" class="hud-step-btn" type="button">Lanjut &gt;</button>
+            <span>M. Ilmi Alfaridzi</span>
+          </div>
+          <div class="hud-sig-box">
+            <div class="hud-sig-caption">Pencipta Bahasa Gurindam · Riau</div>
+            <svg class="sig-svg" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tanda tangan M. Ilmi Alfaridzi">
+      <path d="M18 58 C24 30, 32 18, 36 46 C40 24, 52 16, 54 48 C58 32, 68 28, 72 44 C78 36, 88 18, 92 14 C86 38, 84 52, 92 50 C102 48, 108 32, 114 38 C116 44, 124 32, 128 38 C134 46, 146 24, 152 16 C146 38, 144 50, 156 44 C166 40, 174 30, 180 38 C186 44, 196 28, 206 34 C216 38, 228 24, 244 26" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 62 C78 52, 162 48, 238 56" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+      <circle cx="116" cy="24" r="2" fill="#ffffff"/>
+      <circle cx="182" cy="24" r="1.8" fill="#ffffff"/>
+    </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="light-canvas">
+    <section class="section" id="sandbox-gurindam">
+      <div class="container">
+        <div class="sandbox-header-grid">
+          <div>
+            <span class="gallery-label">EKOSISTEM GURINDAM V1.0</span>
+            <h2 class="gallery-title">Bahasa pemrograman modern berlogat Melayu Siak.</h2>
+          </div>
+          <div class="sandbox-header-right">
+            <p class="gallery-desc">Jalankan langsung kode <code>.grd</code> di peramban, pasang lewat CLI, atau sambungkan ke editor lewat <em>Language Server</em> (<code>gurindam lsp</code>).</p>
+            <div class="install-inline">
+              <code>git clone https://github.com/Ilmialfa/gurindam &amp;&amp; npm install &amp;&amp; npm run build</code>
+              <button class="copy-mini" data-copy="git clone https://github.com/Ilmialfa/gurindam && npm install && npm run build" type="button">Salin</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-sandbox">
+          <div class="sandbox-bar">
+            <div class="sandbox-tabs" role="tablist">
+              <button class="sc-tab active" data-sc-target="sc-oop" type="button">OOP Ghupo</button>
+              <button class="sc-tab" data-sc-target="sc-sebab" type="button">Sebab-Akibat</button>
+              <button class="sc-tab" data-sc-target="sc-web" type="button">Web + SQLite</button>
+            </div>
+            <div class="sandbox-actions">
+              <button id="hero-run-btn" class="btn-run-mini" type="button">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Jalankan
+              </button>
+              <a class="copy-mini" href="./studio.html">Edit di Studio</a>
+            </div>
+          </div>
+          <pre id="sc-oop" class="showcase-pre sandbox-pre grd-code"><code>ghupo Oghang {
     taghuk namo: Teks
     taghuk asal: Teks
 
@@ -93,7 +180,7 @@
 
 tetap ilmi = baghu Oghang(&quot;M. Ilmi Alfaridzi&quot;, &quot;Siak, Riau&quot;)
 cakap(ilmi.sapa())</code></pre>
-        <pre id="sc-sebab" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>buat bagiHasil(jumlah: Angko, oghang: Angko) -&gt; Angko {
+          <pre id="sc-sebab" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>buat bagiHasil(jumlah: Angko, oghang: Angko) -&gt; Angko {
     kalau oghang &lt;= 0 {
         campak &quot;Tak biso membagi hasil&quot; mengapo &quot;Penerima mesti lebih daghi nol&quot;
     }
@@ -106,7 +193,7 @@ cubo {
 } tangkap (masalah) {
     cakap(kenapo masalah)
 }</code></pre>
-        <pre id="sc-web" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>ambik { buatPeladen, loloskanHtml } daghi &quot;gurindam:web&quot;
+          <pre id="sc-web" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>ambik { buatPeladen, loloskanHtml } daghi &quot;gurindam:web&quot;
 ambik { bukakBasisdata } daghi &quot;gurindam:basisdata&quot;
 
 tetap db = bukakBasisdata(&quot;portal_siak.sqlite&quot;)
@@ -118,24 +205,19 @@ peladen.ambik(&quot;/api/tamu&quot;, (p, balas) =&gt; {
 })
 tetap info = tunggu peladen.hidupkan(3000)
 cakap(&quot;Aktif di&quot;, info.alamat)</code></pre>
-        <div class="sandbox-output">
-          <div class="sandbox-out-head">
-            <span>KELUARAN PROGRAM</span>
-            <span id="hero-out-time"></span>
+          <div class="sandbox-output">
+            <div class="sandbox-out-head">
+              <span>KELUARAN PROGRAM</span>
+              <span id="hero-out-time"></span>
+            </div>
+            <pre id="hero-output">Assalamu'alaikum, M. Ilmi Alfaridzi daghi Siak, Riau!</pre>
           </div>
-          <pre id="hero-output">Assalamu'alaikum, M. Ilmi Alfaridzi daghi Siak, Riau!</pre>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <main>
-    <section class="section">
+    <section class="section section-ruled">
       <div class="container">
-        <div class="section-intro">
-          <h2>Dirancang ringan untuk belajar, lengkap untuk membangun sistem nyata.</h2>
-          <p>Setiap bagian bahasa disusun agar terasa akrab di lidah penutur Melayu Siak sekaligus tajam untuk kebutuhan rekayasa perangkat lunak modern.</p>
-        </div>
         <div class="feature-columns">
           <div class="feature-col">
             <div class="feature-icon">
@@ -169,6 +251,14 @@ cakap(&quot;Aktif di&quot;, info.alamat)</code></pre>
           <h2>M. Ilmi Alfaridzi — Putera Asli Siak, Riau, Indonesia</h2>
           <p>Lahir dari semangat memajukan warisan intelektual Tanah Siak Sri Indrapura, M. Ilmi Alfaridzi merancang Gurindam bukan sekadar alih kata kunci, melainkan bahasa pemrograman utuh yang mencerminkan fonologi dialek Melayu Siak serta filsafat sebab-akibat Gurindam Dua Belas di atas arsitektur kompilator dan runtime modern.</p>
           <p>Seluruh halaman profil dan dokumentasi di situs ini juga ditulis menggunakan bahasa Gurindam sendiri (<code>situs_resmi/*.grd</code>) sebagai bukti nyata kematangan bahasa.</p>
+          <div class="creator-sig-dark">
+            <svg class="sig-svg" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tanda tangan M. Ilmi Alfaridzi">
+      <path d="M18 58 C24 30, 32 18, 36 46 C40 24, 52 16, 54 48 C58 32, 68 28, 72 44 C78 36, 88 18, 92 14 C86 38, 84 52, 92 50 C102 48, 108 32, 114 38 C116 44, 124 32, 128 38 C134 46, 146 24, 152 16 C146 38, 144 50, 156 44 C166 40, 174 30, 180 38 C186 44, 196 28, 206 34 C216 38, 228 24, 244 26" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 62 C78 52, 162 48, 238 56" stroke="#0f172a" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+      <circle cx="116" cy="24" r="2" fill="#0f172a"/>
+      <circle cx="182" cy="24" r="1.8" fill="#0f172a"/>
+    </svg>
+          </div>
           <div class="creator-meta-links">
             <a class="btn btn-outline" href="https://github.com/Ilmialfa" target="_blank" rel="noopener">GitHub @Ilmialfa</a>
             <a class="btn btn-outline" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">Kode Sumber Gurindam</a>
@@ -263,6 +353,7 @@ cakap(&quot;Aktif di&quot;, info.alamat)</code></pre>
         <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
       </div>
       <div class="footer-links">
+        <a href="./index.html">Profil</a>
         <a href="./dokumentasi.html">Dokumentasi</a>
         <a href="./pustaka.html">Pustaka</a>
         <a href="./kamus.html">Kamus Siak</a>
