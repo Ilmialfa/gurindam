@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="kertas">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,41 +8,40 @@
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="./index.html" class="brand">
-        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="30" height="30" />
-        <span class="brand-name">GURINDAM</span>
-        <span class="brand-meta">v1.0.0 · .grd</span>
+        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="28" height="28" />
+        <span class="brand-name">Gurindam</span>
+        <span class="brand-ver">v1.0</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="./index.html">Profil</a><a href="./dokumentasi.html" class="nav-active">Dokumentasi</a><a href="./pustaka.html">Pustaka Baku</a><a href="./kamus.html">Kamus Siak</a><a href="./spesifikasi.html">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+        <a href="./index.html">Profil</a><a href="./dokumentasi.html" class="nav-active">Dokumentasi</a><a href="./pustaka.html">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
       </nav>
       <div class="topbar-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" title="Tukar tema tampilan">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
-          </svg>
-          <span id="theme-label">Mode Malam</span>
-        </button>
+        <a class="nav-gh" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="nav-cta" href="./studio.html">Studio</a>
       </div>
     </div>
     <div class="mobile-nav container" aria-label="Navigasi ringkas">
-      <a href="./index.html">Profil</a><a href="./dokumentasi.html" class="nav-active">Dokumentasi</a><a href="./pustaka.html">Pustaka Baku</a><a href="./kamus.html">Kamus Siak</a><a href="./spesifikasi.html">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      <a href="./index.html">Profil</a><a href="./dokumentasi.html" class="nav-active">Dokumentasi</a><a href="./pustaka.html">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
+      <a href="./studio.html">Studio</a>
     </div>
   </header>
 
   <main class="section">
     <div class="container">
       <div class="page-header">
-        <div class="section-kicker">DOKUMENTASI RESMI BAHASA GURINDAM</div>
-        <h1>Panduan Lengkap Pemrograman Melayu Siak</h1>
-        <p class="lead">Disusun oleh <strong>M. Ilmi Alfaridzi</strong> sebagai rujukan resmi sintaks, sistem tipe, pemrograman berorientasi objek, sebab-akibat, dan pengembangan web dengan Gurindam v1.0.0.</p>
+        <div class="page-kicker">DOKUMENTASI RESMI</div>
+        <h1>Panduan Bahasa Pemrograman Gurindam</h1>
+        <p class="page-lead">Disusun oleh <strong>M. Ilmi Alfaridzi</strong> sebagai rujukan sintaks Melayu Siak, sistem tipe bertahap, objek <code>ghupo</code>, penanganan sebab-akibat, dan web SQLite.</p>
       </div>
       <div class="doc-layout">
         <aside class="doc-sidebar" aria-label="Daftar Isi Dokumentasi">
@@ -67,19 +66,19 @@
           <span>Website Full-Stack &amp; SQLite Bawaan</span>
         </a>
           <div class="doc-sidebar-sep"></div>
-          <a class="doc-toc-link" href="./pustaka.html"><span class="toc-num">-&gt;</span><span>Referensi Pustaka Baku</span></a>
-          <a class="doc-toc-link" href="./kamus.html"><span class="toc-num">-&gt;</span><span>Kamus Melayu Siak</span></a>
-          <a class="doc-toc-link" href="./spesifikasi.html"><span class="toc-num">-&gt;</span><span>Spesifikasi &amp; EBNF</span></a>
+          <a class="doc-toc-link" href="./pustaka.html"><span class="toc-num">API</span><span>Pustaka Baku</span></a>
+          <a class="doc-toc-link" href="./kamus.html"><span class="toc-num">KMS</span><span>Kamus Siak</span></a>
+          <a class="doc-toc-link" href="./spesifikasi.html"><span class="toc-num">EBNF</span><span>Spesifikasi</span></a>
         </aside>
         <div class="doc-content">
           <article class="doc-chapter" id="bab-mulai-cepat">
-          <div class="doc-chapter-kicker">BAB 01</div>
+          <div class="page-kicker">Bab 01</div>
           <h2>Pemasangan, CLI &amp; Program Pertamo</h2>
           <p class="doc-ringkas">Menyiapkan Node.js, membangun kompilator Gurindam, dan menjalankan skrip .grd pertamo.</p>
           <div class="doc-prose"><p>Bahasa pemrograman <strong>Gurindam</strong> berjalan di atas Node.js (>= 20.0.0; disarankan Node 24+ untok dukungan <code>node:sqlite</code> bawaan) tanpo dependensi runtime eksternal. Seluruh perkakas resmi—mulai dari interpreter, pemeriksa tipe, pemformat kode, kompilator ES2024, hingga <em>Language Server</em> (LSP)—tersedia melalui perintah <code>gurindam</code>.</p><p>Setiap projek baru dapat dibuat seketika memakai <code>gurindam mula namo-projek --templat web</code>, yang menghasilkan berkas manifes <code>gurindam.json</code> dan titik masuk <code>utama.grd</code>.</p></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Kode (.grd)</span>
+              <span>contoh.grd</span>
               <button class="copy-mini" data-copy="# 1. Pasang dan bangun dari repositori
 # git clone https://github.com/Ilmialfa/gurindam
 # npm install &amp;&amp; npm run build
@@ -108,18 +107,18 @@ buat sapa(oghang: Teks, asal: Teks) -&gt; Teks {
 
 cakap(sapa(namo, negeri))</code></pre>
             <div class="doc-out-box">
-              <span class="doc-out-label">Keluaran Program</span>
+              <span class="doc-out-label">KELUARAN</span>
               <pre>Assalamu&#39;alaikum, M. Ilmi Alfaridzi daghi Siak Sri Indrapura, Riau!</pre>
             </div>
           </div>
         </article><article class="doc-chapter" id="bab-sintaks-siak">
-          <div class="doc-chapter-kicker">BAB 02</div>
+          <div class="page-kicker">Bab 02</div>
           <h2>Fonologi Siak, Variabel, Percabangan &amp; Gelung</h2>
           <p class="doc-ringkas">Menggunakan taghuk, tetap, kalau/lain, pilih/jikok/bawaan, selamo, dan untok...dalam.</p>
           <div class="doc-prose"><p>Kata kunci Gurindam mengikuti tiga hukum bunyi Bahasa Melayu Dialek Siak: vokal akhir <code>-a</code> terbuka bergeser ke <code>-o</code> (<code>selamo</code>, <code>ghupo</code>, <code>kenapo</code>), konsonan <code>/r/</code> menjadi geseran velar <code>gh</code> (<code>taghuk</code>, <code>daghi</code>, <code>baghu</code>, <code>oghang</code>), serta leksikon keseharian Riau (<code>kalau</code>, <code>cakap</code>, <code>ambik</code>, <code>balek</code>).</p><p>Variabel ubah dideklarasikan dengan <code>taghuk</code>, sedangkan tetapan malar memakai <code>tetap</code>. Perulangan <code>untok ... dalam</code> mendukung <code>Senaghai</code>, <code>Kamus</code> (dengan kunci dan nilai sekaligus), <code>Teks</code>, serta rentang <code>..</code> dan <code>..=</code>.</p></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Kode (.grd)</span>
+              <span>contoh.grd</span>
               <button class="copy-mini" data-copy="taghuk jumlah: Angko = 0
 
 untok i dalam 1..=6 {
@@ -152,18 +151,18 @@ pilih jumlah {
     }
 }</code></pre>
             <div class="doc-out-box">
-              <span class="doc-out-label">Keluaran Program</span>
+              <span class="doc-out-label">KELUARAN</span>
               <pre>Jumlah tepat tujuh belas: 17</pre>
             </div>
           </div>
         </article><article class="doc-chapter" id="bab-sistem-tipe">
-          <div class="doc-chapter-kicker">BAB 03</div>
+          <div class="page-kicker">Bab 03</div>
           <h2>Sistem Tipe Bertahap Opsional</h2>
           <p class="doc-ringkas">Menulis luwes seperti skrip atau mengaktifkan pemeriksaan statis dengan Angko, Teks, T?, dan jenis.</p>
           <div class="doc-prose"><p>Gurindam menganut <strong>pengetikan bertahap</strong> (<em>gradual typing</em>). Parameter tanpa anotasi bertipe <code>ApoAjo</code>, sementara <code>taghuk</code> dan <code>tetap</code> menyimpulkan tipe dari nilai awalnya bila memungkinkan.</p><p>Saat proyek membesar, tambahkan anotasi <code>Angko</code>, <code>Teks</code>, <code>Logika</code>, <code>Kosong</code>, <code>Senaghai&lt;T&gt;</code>, <code>Kamus&lt;K, V&gt;</code>, tipe opsional <code>T?</code>, gabungan <code>A | B</code>, tipe fungsi <code>(Angko) -&gt; Teks</code>, atau alias <code>jenis</code>. Pemeriksa tipe (<code>gurindam perikso</code>) menangkap salah tipe (<code>GRD-E201</code>) dan salah jumlah argumen (<code>GRD-E204</code>) sebelum program dijalankan.</p></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Kode (.grd)</span>
+              <span>contoh.grd</span>
               <button class="copy-mini" data-copy="jenis Pengguna = { namo: Teks, gelar?: Teks }
 
 buat sapaRasmi(namo: Teks, gelar: Teks?) -&gt; Teks {
@@ -184,19 +183,19 @@ buat sapaRasmi(namo: Teks, gelar: Teks?) -&gt; Teks {
 cakap(sapaRasmi(&quot;Ilmi&quot;, &quot;Datuk&quot;))
 cakap(sapaRasmi(&quot;Awang&quot;, kosong))</code></pre>
             <div class="doc-out-box">
-              <span class="doc-out-label">Keluaran Program</span>
+              <span class="doc-out-label">KELUARAN</span>
               <pre>Selamat datang, Datuk Ilmi.
 Selamat datang, Saudaro Awang.</pre>
             </div>
           </div>
         </article><article class="doc-chapter" id="bab-oop-ghupo">
-          <div class="doc-chapter-kicker">BAB 04</div>
+          <div class="page-kicker">Bab 04</div>
           <h2>Pemrograman Objek Ringan (ghupo &amp; waghis)</h2>
           <p class="doc-ringkas">Merancang cetak biru objek dengan ghupo, pewarisan waghis, mula, dighi, induk, dan baghu.</p>
           <div class="doc-prose"><p>Deklarasi kelas dalam Gurindam memakai kata kunci <code>ghupo</code> (rupa). Metode pembangun bernama <code>buat mula(...)</code>, instansi saat ini diakses lewat <code>dighi</code>, dan pewarisan dinyatakan memakai <code>waghis</code> dengan akses kelas induk melalui <code>induk</code>.</p><p>Pemeriksa tipe turut memvalidasi subtiping nominal: instansi kelas anak sah diberikan ke parameter bertipe kelas induknyo.</p></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Kode (.grd)</span>
+              <span>contoh.grd</span>
               <button class="copy-mini" data-copy="ghupo Negeri {
     taghuk namo: Teks
     buat mula(namo: Teks) { dighi.namo = namo }
@@ -237,18 +236,18 @@ ghupo Kabupaten waghis Negeri {
 tetap siak = baghu Kabupaten(&quot;Siak&quot;, &quot;Siak Sri Indrapura&quot;)
 cakap(siak.perihal())</code></pre>
             <div class="doc-out-box">
-              <span class="doc-out-label">Keluaran Program</span>
+              <span class="doc-out-label">KELUARAN</span>
               <pre>Negeri Siak, berpusat di Siak Sri Indrapura.</pre>
             </div>
           </div>
         </article><article class="doc-chapter" id="bab-sebab-akibat">
-          <div class="doc-chapter-kicker">BAB 05</div>
+          <div class="page-kicker">Bab 05</div>
           <h2>Sebab-Akibat Eksplisit (kenapo &amp; mengapo)</h2>
           <p class="doc-ringkas">Menghubungkan syarat dan jawab pada penanganan galat dengan campak ... mengapo ... dan kenapo.</p>
           <div class="doc-prose"><p>Terinspirasi dari struktur dua baris <em>Gurindam Dua Belas</em> (sebab dan akibat), setiap pelemparan masalah melalui <code>campak</code> dapat langsung mengikat sebabnya dengan kata kunci <code>mengapo</code>.</p><p>Saat ditangkap di blok <code>cubo { ... } tangkap (masalah) { ... } sudahnyo { ... }</code>, pengembang dapat membaca <code>masalah.pesan</code>, <code>masalah.mengapo</code>, lokasi baris/kolom, atau memanggil <code>kenapo masalah</code> untuk penjelasan naratif lengkap.</p></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Kode (.grd)</span>
+              <span>contoh.grd</span>
               <button class="copy-mini" data-copy="buat bagiRata(jumlah: Angko, oghang: Angko) -&gt; Angko {
     kalau oghang &lt;= 0 {
         campak &quot;Tak biso membagi hasil&quot;
@@ -277,20 +276,20 @@ cubo {
     cakap(kenapo e)
 }</code></pre>
             <div class="doc-out-box">
-              <span class="doc-out-label">Keluaran Program</span>
+              <span class="doc-out-label">KELUARAN</span>
               <pre>Masalah: Tak biso membagi hasil
 Mengapo: Jumlah oghang penerima mesti lebih daghi nol
 Di baris 3, kolom 9</pre>
             </div>
           </div>
         </article><article class="doc-chapter" id="bab-web-sqlite">
-          <div class="doc-chapter-kicker">BAB 06</div>
+          <div class="page-kicker">Bab 06</div>
           <h2>Website Full-Stack &amp; SQLite Bawaan</h2>
           <p class="doc-ringkas">Membangun peladen web HTTP, berkas statis, API JSON, dan basisdata SQLite hanya dengan modul baku.</p>
           <div class="doc-prose"><p>Modul <code>gurindam:web</code> menyediakan router HTTP lengkap (<code>.ambik</code>, <code>.kighim</code>, <code>.ubah</code>, <code>.buang</code>, <code>.pakai</code>, <code>.statis</code>), pengurai parameter rute <code>:param</code>, dan pengaman XSS <code>loloskanHtml</code>. Sedangkan <code>gurindam:basisdata</code> membungkus SQLite bawaan secara langsung.</p><p>Bahakan situs profil dan dokumentasi yang sedang Anda baco ini turut ditulis dan dijalankan langsung di atas peladen <code>situs_resmi/peladen.grd</code>!</p></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Kode (.grd)</span>
+              <span>contoh.grd</span>
               <button class="copy-mini" data-copy="ambik { buatPeladen, loloskanHtml } daghi &quot;gurindam:web&quot;
 ambik { bukakBasisdata } daghi &quot;gurindam:basisdata&quot;
 
@@ -321,7 +320,7 @@ peladen.ambik(&quot;/api/catatan&quot;, (p, balas) =&gt; {
 tetap info = tunggu peladen.hidupkan(3000)
 cakap(`Peladen aktif di ${info.alamat}`)</code></pre>
             <div class="doc-out-box">
-              <span class="doc-out-label">Keluaran Program</span>
+              <span class="doc-out-label">KELUARAN</span>
               <pre>Peladen aktif di http://127.0.0.1:3000</pre>
             </div>
           </div>
@@ -334,15 +333,15 @@ cakap(`Peladen aktif di ${info.alamat}`)</code></pre>
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>GURINDAM v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
+        <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
         <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
       </div>
       <div class="footer-links">
         <a href="./dokumentasi.html">Dokumentasi</a>
-        <a href="./pustaka.html">Pustaka Baku</a>
+        <a href="./pustaka.html">Pustaka</a>
         <a href="./kamus.html">Kamus Siak</a>
-        <a href="./spesifikasi.html">Spesifikasi EBNF</a>
-        <a href="./studio.html">Studio Kompilator</a>
+        <a href="./spesifikasi.html">EBNF</a>
+        <a href="./studio.html">Studio</a>
         <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

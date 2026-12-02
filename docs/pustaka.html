@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="kertas">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,41 +8,40 @@
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="./index.html" class="brand">
-        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="30" height="30" />
-        <span class="brand-name">GURINDAM</span>
-        <span class="brand-meta">v1.0.0 · .grd</span>
+        <img src="./assets/logo.svg" alt="Lambang Gurindam" width="28" height="28" />
+        <span class="brand-name">Gurindam</span>
+        <span class="brand-ver">v1.0</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="nav-active">Pustaka Baku</a><a href="./kamus.html">Kamus Siak</a><a href="./spesifikasi.html">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+        <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="nav-active">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
       </nav>
       <div class="topbar-actions">
-        <button id="theme-toggle" class="icon-btn" type="button" title="Tukar tema tampilan">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/>
-          </svg>
-          <span id="theme-label">Mode Malam</span>
-        </button>
+        <a class="nav-gh" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18.92-.26 1.91-.39 2.89-.39.98 0 1.97.13 2.89.39 2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="nav-cta" href="./studio.html">Studio</a>
       </div>
     </div>
     <div class="mobile-nav container" aria-label="Navigasi ringkas">
-      <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="nav-active">Pustaka Baku</a><a href="./kamus.html">Kamus Siak</a><a href="./spesifikasi.html">Spesifikasi EBNF</a><a href="./studio.html">Studio Kompilator</a><a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
+      <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html" class="nav-active">Pustaka</a><a href="./kamus.html">Kamus</a><a href="./spesifikasi.html">EBNF</a>
+      <a href="./studio.html">Studio</a>
     </div>
   </header>
 
   <main class="section">
     <div class="container">
       <div class="page-header">
-        <div class="section-kicker">PUSTAKA BAKU GURINDAM (9 MODUL RESMI)</div>
+        <div class="page-kicker">PUSTAKA BAKU (9 MODUL)</div>
         <h1>Referensi API Modul Standar <code>gurindam:*</code></h1>
-        <p class="lead">Seluruh modul inti maupun modul peladen web/SQLite tersedia langsung tanpa memerlukan pengelola paket eksternal.</p>
+        <p class="page-lead">Seluruh modul inti, peladen web HTTP, dan SQLite tersedia langsung di dalam runtime tanpa memasang dependensi pihak ketiga.</p>
       </div>
       <div class="doc-layout">
         <aside class="doc-sidebar" aria-label="Daftar Modul">
@@ -51,17 +50,13 @@
         </aside>
         <div class="doc-content">
           <article class="doc-chapter" id="gurindam-web">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Node.js CLI</div>
-              <h2><code>gurindam:web</code> — Peladen HTTP, Router, Berkas Statis &amp; Klien Fetch</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Node.js CLI</div>
+          <h2><code>gurindam:web</code> — Peladen HTTP, Router, Berkas Statis &amp; Klien Fetch</h2>
           <p class="doc-ringkas">Membangun aplikasi web SSR HTML, API JSON dengan parameter jalur, middleware, berkas statis, dan klien HTTP asinkron.</p>
           <div class="stdlib-symbols"><code>buatPeladen()</code><code>.ambik()</code><code>.kighim()</code><code>.ubah()</code><code>.buang()</code><code>.pakai()</code><code>.statis()</code><code>.hidupkan()</code><code>loloskanHtml()</code><code>ambikUrl()</code><code>kighimJson()</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:web</span>
               <button class="copy-mini" data-copy="ambik { buatPeladen, loloskanHtml } daghi &quot;gurindam:web&quot;
 
 tetap peladen = buatPeladen()
@@ -79,17 +74,13 @@ peladen.ambik(&quot;/salam/:namo&quot;, (p, balas) =&gt; {
 tetap info = tunggu peladen.hidupkan(3000)</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-basisdata">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Node.js &gt;= 22.5</div>
-              <h2><code>gurindam:basisdata</code> — Basisdata SQLite Bawaan</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Node.js &gt;= 22.5</div>
+          <h2><code>gurindam:basisdata</code> — Basisdata SQLite Bawaan</h2>
           <p class="doc-ringkas">Menjalankan kueri SQL DDL dan DML dengan parameter terikat, mengembalikan Kamus dan Senaghai Gurindam secara langsung.</p>
           <div class="stdlib-symbols"><code>bukakBasisdata(jalur)</code><code>.eksekusi(sql)</code><code>.jalankan(sql, params)</code><code>.ambikSatu(sql, params)</code><code>.ambikSemuo(sql, params)</code><code>.tutup()</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:basisdata</span>
               <button class="copy-mini" data-copy="ambik { bukakBasisdata } daghi &quot;gurindam:basisdata&quot;
 
 tetap db = bukakBasisdata(&quot;:memory:&quot;)
@@ -105,17 +96,13 @@ db.jalankan(&quot;INSERT INTO kota VALUES (?, ?)&quot;, [&quot;Siak&quot;, &quot
 cakap(db.ambikSemuo(&quot;SELECT * FROM kota&quot;))</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-matematika">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Portabel (CLI + Peramban)</div>
-              <h2><code>gurindam:matematika</code> — Fungsi Matematis &amp; Bilangan Acak</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Portabel (CLI + Peramban)</div>
+          <h2><code>gurindam:matematika</code> — Fungsi Matematis &amp; Bilangan Acak</h2>
           <p class="doc-ringkas">Konstanta PI dan E beserta fungsi akar, pangkat, pembulatan, trigonometri, nilai ekstrem, batas jepit, dan pengacakan.</p>
           <div class="stdlib-symbols"><code>PI</code><code>E</code><code>akar()</code><code>pangkat()</code><code>bulat()</code><code>lantai()</code><code>langit()</code><code>mutlak()</code><code>sin()</code><code>cos()</code><code>tan()</code><code>log()</code><code>maks()</code><code>min()</code><code>acak()</code><code>acakBulat()</code><code>jepit()</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:matematika</span>
               <button class="copy-mini" data-copy="ambik { PI, bulat, akar, acakBulat } daghi &quot;gurindam:matematika&quot;
 
 cakap(&quot;Luas:&quot;, bulat(PI * 7 * 7))
@@ -129,17 +116,13 @@ cakap(&quot;Akar 144:&quot;, akar(144))
 cakap(&quot;Undian:&quot;, acakBulat(1, 100))</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-berkas">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Node.js CLI</div>
-              <h2><code>gurindam:berkas</code> — I/O Berkas &amp; Direktori</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Node.js CLI</div>
+          <h2><code>gurindam:berkas</code> — I/O Berkas &amp; Direktori</h2>
           <p class="doc-ringkas">Membaca, menulis, menambah teks dan JSON, memeriksa berkas, membuat folder, serta menyusun jalur lintas platform.</p>
           <div class="stdlib-symbols"><code>bacoTeks()</code><code>tulihTeks()</code><code>tambahTeks()</code><code>bacoJson()</code><code>tulihJson()</code><code>adoBerkas()</code><code>buatFolder()</code><code>daftaBerkas()</code><code>buangBerkas()</code><code>gabungJalur()</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:berkas</span>
               <button class="copy-mini" data-copy="ambik { tulihJson, bacoJson } daghi &quot;gurindam:berkas&quot;
 
 tulihJson(&quot;data/profil.json&quot;, { namo: &quot;M. Ilmi Alfaridzi&quot;, asal: &quot;Siak&quot; }, betol)
@@ -151,17 +134,13 @@ tulihJson(&quot;data/profil.json&quot;, { namo: &quot;M. Ilmi Alfaridzi&quot;, a
 cakap(bacoJson(&quot;data/profil.json&quot;).namo)</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-kripto">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Node.js CLI</div>
-              <h2><code>gurindam:kripto</code> — Kriptografi &amp; Pengenal Unik</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Node.js CLI</div>
+          <h2><code>gurindam:kripto</code> — Kriptografi &amp; Pengenal Unik</h2>
           <p class="doc-ringkas">Membuat ringkasan SHA-256, tanda tangan HMAC-SHA256, UUID v4 acak, dan token heksadesimal.</p>
           <div class="stdlib-symbols"><code>sha256(teks)</code><code>hmacSha256(kunci, teks)</code><code>uuid()</code><code>tokenAcak(byte?)</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:kripto</span>
               <button class="copy-mini" data-copy="ambik { sha256, uuid, tokenAcak } daghi &quot;gurindam:kripto&quot;
 
 cakap(&quot;UUID :&quot;, uuid())
@@ -175,17 +154,13 @@ cakap(&quot;Hash :&quot;, sha256(&quot;gurindam-siak&quot;))
 cakap(&quot;Token:&quot;, tokenAcak(16))</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-waktu">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Portabel (CLI + Peramban)</div>
-              <h2><code>gurindam:waktu</code> — Waktu, Jeda Asinkron &amp; Tolok Ukur</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Portabel (CLI + Peramban)</div>
+          <h2><code>gurindam:waktu</code> — Waktu, Jeda Asinkron &amp; Tolok Ukur</h2>
           <p class="doc-ringkas">Mengambil stempel waktu milidetik, format ISO-8601, menunda eksekusi secara asinkron, dan mengukur durasi fungsi.</p>
           <div class="stdlib-symbols"><code>sekarang()</code><code>isoSekarang()</code><code>formatTanggal()</code><code>tungguSebenta(ms)</code><code>ukurMs(fn)</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:waktu</span>
               <button class="copy-mini" data-copy="ambik { isoSekarang, tungguSebenta, ukurMs } daghi &quot;gurindam:waktu&quot;
 
 tetap ms = tunggu ukurMs(serentak () =&gt; {
@@ -201,17 +176,13 @@ tetap ms = tunggu ukurMs(serentak () =&gt; {
 cakap(isoSekarang(), ms)</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-json">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Portabel (CLI + Peramban)</div>
-              <h2><code>gurindam:json</code> — Penguraian &amp; Serialisasi JSON</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Portabel (CLI + Peramban)</div>
+          <h2><code>gurindam:json</code> — Penguraian &amp; Serialisasi JSON</h2>
           <p class="doc-ringkas">Mengurai string JSON menjadi Kamus atau Senaghai dan mengubah objek Gurindam menjadi teks JSON terformat.</p>
           <div class="stdlib-symbols"><code>urai(teks)</code><code>jadikanTeks(nilai, rapi?)</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:json</span>
               <button class="copy-mini" data-copy="ambik { jadikanTeks, urai } daghi &quot;gurindam:json&quot;
 
 tetap teks = jadikanTeks({ negeri: &quot;Riau&quot;, pusat: &quot;Siak&quot; }, betol)
@@ -223,17 +194,13 @@ tetap teks = jadikanTeks({ negeri: &quot;Riau&quot;, pusat: &quot;Siak&quot; }, 
 cakap(urai(teks).pusat)</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-sistem">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Node.js CLI</div>
-              <h2><code>gurindam:sistem</code> — Argumen, Lingkungan &amp; Sistem Operasi</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Node.js CLI</div>
+          <h2><code>gurindam:sistem</code> — Argumen, Lingkungan &amp; Sistem Operasi</h2>
           <p class="doc-ringkas">Membaca argumen baris perintah, variabel lingkungan, spesifikasi OS/Node, masukan terminal, dan perintah eksternal.</p>
           <div class="stdlib-symbols"><code>argumen</code><code>lingkungan()</code><code>semuoLingkungan()</code><code>infoSistem()</code><code>tanyo()</code><code>jalankanPerintah()</code><code>kelua()</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:sistem</span>
               <button class="copy-mini" data-copy="ambik { infoSistem, argumen } daghi &quot;gurindam:sistem&quot;
 
 tetap info = infoSistem()
@@ -245,17 +212,13 @@ tetap info = infoSistem()
 cakap(info.sistemOperasi, info.nodeVersi, argumen)</code></pre>
           </div>
         </article><article class="doc-chapter" id="gurindam-uji">
-          <div class="stdlib-card-head">
-            <div>
-              <div class="doc-chapter-kicker">Portabel (CLI + Peramban)</div>
-              <h2><code>gurindam:uji</code> — Kerangka Pengujian Mandiri</h2>
-            </div>
-          </div>
+          <div class="page-kicker">Portabel (CLI + Peramban)</div>
+          <h2><code>gurindam:uji</code> — Kerangka Pengujian Mandiri</h2>
           <p class="doc-ringkas">Menulis berkas *.uji.grd terstruktur dengan kelompok, uji, perbandingan dalam, serta verifikasi masalah sebab-akibat.</p>
           <div class="stdlib-symbols"><code>kelompok(judul, fn)</code><code>uji(judul, fn)</code><code>samokan(a, b)</code><code>takSamo(a, b)</code><code>pastikanBetol(x)</code><code>pastikanGagal(fn)</code></div>
           <div class="doc-code-box">
             <div class="doc-code-bar">
-              <span>Contoh Pemakaian</span>
+              <span>gurindam:uji</span>
               <button class="copy-mini" data-copy="ambik { kelompok, uji, samokan, pastikanGagal } daghi &quot;gurindam:uji&quot;
 
 kelompok(&quot;Dasar&quot;, () =&gt; {
@@ -279,15 +242,15 @@ kelompok(&quot;Dasar&quot;, () =&gt; {
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>GURINDAM v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
+        <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT
         <div class="footer-sub">Dibangun otomatis dari kode Gurindam (situs_resmi/bangun_statis.grd) · Siap untok GitHub Pages &amp; Vercel App</div>
       </div>
       <div class="footer-links">
         <a href="./dokumentasi.html">Dokumentasi</a>
-        <a href="./pustaka.html">Pustaka Baku</a>
+        <a href="./pustaka.html">Pustaka</a>
         <a href="./kamus.html">Kamus Siak</a>
-        <a href="./spesifikasi.html">Spesifikasi EBNF</a>
-        <a href="./studio.html">Studio Kompilator</a>
+        <a href="./spesifikasi.html">EBNF</a>
+        <a href="./studio.html">Studio</a>
         <a href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>

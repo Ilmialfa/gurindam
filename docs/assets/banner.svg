@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" fill="none">
-  <rect width="920" height="210" rx="8" fill="#0B1512"/>
-  <rect x="10" y="10" width="900" height="190" rx="4" stroke="#29453B" stroke-width="1"/>
-  <path d="M10 34H910" stroke="#1B3129" stroke-width="1"/>
-  <path d="M10 176H910" stroke="#1B3129" stroke-width="1"/>
-  <g transform="translate(46, 56)">
-    <rect x="0" y="0" width="96" height="96" rx="6" fill="#10221C" stroke="#C58B2A" stroke-width="2"/>
-    <path d="M22 18C33 29 40 37 48 48C56 37 63 29 74 18" stroke="#E0A63A" stroke-width="3" stroke-linecap="square"/>
-    <path d="M48 16L70 48L48 80L26 48L48 16Z" stroke="#E0A63A" stroke-width="2.2" fill="#142E25"/>
-    <path d="M48 30L60 48L48 66L36 48L48 30Z" fill="#E0A63A"/>
-    <path d="M18 78H78" stroke="#C58B2A" stroke-width="2"/>
+  <rect width="920" height="210" rx="14" fill="#FFFFFF"/>
+  <rect x="1" y="1" width="918" height="208" rx="13" stroke="#E2E8F0" stroke-width="1.5"/>
+  <defs>
+    <pattern id="dotgrid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#CBD5E1"/>
+    </pattern>
+  </defs>
+  <rect x="520" y="16" width="380" height="178" fill="url(#dotgrid)" opacity="0.55"/>
+  <g transform="translate(48, 57)">
+    <rect x="0" y="0" width="96" height="96" rx="22" fill="#2563EB"/>
+    <path d="M48 22L72 48L48 74L24 48L48 22Z" stroke="#FFFFFF" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M48 37L59 48L48 59L37 48L48 37Z" fill="#FFFFFF"/>
+    <path d="M54 48H69" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
   </g>
-  <text x="172" y="96" fill="#F4EFE4" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="3">GURINDAM</text>
-  <text x="454" y="94" fill="#E0A63A" font-family="'Courier New', monospace" font-size="18" font-weight="700">.grd · v1.0.0</text>
-  <text x="172" y="130" fill="#B5C7C0" font-family="system-ui, -apple-system, sans-serif" font-size="17">Bahasa Pemrograman Modern Berlogat Melayu Siak (Riau, Indonesia)</text>
-  <text x="172" y="156" fill="#7D968D" font-family="'Courier New', monospace" font-size="13">Pengetikan Bertahap  ·  Sebab-Akibat kenapo/mengapo  ·  Web &amp; SQLite  ·  Kompilator ES2024  ·  LSP</text>
-  <text x="30" y="26" fill="#7D968D" font-family="'Courier New', monospace" font-size="11">SPECIFICATION · COMPILER · RUNTIME · LANGUAGE SERVER</text>
-  <text x="738" y="26" fill="#C58B2A" font-family="'Courier New', monospace" font-size="11">SIAK · RIAU · INDONESIA</text>
-  <text x="30" y="197" fill="#5D776E" font-family="'Courier New', monospace" font-size="11">github.com/Ilmialfa/gurindam</text>
-  <text x="720" y="197" fill="#5D776E" font-family="'Courier New', monospace" font-size="11">ilmialfa.github.io/gurindam</text>
+  <text x="172" y="96" fill="#0F172A" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="42" font-weight="800" letter-spacing="-1.2">Gurindam</text>
+  <rect x="380" y="69" width="76" height="26" rx="13" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="418" y="86" fill="#2563EB" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">v1.0.0</text>
+  <text x="172" y="129" fill="#475569" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="17" font-weight="500">Bahasa Pemrograman Modern Berlogat Melayu Siak (Riau, Indonesia)</text>
+  <text x="172" y="156" fill="#64748B" font-family="'JetBrains Mono', monospace" font-size="12.5">M. Ilmi Alfaridzi · Putera Asli Siak  |  Tipe Bertahap  ·  Web &amp; SQLite  ·  ES2024  ·  LSP</text>
 </svg>

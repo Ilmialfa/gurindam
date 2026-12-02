@@ -1,30 +1,11 @@
-import { sorotSintaks } from "./gurindam-browser.js";
+import { jalankanDiPeramban, sorotSintaks } from "./gurindam-browser.js";
 
-// 1. Theme toggle (Mode Kertas / Mode Malam)
-const themeToggle = document.getElementById("theme-toggle");
-const themeLabel = document.getElementById("theme-label");
-const savedTheme = localStorage.getItem("gurindam-theme") || "kertas";
-document.documentElement.setAttribute("data-theme", savedTheme);
-if (themeLabel) {
-  themeLabel.textContent = savedTheme === "kertas" ? "Mode Malam" : "Mode Kertas";
-}
-
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const cur = document.documentElement.getAttribute("data-theme") || "kertas";
-    const next = cur === "kertas" ? "malam" : "kertas";
-    document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("gurindam-theme", next);
-    if (themeLabel) {
-      themeLabel.textContent = next === "kertas" ? "Mode Malam" : "Mode Kertas";
-    }
-  });
-}
-
-// 2. Highlight every .grd-code block using the real Gurindam Lexer
+// 1. Highlight every .grd-code block using the real Gurindam Lexer
+const rawSnippets = new Map();
 for (const pre of document.querySelectorAll("pre.grd-code")) {
   const codeEl = pre.querySelector("code");
   const raw = (codeEl ? codeEl.textContent : pre.textContent) || "";
+  if (pre.id) rawSnippets.set(pre.id, raw);
   if (codeEl) {
     codeEl.innerHTML = sorotSintaks(raw);
   } else {
@@ -32,7 +13,7 @@ for (const pre of document.querySelectorAll("pre.grd-code")) {
   }
 }
 
-// 3. Copy buttons ([data-copy])
+// 2. Copy buttons ([data-copy])
 for (const btn of document.querySelectorAll("[data-copy]")) {
   btn.addEventListener("click", async () => {
     const text = btn.getAttribute("data-copy") || "";
@@ -45,21 +26,53 @@ for (const btn of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-// 4. Hero showcase tab switching
+// 3. Hero sandbox tab switching & live execution
 const scTabs = document.querySelectorAll("[data-sc-target]");
+const heroRunBtn = document.getElementById("hero-run-btn");
+const heroOutEl = document.getElementById("hero-output");
+const heroTimeEl = document.getElementById("hero-out-time");
+let activeHeroId = "sc-oop";
+
+async function runActiveHeroSnippet() {
+  if (!heroOutEl) return;
+  if (activeHeroId === "sc-web") {
+    heroOutEl.style.color = "var(--ink-2)";
+    heroOutEl.textContent = "Modul gurindam:web & gurindam:basisdata berjalan penuh via CLI:\n  node bin/gurindam.js examples/06_website_portal_siak.grd -- --uji-sekali";
+    if (heroTimeEl) heroTimeEl.textContent = "Mode CLI Node.js";
+    return;
+  }
+  const code = rawSnippets.get(activeHeroId) || "";
+  const res = await jalankanDiPeramban(code);
+  if (res.ok) {
+    heroOutEl.style.color = "var(--ok)";
+    heroOutEl.textContent = res.output.join("\n") || "(Selesai)";
+  } else {
+    heroOutEl.style.color = "var(--err)";
+    heroOutEl.textContent = res.runtimeError || res.formattedDiagnostics.join("\n");
+  }
+  if (heroTimeEl) heroTimeEl.textContent = `${res.durationMs.toFixed(1)} ms`;
+}
+
 if (scTabs.length > 0) {
   scTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const targetId = tab.getAttribute("data-sc-target");
+      if (!targetId) return;
+      activeHeroId = targetId;
       scTabs.forEach((t) => t.classList.toggle("active", t === tab));
       for (const pane of document.querySelectorAll(".showcase-pre")) {
         pane.style.display = pane.id === targetId ? "block" : "none";
       }
+      runActiveHeroSnippet();
     });
   });
 }
 
-// 5. Keyword search on kamus.html
+if (heroRunBtn) {
+  heroRunBtn.addEventListener("click", runActiveHeroSnippet);
+}
+
+// 4. Keyword search on kamus.html
 const kwSearch = document.getElementById("kw-search");
 const kwTbody = document.getElementById("kw-tbody");
 const kwCount = document.getElementById("kw-count");
@@ -77,7 +90,7 @@ if (kwSearch && kwTbody) {
   });
 }
 
-// 6. Live SQLite guestbook form (when running on situs_resmi/peladen.grd)
+// 5. Live SQLite guestbook form (when running on situs_resmi/peladen.grd)
 const guestForm = document.getElementById("guest-form");
 const guestList = document.getElementById("guest-list");
 const gfStatus = document.getElementById("gf-status");
