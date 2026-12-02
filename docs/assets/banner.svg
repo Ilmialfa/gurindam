@@ -1,25 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 210" fill="none">
   <defs>
-    <radialGradient id="sunsetGlow" cx="85%" cy="18%" r="60%">
-      <stop offset="0%" stop-color="#F2A793" stop-opacity="0.22"/>
-      <stop offset="55%" stop-color="#F0C674" stop-opacity="0.08"/>
-      <stop offset="100%" stop-color="#0C1722" stop-opacity="0"/>
-    </radialGradient>
+    <linearGradient id="sunlitCanvas" x1="0" y1="0" x2="920" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F7F1E7"/>
+      <stop offset="50%" stop-color="#EAF1F8"/>
+      <stop offset="100%" stop-color="#F8E5DD"/>
+    </linearGradient>
     <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.1" fill="rgba(255,255,255,0.16)"/>
+      <circle cx="2" cy="2" r="1.1" fill="rgba(24,39,54,0.14)"/>
     </pattern>
   </defs>
-  <rect width="920" height="210" rx="6" fill="#0C1722"/>
-  <rect width="920" height="210" rx="6" fill="url(#sunsetGlow)"/>
-  <rect x="2" y="2" width="916" height="206" rx="4" stroke="rgba(255,255,255,0.28)" stroke-width="1.2"/>
+  <rect width="920" height="210" rx="6" fill="url(#sunlitCanvas)"/>
+  <rect x="2" y="2" width="916" height="206" rx="4" stroke="rgba(24,39,54,0.22)" stroke-width="1.2"/>
   <rect x="520" y="16" width="384" height="178" fill="url(#dotgrid)"/>
-  <rect x="44" y="54" width="98" height="98" rx="6" fill="#09121B" stroke="#F0C674" stroke-width="2"/>
-  <path d="M62 126 L62 84 L93 116 L124 84 L124 126 Z" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="93" cy="76" r="5.5" fill="#F0C674"/>
-  <path d="M75 126 L93 102 L111 126" stroke="#F0C674" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="172" y="95" fill="#FFFFFF" font-family="'Playfair Display', Georgia, serif" font-size="44" font-weight="700" letter-spacing="-0.8">Gurindam</text>
-  <rect x="394" y="68" width="78" height="26" rx="4" fill="rgba(240,198,116,0.14)" stroke="rgba(240,198,116,0.48)"/>
-  <text x="433" y="85" fill="#F0C674" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">v1.0.0</text>
-  <text x="172" y="130" fill="#E2ECF5" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="500">Halus Tuturnyo, Teguh Mesinnyo — Dialek Melayu Siak (Riau, Indonesia)</text>
-  <text x="172" y="157" fill="#A9BED2" font-family="'JetBrains Mono', monospace" font-size="12.5">M. Ilmi Alfaridzi · Putera Asli Siak  |  Tipe Bertahap  ·  Web &amp; SQLite  ·  ES2024  ·  LSP</text>
+  <rect x="44" y="54" width="98" height="98" rx="6" fill="#FFFCF6" stroke="#A66D18" stroke-width="2"/>
+  <path d="M62 126 L62 84 L93 116 L124 84 L124 126 Z" stroke="#182736" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="93" cy="76" r="5.5" fill="#BF6250"/>
+  <path d="M75 126 L93 102 L111 126" stroke="#A66D18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="172" y="95" fill="#182736" font-family="'Playfair Display', Georgia, serif" font-size="44" font-weight="700" letter-spacing="-0.8">Gurindam</text>
+  <rect x="394" y="68" width="78" height="26" rx="4" fill="rgba(196,138,44,0.14)" stroke="rgba(166,109,24,0.42)"/>
+  <text x="433" y="85" fill="#9E6816" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" text-anchor="middle">v1.0.0</text>
+  <text x="172" y="130" fill="#384C60" font-family="'Plus Jakarta Sans', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="500">Halus Tuturnyo, Teguh Mesinnyo — Dialek Melayu Siak (Riau, Indonesia)</text>
+  <text x="172" y="157" fill="#607488" font-family="'JetBrains Mono', monospace" font-size="12.5">M. Ilmi Alfaridzi · Putera Asli Siak  |  Tipe Bertahap  ·  Web &amp; SQLite  ·  ES2024  ·  LSP</text>
 </svg>

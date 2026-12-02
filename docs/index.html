@@ -132,39 +132,61 @@
     </div>
   </section>
 
-  <main class="siak-canvas">
+  <main class="siak-sunlit">
     <section class="section" id="sandbox-gurindam">
       <div class="container">
-        <div class="sandbox-header-grid reveal">
-          <div>
-            <span class="gallery-label">EKOSISTEM GURINDAM V1.0</span>
-            <h2 class="gallery-title">Bahasa pemrograman modern berlogat Melayu Siak.</h2>
-          </div>
-          <div class="sandbox-header-right">
-            <p class="gallery-desc">Jalankan langsung kode <code>.grd</code> di peramban, pasang lewat CLI, atau sambungkan ke editor lewat <em>Language Server</em> (<code>gurindam lsp</code>).</p>
-            <div class="install-inline">
-              <code>git clone https://github.com/Ilmialfa/gurindam &amp;&amp; npm install &amp;&amp; npm run build</code>
-              <button class="copy-mini" data-copy="git clone https://github.com/Ilmialfa/gurindam && npm install && npm run build" type="button">Salin</button>
-            </div>
-          </div>
-        </div>
+        <div class="gallery-wireframe reveal">
+          <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
+          <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
+          <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
+          <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
 
-        <div class="hero-sandbox spotlight-card reveal" data-delay="90">
-          <div class="sandbox-bar">
-            <div class="sandbox-tabs" role="tablist">
-              <button class="sc-tab active" data-sc-target="sc-oop" type="button">OOP Ghupo</button>
-              <button class="sc-tab" data-sc-target="sc-sebab" type="button">Sebab-Akibat</button>
-              <button class="sc-tab" data-sc-target="sc-web" type="button">Web + SQLite</button>
+          <div class="wireframe-bar">
+            <span>01 / SUNGAI SIAK · EKOSISTEM GURINDAM V1.0</span>
+            <span>INTERPRETER &amp; TRANSPILER ES2024</span>
+          </div>
+
+          <div class="sandbox-stage-grid">
+            <div class="sandbox-intro-col">
+              <span class="gallery-label">ALUR KERJA INTERAKTIF</span>
+              <h2 class="gallery-title">Bahasa pemrograman modern berlogat Melayu Siak.</h2>
+              <p class="gallery-desc">Jalankan langsung kode <code>.grd</code> di peramban, pasang lewat CLI, atau sambungkan ke editor lewat <em>Language Server</em> (<code>gurindam lsp</code>).</p>
+              <div class="install-inline">
+                <code>git clone https://github.com/Ilmialfa/gurindam &amp;&amp; npm install &amp;&amp; npm run build</code>
+                <button class="copy-mini" data-copy="git clone https://github.com/Ilmialfa/gurindam && npm install && npm run build" type="button">Salin</button>
+              </div>
             </div>
-            <div class="sandbox-actions">
-              <button id="hero-run-btn" class="btn-run-mini" type="button">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                Jalankan
-              </button>
-              <a class="copy-mini" href="./studio.html">Edit di Studio</a>
+
+            <div class="art-vignette">
+              <div class="art-vignette-img art-parallax" style="background-image:url('./assets/scene-sungai-siak.jpg')" role="img" aria-label="Lukisan Lancang Kuning berlayar di Sungai Siak berlatar awan senja cerah"></div>
+              <div class="art-vignette-badge">
+                <strong>Lancang Kuning</strong>
+                <span>Sungai Siak · Riau</span>
+              </div>
+              <svg class="vignette-compass" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                <circle class="astro-ring-outer" cx="40" cy="40" r="34" stroke="rgba(255,255,255,0.8)" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="40" cy="40" r="22" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                <polygon points="40,14 45,40 40,66 35,40" fill="rgba(255,255,255,0.88)"/>
+              </svg>
             </div>
           </div>
-          <pre id="sc-oop" class="showcase-pre sandbox-pre grd-code"><code>ghupo Oghang {
+
+          <div class="hero-sandbox spotlight-card">
+            <div class="sandbox-bar">
+              <div class="sandbox-tabs" role="tablist">
+                <button class="sc-tab active" data-sc-target="sc-oop" type="button">OOP Ghupo</button>
+                <button class="sc-tab" data-sc-target="sc-sebab" type="button">Sebab-Akibat</button>
+                <button class="sc-tab" data-sc-target="sc-web" type="button">Web + SQLite</button>
+              </div>
+              <div class="sandbox-actions">
+                <button id="hero-run-btn" class="btn-run-mini" type="button">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  Jalankan
+                </button>
+                <a class="copy-mini" href="./studio.html">Edit di Studio</a>
+              </div>
+            </div>
+            <pre id="sc-oop" class="showcase-pre sandbox-pre grd-code"><code>ghupo Oghang {
     taghuk namo: Teks
     taghuk asal: Teks
 
@@ -180,7 +202,7 @@
 
 tetap ilmi = baghu Oghang(&quot;M. Ilmi Alfaridzi&quot;, &quot;Siak, Riau&quot;)
 cakap(ilmi.sapa())</code></pre>
-          <pre id="sc-sebab" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>buat bagiHasil(jumlah: Angko, oghang: Angko) -&gt; Angko {
+            <pre id="sc-sebab" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>buat bagiHasil(jumlah: Angko, oghang: Angko) -&gt; Angko {
     kalau oghang &lt;= 0 {
         campak &quot;Tak biso membagi hasil&quot; mengapo &quot;Penerima mesti lebih daghi nol&quot;
     }
@@ -193,7 +215,7 @@ cubo {
 } tangkap (masalah) {
     cakap(kenapo masalah)
 }</code></pre>
-          <pre id="sc-web" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>ambik { buatPeladen, loloskanHtml } daghi &quot;gurindam:web&quot;
+            <pre id="sc-web" class="showcase-pre sandbox-pre grd-code" style="display:none;"><code>ambik { buatPeladen, loloskanHtml } daghi &quot;gurindam:web&quot;
 ambik { bukakBasisdata } daghi &quot;gurindam:basisdata&quot;
 
 tetap db = bukakBasisdata(&quot;portal_siak.sqlite&quot;)
@@ -205,81 +227,141 @@ peladen.ambik(&quot;/api/tamu&quot;, (p, balas) =&gt; {
 })
 tetap info = tunggu peladen.hidupkan(3000)
 cakap(&quot;Aktif di&quot;, info.alamat)</code></pre>
-          <div class="sandbox-output">
-            <div class="sandbox-out-head">
-              <span>KELUARAN PROGRAM</span>
-              <span id="hero-out-time"></span>
+            <div class="sandbox-output">
+              <div class="sandbox-out-head">
+                <span>KELUARAN PROGRAM</span>
+                <span id="hero-out-time"></span>
+              </div>
+              <pre id="hero-output">Assalamu'alaikum, M. Ilmi Alfaridzi daghi Siak, Riau!</pre>
             </div>
-            <pre id="hero-output">Assalamu'alaikum, M. Ilmi Alfaridzi daghi Siak, Riau!</pre>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tenun-section section-ruled">
+      <div class="container">
+        <div class="section-intro reveal">
+          <span class="gallery-label">02 / TIGA TIANG BAHASA · TENUN SONGKET SIAK</span>
+          <h2>Ketegasan Tipe, Keindahan Pantun &amp; Daya Mesin Modern</h2>
+          <p>Dirancang dari akar tutur Melayu Siak tanpa mengorbankan keandalan sistem tipe bertahap, server web, maupun keluaran ES2024.</p>
+        </div>
+
+        <div class="feature-columns">
+          <article class="pillar-card spotlight-card reveal" data-delay="0">
+            <svg class="pillar-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
+              <line x1="28" y1="41" x2="192" y2="41" stroke="rgba(24,39,54,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+              <path class="svg-flow-path" d="M36 41 L82 18 L138 64 L184 41" stroke="#a66d18" stroke-width="1.6" stroke-dasharray="6 4"/>
+              <g class="svg-float-a">
+                <rect x="24" y="29" width="24" height="24" transform="rotate(45 36 41)" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
+                <circle cx="36" cy="41" r="3.5" fill="#bf6250"/>
+              </g>
+              <g class="svg-float-b">
+                <circle cx="110" cy="41" r="18" fill="rgba(231,239,247,0.85)" stroke="#a66d18" stroke-width="1.3"/>
+                <text x="110" y="45" text-anchor="middle" fill="#182736" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">T?</text>
+              </g>
+              <g class="svg-float-a">
+                <rect x="172" y="29" width="24" height="24" transform="rotate(45 184 41)" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
+                <circle cx="184" cy="41" r="3.5" fill="#0f766e"/>
+              </g>
+            </svg>
+            <h3>Pengetikan Bertahap Opsional</h3>
+            <p>Mulai menulis cepat tanpa anotasi, lalu kunci kontrak data dengan <code>Angko</code>, <code>Teks</code>, <code>Senaghai&lt;T&gt;</code>, <code>T?</code>, dan <code>jenis</code>.</p>
+          </article>
+
+          <article class="pillar-card spotlight-card reveal" data-delay="90">
+            <svg class="pillar-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
+              <path d="M22 52 Q66 12, 110 42 T198 32" stroke="rgba(24,39,54,0.22)" stroke-width="1.2"/>
+              <path class="svg-flow-path" d="M22 42 Q66 72, 110 42 T198 42" stroke="#bf6250" stroke-width="1.8" stroke-dasharray="8 4"/>
+              <circle cx="52" cy="51" r="6" fill="#fffcf6" stroke="#182736" stroke-width="1.4"/>
+              <circle class="svg-beacon" cx="110" cy="42" r="7" fill="#a66d18"/>
+              <circle cx="168" cy="35" r="6" fill="#fffcf6" stroke="#182736" stroke-width="1.4"/>
+              <circle cx="110" cy="42" r="17" stroke="rgba(166,109,24,0.35)" stroke-width="1" stroke-dasharray="3 3"/>
+            </svg>
+            <h3>Sebab-Akibat Eksplisit</h3>
+            <p>Terinspirasi <em>Gurindam Dua Belas</em>: lempar masalah beserta alasannyo via <code>campak ... mengapo</code> dan periksa dengan <code>kenapo</code>.</p>
+          </article>
+
+          <article class="pillar-card spotlight-card reveal" data-delay="180">
+            <svg class="pillar-svg" viewBox="0 0 220 82" fill="none" aria-hidden="true">
+              <g class="svg-spin-slow">
+                <circle cx="110" cy="41" r="28" stroke="#a66d18" stroke-width="1.2" stroke-dasharray="5 4"/>
+              </g>
+              <line x1="36" y1="41" x2="184" y2="41" stroke="rgba(24,39,54,0.22)" stroke-width="1.1"/>
+              <rect x="26" y="27" width="38" height="28" rx="3" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
+              <text x="45" y="45" text-anchor="middle" fill="#182736" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">HTTP</text>
+              <circle cx="110" cy="41" r="14" fill="#fffcf6" stroke="#a66d18" stroke-width="1.5"/>
+              <text x="110" y="45" text-anchor="middle" fill="#a66d18" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">SQL</text>
+              <rect x="156" y="27" width="38" height="28" rx="3" fill="#fffcf6" stroke="#182736" stroke-width="1.3"/>
+              <text x="175" y="45" text-anchor="middle" fill="#0f766e" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">JS</text>
+            </svg>
+            <h3>Web, SQLite &amp; Kompilator JS</h3>
+            <p>Peladen HTTP, router, SQLite bawaan, Language Server (<code>lsp</code>), serta kompilasi penuh ke ES2024 (<code>.mjs</code>) dalam satu paket.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-ruled creator-section" id="pencipta">
+      <div class="container">
+        <div class="creator-gallery-grid">
+          <div class="istana-showcase reveal">
+            <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
+            <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
+            <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
+            <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+            <div class="istana-frame-head">
+              <span>03 / ISTANA SIAK SRI INDRAPURA</span>
+              <span>0°47'N · 102°03'E</span>
+            </div>
+            <div class="istana-painting-wrap">
+              <div class="istana-painting art-parallax" style="background-image:url('./assets/scene-istana-siak.jpg')" role="img" aria-label="Lukisan Istana Siak Sri Indrapura bercahaya mentari dengan kubah emas memantul di sungai tenang"></div>
+              <div class="istana-callout">
+                <svg class="istana-elbow" viewBox="0 0 90 54" fill="none" aria-hidden="true">
+                  <path d="M88 46 H42 L8 10" stroke="rgba(255,255,255,0.92)" stroke-width="1.3"/>
+                  <circle class="beacon-dot" cx="8" cy="10" r="4.5" fill="#ffffff"/>
+                </svg>
+                <div class="istana-callout-card">
+                  <strong>Asserayah Hasyimiah</strong>
+                  <span>Warisan Intelektual Melayu Siak</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="creator-bio reveal" data-delay="90">
+            <div class="creator-kicker">PENCIPTA &amp; ARSITEKTUR BAHASA</div>
+            <h2>M. Ilmi Alfaridzi — Putera Asli Siak, Riau, Indonesia</h2>
+            <p>Lahir dari semangat memajukan warisan intelektual Tanah Siak Sri Indrapura, M. Ilmi Alfaridzi merancang Gurindam bukan sekadar alih kata kunci, melainkan bahasa pemrograman utuh yang mencerminkan fonologi dialek Melayu Siak serta filsafat sebab-akibat Gurindam Dua Belas di atas arsitektur kompilator dan runtime modern.</p>
+            <p>Seluruh halaman HTML &amp; peladen situs ini disusun langsung dengan kode Gurindam (<code>situs_resmi/*.grd</code>) di atas mesin TypeScript/Node.js, sementara interaksi peramban &amp; Studio ditenagai bundel mesin Gurindam ke JavaScript.</p>
+            <div class="creator-sig-wrap">
+              <svg class="sig-svg" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tanda tangan M. Ilmi Alfaridzi">
+      <path class="sig-stroke" d="M18 58 C24 30, 32 18, 36 46 C40 24, 52 16, 54 48 C58 32, 68 28, 72 44 C78 36, 88 18, 92 14 C86 38, 84 52, 92 50 C102 48, 108 32, 114 38 C116 44, 124 32, 128 38 C134 46, 146 24, 152 16 C146 38, 144 50, 156 44 C166 40, 174 30, 180 38 C186 44, 196 28, 206 34 C216 38, 228 24, 244 26" stroke="#9e6816" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="sig-underline" d="M14 62 C78 52, 162 48, 238 56" stroke="#9e6816" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
+      <circle cx="116" cy="24" r="2" fill="#9e6816"/>
+      <circle cx="182" cy="24" r="1.8" fill="#9e6816"/>
+    </svg>
+            </div>
+            <div class="creator-meta-links">
+              <a class="btn btn-primary" href="https://github.com/Ilmialfa" target="_blank" rel="noopener">GitHub @Ilmialfa</a>
+              <a class="btn btn-outline" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">Kode Sumber Gurindam</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-strip spotlight-card reveal" data-delay="120">
+          <div class="spec-strip-cell"><span class="spec-k">Dialek Bahasa</span><strong class="spec-v">Melayu Siak (Riau, Indonesia)</strong></div>
+          <div class="spec-strip-cell"><span class="spec-k">Sistem Tipe</span><strong class="spec-v">Dinamis + Anotasi Bertahap</strong></div>
+          <div class="spec-strip-cell"><span class="spec-k">Mesin &amp; Pustaka</span><strong class="spec-v">Interpreter Async · ES2024 · 9 Modul + SQLite</strong></div>
+          <div class="spec-strip-cell"><span class="spec-k">Situs Dibangun Dengan</span><strong class="spec-v"><code>situs_resmi/*.grd</code> + TS/JS</strong></div>
         </div>
       </div>
     </section>
 
     <section class="section section-ruled">
       <div class="container">
-        <div class="feature-columns">
-          <div class="feature-col spotlight-card reveal" data-delay="0">
-            <div class="feature-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            </div>
-            <h3>Pengetikan Bertahap Opsional</h3>
-            <p>Mulai menulis cepat tanpa anotasi, lalu kunci kontrak data dengan <code>Angko</code>, <code>Teks</code>, <code>Senaghai&lt;T&gt;</code>, <code>T?</code>, dan <code>jenis</code>.</p>
-          </div>
-          <div class="feature-col spotlight-card reveal" data-delay="90">
-            <div class="feature-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            </div>
-            <h3>Sebab-Akibat Eksplisit</h3>
-            <p>Terinspirasi <em>Gurindam Dua Belas</em>: lempar masalah beserta alasannyo via <code>campak ... mengapo</code> dan periksa dengan <code>kenapo</code>.</p>
-          </div>
-          <div class="feature-col spotlight-card reveal" data-delay="180">
-            <div class="feature-icon">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-            </div>
-            <h3>Web, SQLite &amp; Kompilator JS</h3>
-            <p>Peladen HTTP, router, SQLite bawaan, Language Server (<code>lsp</code>), serta kompilasi penuh ke ES2024 (<code>.mjs</code>) dalam satu paket.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-subtle" id="pencipta">
-      <div class="container creator-split">
-        <div class="creator-bio reveal">
-          <div class="creator-kicker">PENCIPTA &amp; ARSITEKTUR SITUS</div>
-          <h2>M. Ilmi Alfaridzi — Putera Asli Siak, Riau, Indonesia</h2>
-          <p>Lahir dari semangat memajukan warisan intelektual Tanah Siak Sri Indrapura, M. Ilmi Alfaridzi merancang Gurindam bukan sekadar alih kata kunci, melainkan bahasa pemrograman utuh yang mencerminkan fonologi dialek Melayu Siak serta filsafat sebab-akibat Gurindam Dua Belas di atas arsitektur kompilator dan runtime modern.</p>
-          <p>Seluruh halaman HTML &amp; peladen situs ini disusun langsung dengan kode Gurindam (<code>situs_resmi/*.grd</code>) yang dijalankan di atas mesin TypeScript/Node.js, sementara interaksi langsung peramban &amp; Studio ditenagai bundel mesin Gurindam ke JavaScript.</p>
-          <div class="creator-sig-wrap">
-            <svg class="sig-svg" viewBox="0 0 260 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tanda tangan M. Ilmi Alfaridzi">
-      <path class="sig-stroke" d="M18 58 C24 30, 32 18, 36 46 C40 24, 52 16, 54 48 C58 32, 68 28, 72 44 C78 36, 88 18, 92 14 C86 38, 84 52, 92 50 C102 48, 108 32, 114 38 C116 44, 124 32, 128 38 C134 46, 146 24, 152 16 C146 38, 144 50, 156 44 C166 40, 174 30, 180 38 C186 44, 196 28, 206 34 C216 38, 228 24, 244 26" stroke="#f0c674" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-      <path class="sig-underline" d="M14 62 C78 52, 162 48, 238 56" stroke="#f0c674" stroke-width="1.5" stroke-linecap="round" opacity="0.82"/>
-      <circle cx="116" cy="24" r="2" fill="#f0c674"/>
-      <circle cx="182" cy="24" r="1.8" fill="#f0c674"/>
-    </svg>
-          </div>
-          <div class="creator-meta-links">
-            <a class="btn btn-outline" href="https://github.com/Ilmialfa" target="_blank" rel="noopener">GitHub @Ilmialfa</a>
-            <a class="btn btn-outline" href="https://github.com/Ilmialfa/gurindam" target="_blank" rel="noopener">Kode Sumber Gurindam</a>
-          </div>
-        </div>
-        <div class="spec-table-card spotlight-card reveal" data-delay="120">
-          <div class="spec-row"><span class="spec-row-k">Dialek Bahasa</span><span class="spec-row-v">Melayu Siak (Riau, Indonesia)</span></div>
-          <div class="spec-row"><span class="spec-row-k">Ekstensi Berkas</span><span class="spec-row-v"><code>.grd</code> &amp; <code>.uji.grd</code></span></div>
-          <div class="spec-row"><span class="spec-row-k">Sistem Tipe</span><span class="spec-row-v">Dinamis + Anotasi Bertahap</span></div>
-          <div class="spec-row"><span class="spec-row-k">Mesin Eksekusi</span><span class="spec-row-v">Interpreter Asinkron &amp; Transpiler ES2024</span></div>
-          <div class="spec-row"><span class="spec-row-k">Pustaka Baku</span><span class="spec-row-v">9 Modul (Web, SQLite, Berkas, Kripto, Uji...)</span></div>
-          <div class="spec-row"><span class="spec-row-k">Perkakas</span><span class="spec-row-v">CLI, REPL, Formatter, LSP, Ekstensi VS Code</span></div>
-          <div class="spec-row"><span class="spec-row-k">Situs Ini Dibangun Dengan</span><span class="spec-row-v"><code>situs_resmi/*.grd</code> + Mesin TypeScript/JS</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
         <div class="section-intro reveal">
-          <span class="gallery-label">PANDUAN RESMI</span>
+          <span class="gallery-label">04 / PANDUAN RESMI ENAM BAB</span>
           <h2>Dokumentasi Terstruktur</h2>
           <p>Enam bab panduan resmi mulai dari program pertama hingga membangun peladen web dengan SQLite.</p>
         </div>
@@ -331,22 +413,29 @@ cakap(&quot;Aktif di&quot;, info.alamat)</code></pre>
       </div>
     </section>
 
-    <section class="section section-ruled">
+    <section class="painted-finale">
+          <div class="painted-finale-bg art-parallax" aria-hidden="true"></div>
           <div class="container">
-            <div class="cta-band spotlight-card reveal">
+            <div class="finale-hud-frame reveal">
               <span class="hud-node hud-node-tl" aria-hidden="true"></span>
               <span class="hud-node hud-node-tr" aria-hidden="true"></span>
               <span class="hud-node hud-node-bl" aria-hidden="true"></span>
               <span class="hud-node hud-node-br" aria-hidden="true"></span>
-              <div>
-                <span class="gallery-label">MULAI MERAKIT</span>
+              <div class="finale-glass spotlight-card">
+                <span class="finale-kicker">05 / PELAYARAN PERTAMO · SUNGAI SIAK</span>
                 <h2>Siap menulis kode pertamo dalam Melayu Siak?</h2>
-                <p>Jelajahi dokumentasi lengkap enam bab atau jalankan kode Gurindam langsung di Studio Kompilator.</p>
+                <p>Jelajahi dokumentasi lengkap enam bab atau jalankan langsung program Gurindam di Studio Kompilator peramban.</p>
+                <div class="cta-band-actions">
+                  <a class="btn btn-primary" href="./studio.html">Buka Studio Kompilator</a>
+                  <a class="btn btn-light-glass" href="./dokumentasi.html">Mulai Belajar</a>
+                </div>
               </div>
-              <div class="cta-band-actions">
-                <a class="btn btn-primary" href="./studio.html">Buka Studio Kompilator</a>
-                <a class="btn btn-outline" href="./dokumentasi.html">Mulai Belajar</a>
-              </div>
+              <a class="finale-orb" href="./studio.html" title="Luncur ke Studio Kompilator">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"/>
+                  <polyline points="7 7 17 7 17 17"/>
+                </svg>
+              </a>
             </div>
           </div>
         </section>
@@ -355,10 +444,10 @@ cakap(&quot;Aktif di&quot;, info.alamat)</code></pre>
   <footer class="footer">
     <div class="container">
       <div class="footer-frame reveal">
-        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
-        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-br" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
         <div class="footer-inner">
           <div>
             <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT

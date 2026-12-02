@@ -13,8 +13,9 @@
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-  <header class="subpage-topwrap">
-    <div class="hud-frame hud-frame-compact">
+  <header class="subpage-banner">
+    <div class="subpage-banner-bg art-parallax" style="background-image:url('./assets/scene-istana-siak.jpg')" aria-hidden="true"></div>
+    <div class="hud-frame hud-frame-banner">
       <div class="hud-topbar">
         <a href="./index.html" class="hud-brand-cell" aria-label="Beranda Gurindam">
           <svg width="42" height="22" viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
@@ -37,20 +38,36 @@
       <nav class="hud-mobile-nav" aria-label="Navigasi ringkas">
         <a href="./index.html">Profil</a><a href="./dokumentasi.html">Dokumentasi</a><a href="./pustaka.html">Pustaka</a><a href="./kamus.html" class="hud-nav-active">Kamus</a><a href="./spesifikasi.html">EBNF</a><a href="./studio.html">Studio</a>
       </nav>
+      <div class="subpage-banner-caption">
+        <span class="banner-pill">SIAK SRI INDRAPURA · MELAYU NUSANTARA</span>
+      </div>
     </div>
   </header>
 
-  <main class="siak-canvas subpage-main">
+  <main class="siak-sunlit subpage-main">
     <div class="container">
       <div class="subpage-hero-card reveal">
-        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
-        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-br" aria-hidden="true"></span>
-        <div class="page-kicker">FONOLOGI &amp; LEKSIKON</div>
-        <h1>Kamus Kata Kunci Melayu Siak</h1>
-        <p class="page-lead">Kaidah bunyi Dialek Melayu Siak (Riau) beserta padanan seluruh kata kunci dan tipe data resmi bahasa Gurindam.</p>
+      <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
+      <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
+      <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
+      <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
+      <div class="subpage-hero-grid">
+        <div>
+          <div class="page-kicker">FONOLOGI &amp; LEKSIKON · <span class="kicker-coord">KOSAKATA RESMI</span></div>
+          <h1>Kamus Kata Kunci Melayu Siak</h1>
+          <p class="page-lead">Kaidah bunyi Dialek Melayu Siak (Riau) beserta padanan seluruh kata kunci dan tipe data resmi bahasa Gurindam.</p>
+        </div>
+        <div class="subpage-astrolabe" aria-hidden="true">
+          <svg viewBox="0 0 120 120" fill="none">
+            <circle class="astro-ring-outer" cx="60" cy="60" r="50" stroke="rgba(166,109,24,0.42)" stroke-width="1" stroke-dasharray="4 5"/>
+            <circle class="astro-ring-inner" cx="60" cy="60" r="34" stroke="rgba(24,39,54,0.25)" stroke-width="1"/>
+            <path d="M60 6 V20 M60 100 V114 M6 60 H20 M100 60 H114" stroke="rgba(166,109,24,0.55)" stroke-width="1.2"/>
+            <path d="M40 76 L40 46 L60 66 L80 46 L80 76 Z" stroke="#182736" stroke-width="1.6" stroke-linejoin="round"/>
+            <circle cx="60" cy="40" r="4" fill="#b85d4c"/>
+          </svg>
+        </div>
       </div>
+    </div>
 
       <div class="phonology-grid">
         <div class="ph-cell spotlight-card reveal" data-delay="0">
@@ -313,10 +330,10 @@
   <footer class="footer">
     <div class="container">
       <div class="footer-frame reveal">
-        <span class="hud-node hud-node-tl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-tr" aria-hidden="true"></span>
-        <span class="hud-node hud-node-bl" aria-hidden="true"></span>
-        <span class="hud-node hud-node-br" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-tl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-tr" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-bl" aria-hidden="true"></span>
+        <span class="hud-node hud-node-dark hud-node-br" aria-hidden="true"></span>
         <div class="footer-inner">
           <div>
             <strong>Gurindam v1.0.0</strong> — Diciptakan oleh <strong>M. Ilmi Alfaridzi</strong> (Putera Asli Siak, Riau, Indonesia) · Lisensi MIT

@@ -18,29 +18,44 @@ for (const pre of document.querySelectorAll("pre.grd-code")) {
   }
 }
 
-// 2. Scroll Progress Bar
+// 2. Scroll Progress Bar + Smooth Fine-Art Parallax
 const progressEl = document.getElementById("scroll-progress");
-if (progressEl) {
-  let ticking = false;
-  const updateProgress = () => {
-    const doc = document.documentElement;
+const parallaxEls = [...document.querySelectorAll(".art-parallax")];
+let scrollTicking = false;
+
+function onScrollFrame() {
+  const doc = document.documentElement;
+  if (progressEl) {
     const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
     const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
     progressEl.style.width = `${pct.toFixed(2)}%`;
-    ticking = false;
-  };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(updateProgress);
-      }
-    },
-    { passive: true }
-  );
-  updateProgress();
+  }
+
+  if (!prefersReducedMotion && parallaxEls.length > 0) {
+    const vh = window.innerHeight || 900;
+    for (const el of parallaxEls) {
+      const parent = el.parentElement || el;
+      const rect = parent.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > vh + 120) continue;
+      const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const offset = Math.max(-22, Math.min(22, progress * -26));
+      el.style.setProperty("--py", `${offset.toFixed(1)}px`);
+    }
+  }
+  scrollTicking = false;
 }
+
+window.addEventListener(
+  "scroll",
+  () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(onScrollFrame);
+    }
+  },
+  { passive: true }
+);
+onScrollFrame();
 
 // 3. Scroll-Reveal Choreography via IntersectionObserver
 const revealEls = [...document.querySelectorAll(".reveal")];
@@ -63,7 +78,6 @@ if (revealEls.length > 0) {
     );
     for (const el of revealEls) io.observe(el);
 
-    // Ensure elements already above or inside the initial viewport reveal promptly
     requestAnimationFrame(() => {
       for (const el of revealEls) {
         const rect = el.getBoundingClientRect();
@@ -76,7 +90,7 @@ if (revealEls.length > 0) {
   }
 }
 
-// 4. Pointer Spotlight Glow on Architectural Glass Cards
+// 4. Warm Sunlit Pointer Spotlight Glow
 if (!prefersReducedMotion && window.matchMedia("(pointer: fine)").matches) {
   for (const card of document.querySelectorAll(".spotlight-card")) {
     card.addEventListener("pointermove", (e) => {
